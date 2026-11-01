@@ -5,21 +5,132 @@ All notable changes to Afnon. Versions match `versionName` in `app/build.gradle`
 ## [Unreleased]
 
 ### Added
-- `tools/set-home.sh` makes Afnon Home safely. On TCL Google TV, which ignores Android's home setting, it disables
-  Google TV's home and setup app behind a safety switch on the TV that brings them back if Afnon isn't confirmed
-  within 5 minutes. `install.sh` runs it, and it works after installing the release APK too.
+- Morocco: calculation method «وزارة الأوقاف والشؤون الإسلامية، المملكة المغربية» (Ministry of Habous) and 44 cities,
+  capital first then by size (Rabat, Casablanca, Fes, Tangier, Marrakech … Ifrane, Zagora), 236 cities in all. The
+  ministry publishes times, not its method, so the rules were recovered from its tables (habous.gov.ma, October 2026
+  for 44 cities, and Tetouan's whole 2019 year from the Internet Archive): Fajr 19° with seconds dropped, Isha 17°,
+  Dhuhr transit + 5 min, Asr with the sun's declination at Asr itself, sunrise and Maghrib at each city's own
+  horizon (lower in the Atlas than on the coast), the rest rounded. `Habous.java` computes them on adhan-java's
+  solar positions, since its parameters can't round, take seconds or set a horizon. Against the October 2026 table
+  98.8% of the 8184 times are on the minute and the rest a minute off; Tetouan's 2019 year, not fitted to, is 90.8%
+  on the minute and within one throughout. Each city sits at the point the table matches, within 7 km of its centre.
+  Morocco keeps legal time on GMT since 20 September 2026 (decree 2.26.530): TVs whose time-zone data predates it
+  show Africa/Casablanca an hour ahead, so set such a TV to a GMT+0 zone until its firmware updates.
 - `tools/lists/`: what is safe to disable on TCL sets, what might be used (ask first), and what must never be off.
   `disable.sh` takes a list and refuses anything on the keep list; `tools/keep.sh` turns those back on.
 - `tools/tweaks.sh apply|restore`: shorter animations, the Play Store kept out of the background, cached apps frozen.
-- All three come from [UrTV](https://github.com/tshi-dev/UrTV) (MIT).
+- Both come from [UrTV](https://github.com/tshi-dev/UrTV) (MIT).
 
 ### Changed
 - Quranic text is never typed by hand any more. The arch's verse (An-Nisa 4:103) is fetched from Tanzil into
   `afnon-mihrab/quran.json` by `site/scripts/quran.mjs`, and the app (`Quran.java`), the site, the README and the
   design files are generated from it; CI checks they match. The typed copy had two marks in a different order
   from Tanzil's text (it looked the same).
-- `restore.sh` always re-enables Google TV's home, its setup app and its helpers, stops a running safety switch,
+- `restore.sh` always re-enables Google TV's home and its setup app, stops a running safety switch,
   and gives the home its notification access back.
+
+## [0.7] - 2026-10-28
+
+### Added
+- Calculation method «وزارة الأوقاف والشؤون الدينية، سلطنة عُمان» (Oman Ministry of Awqaf): Fajr and Isha at 18°, Asr
+  by the standard shadow, +5 minutes on Dhuhr, Asr and Maghrib. The ministry publishes no parameters, so they were
+  fitted to its own timetable (mara.gov.om/arabic/calendar_page1.asp): across 15 Omani cities and 2026 every prayer
+  is within 1 minute of it (2 in one case), offline as before.
+- Eleven Omani cities (Barka, Rustaq, Sur, Ibri, Al Buraimi, Khasab, Duqm, Bahla, Ibra, Samail, Adam); all Omani
+  cities start on the Awqaf method. Muscat is placed at the point the ministry's Muscat timetable matches (58.28°E).
+- Albany, NY in the location list (ISNA method), now 137 cities. New York's times are up to 15 minutes off in
+  Albany, NY over the year (Maghrib and Isha early in summer).
+- Indonesia: 44 more cities, 48 in all, largest first: the province capitals (for South and North Kalimantan and
+  North Maluku, their largest city: Banjarmasin, Tarakan, Ternate) and the other big cities, Bekasi, Depok and
+  Tangerang among them. Now 181 cities.
+
+### Fixed
+- The call to prayer no longer stays off after Afnon is force-stopped. Android drops a force-stopped app's
+  accessibility service from the enabled list, and TV cleaners force-stop apps (Xiaomi's TV Manager), so the
+  remote buttons service and the adhan were found off on a Xiaomi MiTV-MOOQ0 and on the TCL 55P7K. Home now turns
+  it back on (with setup's WRITE_SECURE_SETTINGS grant), unless it was turned off in Settings.
+- The app list no longer shows a TV's built-in phone-only entries: on a Xiaomi MiTV-MOOQ0, Clock, MediaTek's
+  Netflix watcher ("com.mediatek.tv.serv…") and a vendor disclaimer screen were on Home's More row. A preinstalled,
+  never-updated system app with no TV entry is left out unless Afnon names it or it is a favourite; sideloaded
+  phone apps still show. Nothing changes on the TCL, where every app has a TV entry.
+
+### Changed
+- Calculation methods are `Method` objects (`Method.java`) instead of adhan-java's enum, so Afnon can define its own;
+  the saved ids are unchanged. The web preview mirrors the new method.
+
+## [0.6.1] - 2026-10-25
+
+### Fixed
+- Home no longer crashes on start on a TV with fewer than four apps besides Afnon (found on a stock Android TV
+  9 emulator); the missing favourites show as empty tiles.
+- The installer (and `tools/install.sh`) can make Afnon Home on stock Android TV and Google TV. There
+  `set-home-activity` says "Success" but Home keeps opening the stock launcher, whose filter outranks any app,
+  so the step showed "Afnon is not set". The home step now turns the stock launcher off (plus Google's setup app
+  on Google TV) behind a safety switch on the TV that turns it back on after 5 minutes unless Afnon came up and
+  stayed up, puts it back at once if Afnon didn't, and notes it for the cleanup's undo. Installers already out
+  get this from the release's `tools/setup-steps.txt`.
+- When a required setup step fails, the installer stays on the step list with Try again and Continue, instead of
+  moving on to the city after a second and showing the red step only at the very end.
+
+## [0.6] - 2026-10-25
+
+### Added
+- Afnon Installer (`installer/`): an Android phone app that installs Afnon on a TV with no computer. It guides
+  the user through Developer options, finds the TV on the Wi-Fi (mDNS for classic network debugging, Wireless
+  debugging's random port and the pairing port, plus a sweep for port 5555, or an address typed by hand with a
+  port scan), connects with "Allow debugging?" or a pairing code, downloads the latest release and runs the
+  same setup as `tools/install.sh`. Arabic (for Arabic phones) and English. Built by `.github/workflows/installer.yml`.
+  After the install it sets Afnon up: the city, language, adhan and spoken reminder; the four favourites; and a
+  cleanup that turns off ads, tracking and preloaded apps, with an undo. TV menu names on the screens that send
+  the user into the TV are shown in Arabic and English, since the TV's language isn't known yet.
+- `SetupProvider`: what the phone installer reads and sets over ADB (cities, regions, apps and their icons, the
+  button table, the settings above), guarded by the DUMP permission so only the shell reaches it.
+- Remote buttons are a setting now (pref `keys`, `KEY=package` pairs), defaulting to the old table; a new table
+  applies at once, through TCL's remapping as before.
+- `tools/setup-steps.txt`: the setup after `adb install`, in one file that `tools/install.sh` runs and the phone
+  installer reads from the release's tag. Each step has a check (`?|` line) that both run before and after it.
+- The installer tracks what can be undone after setup in three states: not set, set, and checked on the TV.
+  Setup steps already in place are left alone; cleaned apps are confirmed off, and ones a firmware update turned
+  back on are offered again.
+- `tools/clean-catalog.tsv`, from cleanyourtv's per-TV debloat lists (MIT) by `tools/gen-clean-catalog.py`, and
+  refreshed weekly by `.github/workflows/clean-catalog.yml`.
+
+### Changed
+- `tools/install.sh` and the release steps build `:app` only, now that the repo has a second module.
+
+### Fixed
+- Installer: no longer hangs on "Installing Afnon". libadb 3.1.1 loses the TV's close of a stream that still
+  has data queued, so a quick command (the first one, `getprop`) waited for ever; the installer now notices
+  the close itself.
+- Installer: Continue on prayer times took about 10 s with nothing on screen. Its settings now go to the TV in
+  one ADB shell instead of one each, and the button says it is saving and takes no second tap.
+- Home rebuilds when the language, city or another setting changed while it was away and the Home key brings it
+  back. It used to reload the words but keep the old layout: half English, half Arabic, after the phone
+  installer or Afnon Settings changed the language.
+
+## [0.5] - 2026-10-22
+
+### Added
+- Settings → Reminders → Close the call screen: when the adhan ends, or 1, 5 or 10 minutes after it appears (10,
+  as before, by default). Then it's back to what was playing. With no adhan playing (turned off, or stopped with
+  the button), "when the adhan ends" closes it after a minute. The call screen's hint says which.
+- Spoken reminder: «اقترب موعد صلاة …» with the reminder card or banner (Settings → Reminders, on by default).
+- Announce the time: «حان الآن موعد صلاة …» when a prayer's time begins with its adhan off, either for all prayers
+  or by that prayer's bell (on by default). Friday says الجمعة. Both lower whatever is playing for a moment
+  instead of pausing it, and each is said once per prayer, also across a restart of the remote buttons service.
+  The 12 clips are not in the repo: `tools/fetch-announce.sh` (run by `install.sh` the first time) records
+  them with a Microsoft neural Arabic voice through edge-tts into `app/src/main/assets/announce/`; without them
+  both stay silent. Release APKs include them. `--es test announce` tries it; `--es test banner` and
+  `--es test reminder` now say the reminder too.
+
+### Changed
+- The reminder can come 5, 10, 15, 20 or 30 minutes before each prayer (or not at all). Settings → Reminders →
+  Remind me before prayer is now a list, like the adhan voices; 15 is still the default.
+- The Hijri date comes first: on Home it is the line under the clock (with the city) and the Gregorian date is
+  the smaller line below it; on Prayer day the date line starts with it.
+- The verse reference under the arch («النساء 103») follows the digits setting like every other number; it was
+  always Eastern Arabic (١٠٣), even with Western digits chosen. It is the only surah:ayah reference on screen:
+  Friday, Ramadan, the call screen and the screensaver show none.
 
 ## [0.4] - 2026-10-22
 
@@ -145,7 +256,11 @@ First public release.
 - Screensaver, on-TV settings and remote button mapping.
 - Arabic (RTL) first, with English.
 
-[Unreleased]: https://github.com/egyjs/afnon-android-tv-launcher/compare/v0.4...HEAD
+[Unreleased]: https://github.com/egyjs/afnon-android-tv-launcher/compare/v0.7...HEAD
+[0.7]: https://github.com/egyjs/afnon-android-tv-launcher/compare/v0.6.1...v0.7
+[0.6.1]: https://github.com/egyjs/afnon-android-tv-launcher/compare/v0.6...v0.6.1
+[0.6]: https://github.com/egyjs/afnon-android-tv-launcher/compare/v0.5...v0.6
+[0.5]: https://github.com/egyjs/afnon-android-tv-launcher/compare/v0.4...v0.5
 [0.4]: https://github.com/egyjs/afnon-android-tv-launcher/compare/v0.3.1...v0.4
 [0.3.1]: https://github.com/egyjs/afnon-android-tv-launcher/compare/v0.3...v0.3.1
 [0.3]: https://github.com/egyjs/afnon-android-tv-launcher/compare/v0.2.1...v0.3

@@ -2,7 +2,7 @@
 # Turns back on anything from tools/lists/keep.txt that is disabled: AirPlay, casting, mirroring, voice, the
 # remote, inputs, tuner, firmware updates, Play Store, Google services. Our tools never disable these, but a TV
 # set up before, by other tools, may have them off. Safe to run any time.
-# The stock home and setup app are left to tools/set-home.sh. From UrTV (github.com/tshi-dev/UrTV, MIT).
+# The stock home and setup app are left to the home step in tools/setup-steps.txt. From UrTV (github.com/tshi-dev/UrTV, MIT).
 . "$(dirname "$0")/env.sh"
 want=$(grep -vE '^\s*(#|$)' "$ROOT/tools/lists/keep.txt" | awk '{print $1}' \
        | grep -vxE 'com.google.android.apps.tv.launcherx|com.google.android.tvlauncher|com.google.android.tungsten.setupwraith|com.tcl.keycustomfunctionservice')

@@ -30,7 +30,8 @@ final class Text {
     /** The " · " between parts of a line; a comma where "·" would sit beside Eastern digits. */
     String sep() { return d(" · "); }
 
-    String ref() { return ar ? "النساء ١٠٣" : "An-Nisa 4:103"; }
+    /** The arch verse's reference (An-Nisa 4:103), in the screen's digits like every other number. */
+    String ref() { return ar ? d("النساء 103") : d("An-Nisa 4:103"); }
     String nextPrayer() { return ar ? "الصلاة القادمة" : "NEXT PRAYER"; }
     String today() { return ar ? "مواقيت اليوم والقبلة" : "Today & Qibla"; }
     String settings() { return ar ? "الإعدادات" : "Settings"; }
@@ -135,7 +136,18 @@ final class Text {
         return ar ? new String[] {"مع شاشة التوقف", "بعدها بـ 15 د", "أبدًا"} : new String[] {"With screensaver", "15 min later", "Never"};
     }
 
-    String nowHint() { return d(ar ? "رجوع للإغلاق · يُغلق تلقائيًا بعد 10 دقائق" : "Back to dismiss · closes by itself after 10 min"); }
+    /** The call screen's hint: how it closes by itself (Settings → Reminders); 0 is when the adhan ends. */
+    String nowHint(int minutes) {
+        if (minutes == 0) return d(ar ? "رجوع للإغلاق · يُغلق تلقائيًا بعد الأذان" : "Back to dismiss · closes by itself after the adhan");
+        return d(ar ? "رجوع للإغلاق · يُغلق تلقائيًا بعد " + (minutes == 1 ? "دقيقة" : minutes + " دقائق")
+                    : "Back to dismiss · closes by itself after " + minutes + " min");
+    }
+    String callCloseRow() { return ar ? "إغلاق شاشة الأذان" : "Close the call screen"; }
+    String callCloseHelp() { return ar ? "ثم تعود إلى ما كنت تشاهده" : "Then back to what you were watching"; }
+    /** In the order of the row's minutes: 0 (after the adhan), 1, 5, 10. */
+    String[] callCloseChoices() {
+        return ar ? new String[] {"بعد الأذان", "1 د", "5 د", "10 د"} : new String[] {"After adhan", "1 min", "5 min", "10 min"};
+    }
     String voiceRow() { return ar ? "صوت الأذان" : "Adhan voice"; }
     String voiceHelp() { return ar ? "لكل الصلوات عدا الفجر · يُسمع عند التنقل في القائمة" : "Every prayer but Fajr · plays as you move through the list"; }
     String fajrVoiceRow() { return ar ? "أذان الفجر" : "Fajr adhan"; }
@@ -167,29 +179,39 @@ final class Text {
         return ar ? "العصر: الجمهور (شافعي)" : "Asr: standard (Shafi‘i)";
     }
 
-    String methodName(CalculationMethod m) {
-        switch (m) {
-            case UMM_AL_QURA: return ar ? "أم القرى، مكة المكرمة" : "Umm al-Qura, Makkah";
-            case MUSLIM_WORLD_LEAGUE: return ar ? "رابطة العالم الإسلامي" : "Muslim World League";
-            case KARACHI: return ar ? "جامعة العلوم الإسلامية، كراتشي" : "University of Islamic Sciences, Karachi";
-            case DUBAI: return ar ? "دبي" : "Dubai";
-            case KUWAIT: return ar ? "الكويت" : "Kuwait";
-            case QATAR: return ar ? "قطر" : "Qatar";
-            case NORTH_AMERICA: return ar ? "الجمعية الإسلامية لأمريكا الشمالية" : "ISNA, North America";
-            case MOON_SIGHTING_COMMITTEE: return ar ? "لجنة رؤية الهلال" : "Moonsighting Committee";
-            case SINGAPORE: return ar ? "سنغافورة" : "Singapore";
+    String methodName(Method m) {
+        switch (m.id) {
+            case "UMM_AL_QURA": return ar ? "أم القرى، مكة المكرمة" : "Umm al-Qura, Makkah";
+            case "MUSLIM_WORLD_LEAGUE": return ar ? "رابطة العالم الإسلامي" : "Muslim World League";
+            case "KARACHI": return ar ? "جامعة العلوم الإسلامية، كراتشي" : "University of Islamic Sciences, Karachi";
+            case "DUBAI": return ar ? "دبي" : "Dubai";
+            case "KUWAIT": return ar ? "الكويت" : "Kuwait";
+            case "QATAR": return ar ? "قطر" : "Qatar";
+            case "NORTH_AMERICA": return ar ? "الجمعية الإسلامية لأمريكا الشمالية" : "ISNA, North America";
+            case "MOON_SIGHTING_COMMITTEE": return ar ? "لجنة رؤية الهلال" : "Moonsighting Committee";
+            case "SINGAPORE": return ar ? "سنغافورة" : "Singapore";
+            case "OMAN_AWQAF": return ar ? "وزارة الأوقاف والشؤون الدينية، سلطنة عُمان" : "Ministry of Awqaf, Oman";
+            case "MOROCCO_HABOUS": return ar ? "وزارة الأوقاف والشؤون الإسلامية، المملكة المغربية" : "Ministry of Habous, Morocco";
             default: return ar ? "الهيئة المصرية العامة للمساحة" : "Egyptian General Authority of Survey";
         }
     }
 
-    /** "Fajr angle 19.5° · Isha 17.5°", or Isha as minutes after Maghrib where the method fixes it that way. */
-    String methodAngles(CalculationMethod m) {
-        CalculationParameters p = m.getParameters();
+    /**
+     * "Fajr angle 19.5° · Isha 17.5°", or Isha as minutes after Maghrib where the method fixes it that way, and
+     * the minutes a method adds to Dhuhr, Asr and Maghrib where it does.
+     */
+    String methodAngles(Method m) {
+        CalculationParameters p = m.parameters();
         String fajr = (ar ? "زاوية الفجر " : "Fajr angle ") + trim(p.fajrAngle) + "°";
         String isha = p.ishaInterval > 0
             ? (ar ? "العشاء بعد المغرب بـ " + p.ishaInterval + " دقيقة" : "Isha " + p.ishaInterval + " min after Maghrib")
             : (ar ? "العشاء " : "Isha ") + trim(p.ishaAngle) + "°";
-        return d(fajr + " · " + isha);
+        int plus = m.dayAdjustment();
+        String extra = m == Method.MOROCCO_HABOUS
+            ? ar ? " · الظهر +5 دقائق · أفق كل مدينة" : " · Dhuhr +5 min · each city's horizon"
+            : plus == 0 ? ""
+            : ar ? " · +" + plus + " دقائق للظهر والعصر والمغرب" : " · Dhuhr, Asr and Maghrib +" + plus + " min";
+        return d(fajr + " · " + isha + extra);
     }
 
     private static String trim(double v) {
@@ -234,7 +256,16 @@ final class Text {
     String notSet() { return ar ? "لم يُحدَّد" : "Not set"; }
     String remind() { return ar ? "التنبيه قبل الصلاة" : "Remind me before prayer"; }
     String remindHelp() { return ar ? "على الرئيسية وفوق الفيديو" : "On Home and over video"; }
-    String[] remindChoices() { return ar ? new String[] {"10 د", "15 د", "إيقاف"} : new String[] {"10 min", "15 min", "Off"}; }
+    String[] remindChoices() {
+        return ar ? new String[] {"5 د", "10 د", "15 د", "20 د", "30 د", "إيقاف"}
+                  : new String[] {"5 min", "10 min", "15 min", "20 min", "30 min", "Off"};
+    }
+    String remindVoiceRow() { return ar ? "تذكير صوتي" : "Spoken reminder"; }
+    String remindVoiceHelp() { return ar ? "«اقترب موعد صلاة …» مع التذكير" : "Says «اقترب موعد صلاة …» with the reminder"; }
+    String announceRow() { return ar ? "إعلان دخول الوقت" : "Announce the time"; }
+    String announceHelp() {
+        return ar ? "«حان الآن موعد صلاة …» للصلاة التي أذانها متوقف" : "Says «حان الآن موعد صلاة …» when a prayer's adhan is off";
+    }
     String adhanRow() { return ar ? "الأذان" : "Adhan"; }
     String adhanHelp() { return ar ? "يُشغَّل عند دخول الوقت · يمكن إيقافه لكل صلاة" : "Plays when the time begins · can be muted per prayer"; }
     String language() { return ar ? "اللغة" : "Language"; }

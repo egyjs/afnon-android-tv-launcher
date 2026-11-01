@@ -23,7 +23,8 @@ calculation method used locally.
 
 ## 2. Add your TV
 
-Afnon is built and tested on a TCL 55P7K (Google TV, Android 12). If you run it on another TV,
+Afnon is built and tested on a TCL 55P7K (Google TV, Android 12), and has also run on a Super General (CVTE,
+Android 9) and a Xiaomi MiTV-MOOQ0 (Android TV 10); the README has notes for each. If you run it on another TV,
 tell us how it went, even if everything worked:
 
 - Model, Android version and RAM.
@@ -81,7 +82,7 @@ can't be committed, add them to `tools/fetch-adhans.sh`.
 
 - One topic per PR. Small is fine.
 - Say which TV you tested on, and attach screenshots.
-- `./gradlew assembleDebug` must build with no new warnings.
+- `./gradlew :app:assembleDebug` must build with no new warnings.
 - **No personal data.** Before you push, check screenshots and logs for your Wi-Fi name, IP
   addresses, serial numbers, your home city or room direction if you'd rather keep them private,
   and other apps' content playing behind Afnon. Never commit `state/` or `local.properties`.

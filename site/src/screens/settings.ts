@@ -3,7 +3,7 @@
 import voicesJson from '../data/adhans.json';
 import type { Ctx } from '../lib/ctx';
 import { CITIES, METHODS, REGIONS, STATIONS, cityOf, methodOf, stationOf, type Prefs, type Station } from '../lib/data';
-import { ASR, clock, hijri, methodParams } from '../lib/prayer';
+import { ASR, clock, dayAdjustment, hijri, methodParams } from '../lib/prayer';
 import type { Text } from '../lib/text';
 import { loadFacing } from './prayer-day';
 import { mockRows } from '../mocks/mocks';
@@ -40,7 +40,11 @@ function methodAngles(t: Text, m: string) {
   const isha = p.ishaInterval > 0
     ? t.ar ? `العشاء بعد المغرب بـ ${p.ishaInterval} دقيقة` : `Isha ${p.ishaInterval} min after Maghrib`
     : (t.ar ? 'العشاء ' : 'Isha ') + trim(p.ishaAngle) + '°';
-  return t.d(fajr + ' · ' + isha);
+  const plus = dayAdjustment(m);
+  const extra = m === 'MOROCCO_HABOUS'
+    ? t.ar ? ' · الظهر +5 دقائق · أفق كل مدينة' : " · Dhuhr +5 min · each city's horizon"
+    : plus === 0 ? '' : t.ar ? ` · +${plus} دقائق للظهر والعصر والمغرب` : ` · Dhuhr, Asr and Maghrib +${plus} min`;
+  return t.d(fajr + ' · ' + isha + extra);
 }
 
 export const stationChoice = (t: Text, s: Station) => (s.reciter ? t.station(s) : t.station(s) + t.sep() + t.stationWhere(s));
@@ -55,7 +59,9 @@ export const placeOf = (t: Text, c: (typeof CITIES)[number]) => (t.ar ? t.place(
 
 // ---------------------------------------------------------------- rows
 
-const REMIND = [10, 15, 0];
+/** Settings → Reminders, in the order of Text.remindChoices (a list on the TV: six are too many for a seg). */
+export const REMIND = [5, 10, 15, 20, 30, 0];
+const remindIndex = (p: SPrefs) => (REMIND.indexOf(p.remind) < 0 ? 2 : REMIND.indexOf(p.remind));
 const DARK = [0, 15, -1];
 const CLOCKS = ['system', '12', '24'] as const;
 
@@ -79,7 +85,7 @@ function realRowsFor(c: Ctx, section: number, radioOn: boolean): Row[] {
       { id: 'room', kind: 'value', label: t.s('roomTitle'), help: t.s('roomHelp'), value: facing < 0 ? t.s('notSet') : t.bearingLabel(facing) },
     ];
     case REMINDERS: return [
-      { id: 'remind', kind: 'seg', label: t.s('remind'), help: t.s('remindHelp'), segs: t.list('remindChoices').map(t.d), selected: Math.max(0, REMIND.indexOf(p.remind)) },
+      { id: 'remind', kind: 'value', label: t.s('remind'), help: t.s('remindHelp'), value: t.d(t.list('remindChoices')[remindIndex(p)]), selected: remindIndex(p) },
       { id: 'adhan', kind: 'toggle', label: t.s('adhanRow'), help: t.s('adhanHelp'), on: p.adhan },
       { id: 'voice', kind: 'value', label: t.s('voiceRow'), help: t.s('voiceHelp'), value: voiceName(t, p.voice, 'alafasy') },
       { id: 'voiceFajr', kind: 'value', label: t.s('fajrVoiceRow'), help: t.s('fajrVoiceHelp'), value: voiceName(t, p.voiceFajr, 'chebae_fajr') },

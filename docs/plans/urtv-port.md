@@ -9,11 +9,11 @@ checked on the TV and mirrored in `site/`.
 production build. Each item below names its mock: the mock is the spec, and the app must match it. Once an item ships,
 port it into the real screen component and delete its mock.
 
-## Phase 0: TV setup tools (done, not committed)
+## Phase 0: TV setup tools (done)
 
 | Item | Files |
 |---|---|
-| Safe home switch: tries Android's home setting first. Only where the firmware pins its own home does it disable `launcherx` and `setupwraith`, behind a 5-minute safety switch on the TV | `tools/set-home.sh`, `tools/deadman.sh`, `install.sh` |
+| Safe home switch: dropped in the merge with 0.7, where the home step in `tools/setup-steps.txt` (shared with the phone installer) does the same behind the same 5-minute safety switch | (main's) |
 | Lists: safe to turn off, ask first, never off. `disable.sh` takes a list and refuses the keep list | `tools/lists/*`, `disable.sh`, `keep.sh` |
 | Speed tweaks: animations at 0.5x, Play Store restricted in the background, cached-app freezer | `tools/tweaks.sh` |
 | `restore.sh` always brings back Google TV's home, its setup app and helpers | `restore.sh`, README, CHANGELOG, CLAUDE.md |

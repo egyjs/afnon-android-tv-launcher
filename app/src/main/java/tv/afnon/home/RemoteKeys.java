@@ -27,8 +27,11 @@ import java.util.Map;
  */
 public class RemoteKeys extends AccessibilityService {
 
-    /** Key name (TCL names resolve on this firmware only) or keycode -> the app it opens. */
-    private static final String[][] APP_KEYS = {
+    /**
+     * Key name (TCL names resolve on this firmware only) or keycode -> the app it opens. The default; the phone
+     * installer replaces it through {@link SetupProvider} (pref "keys": "KEY=package,KEY=package").
+     */
+    static final String[][] APP_KEYS = {
         {"KEYCODE_BUTTON_3", "com.google.android.youtube.tv"},
         {"KEYCODE_TCL_YOUTUBE", "com.google.android.youtube.tv"},
         {"KEYCODE_TCL_NETFLIX", "net.mbc.shahidTV"},
@@ -43,17 +46,22 @@ public class RemoteKeys extends AccessibilityService {
     private final Map<Integer, String> appKeys = new HashMap<>();
     /** The running watch, for Home's test hook; null while the service is off. */
     static PrayerWatch watch;
+    /** The running service, so a new button table applies at once; null while the service is off. */
+    private static RemoteKeys running;
+
+    /**
+     * Pref: false once the service was turned off in Settings; {@link #ensureOn} keeps it on otherwise. Unset counts
+     * as on: setup grants WRITE_SECURE_SETTINGS and turns the service on together, and TVs set up before this pref
+     * existed had lost the service too.
+     */
+    private static final String PREF_ON = "remote_on";
 
     @Override
     protected void onServiceConnected() {
         super.onServiceConnected();
-        appKeys.clear();
-        for (String[] k : APP_KEYS) {
-            int code = KeyEvent.keyCodeFromString(k[0]);
-            if (code > 0) appKeys.put(code, k[1]);
-        }
-        boolean tcl = TclKeys.install(this, targets());
-        filterKeys(!tcl && FirmwareKeys.shouldFilter(this));
+        Prefs.of(this).edit().putBoolean(PREF_ON, true).apply();
+        running = this;
+        applyKeys();
         // The radio may have left the TV's sleep timer off (a crash, a reboot mid-listen): put it back.
         Radio.restoreSleep(this);
         if (watch != null) watch.stop();
@@ -61,8 +69,80 @@ public class RemoteKeys extends AccessibilityService {
         watch.start();
     }
 
+    /** The button table: the saved one, else {@link #APP_KEYS}. */
+    static String[][] keys(android.content.Context c) {
+        String saved = Prefs.of(c).getString("keys", null);
+        if (saved == null) return APP_KEYS;
+        java.util.List<String[]> out = new java.util.ArrayList<>();
+        for (String pair : saved.split(",")) {
+            int eq = pair.indexOf('=');
+            if (eq > 0 && eq < pair.length() - 1) out.add(new String[] {pair.substring(0, eq).trim(), pair.substring(eq + 1).trim()});
+        }
+        return out.toArray(new String[0][]);
+    }
+
+    /** A key's code from its name ("KEYCODE_TCL_NETFLIX" or "TCL_NETFLIX") or its number ("4159"); 0 if unknown. */
+    static int code(String name) {
+        if (name.matches("\\d+")) return Integer.parseInt(name);
+        int code = KeyEvent.keyCodeFromString(name.startsWith("KEYCODE_") ? name : "KEYCODE_" + name);
+        return Math.max(code, 0);
+    }
+
+    /** Re-reads the button table and hands it to the firmware again. Main thread. */
+    static void reload() {
+        if (running != null) running.applyKeys();
+    }
+
+    private void applyKeys() {
+        appKeys.clear();
+        for (String[] k : keys(this)) {
+            int code = code(k[0]);
+            if (code > 0) appKeys.put(code, k[1]);
+        }
+        boolean tcl = TclKeys.install(this, targets());
+        filterKeys(!tcl && FirmwareKeys.shouldFilter(this));
+    }
+
+    /** Turned off in Settings (no longer listed there): stop {@link #ensureOn} from turning it back on. */
+    @Override
+    public boolean onUnbind(Intent intent) {
+        if (!listed(this)) Prefs.of(this).edit().putBoolean(PREF_ON, false).apply();
+        return super.onUnbind(intent);
+    }
+
+    /**
+     * Android drops an accessibility service from the enabled list when its app is force-stopped, which TV
+     * "cleaners" do (Xiaomi's TV Manager boost, for one), and the call to prayer then stays off until someone
+     * turns it on in Settings. Found off on a Xiaomi MiTV-MOOQ0 and on the TCL 55P7K. Home calls this; it lists the
+     * service again unless it was turned off in Settings. Needs the WRITE_SECURE_SETTINGS grant from setup.
+     */
+    static void ensureOn(android.content.Context c) {
+        if (!Prefs.of(c).getBoolean(PREF_ON, true) || listed(c)) return;
+        if (c.checkSelfPermission(android.Manifest.permission.WRITE_SECURE_SETTINGS)
+                != android.content.pm.PackageManager.PERMISSION_GRANTED) return;
+        String me = new ComponentName(c, RemoteKeys.class).flattenToShortString();
+        String s = Settings.Secure.getString(c.getContentResolver(), Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES);
+        try {
+            Settings.Secure.putString(c.getContentResolver(), Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES,
+                s == null || s.isEmpty() ? me : s + ":" + me);
+            Settings.Secure.putInt(c.getContentResolver(), Settings.Secure.ACCESSIBILITY_ENABLED, 1);
+        } catch (SecurityException ignored) {
+            // The grant was revoked between the check and the write.
+        }
+    }
+
+    /** Whether the TV's enabled accessibility services include this one. */
+    private static boolean listed(android.content.Context c) {
+        String s = Settings.Secure.getString(c.getContentResolver(), Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES);
+        if (s == null) return false;
+        ComponentName me = new ComponentName(c, RemoteKeys.class);
+        for (String entry : s.split(":")) if (me.equals(ComponentName.unflattenFromString(entry))) return true;
+        return false;
+    }
+
     @Override
     public void onDestroy() {
+        if (running == this) running = null;
         if (watch != null) watch.stop();
         watch = null;
         super.onDestroy();

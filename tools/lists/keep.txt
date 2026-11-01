@@ -34,7 +34,7 @@ com.google.android.gsf
 com.android.vending                    # Play Store: restrict it (optimize/tweaks.sh), never disable
 com.android.location.fused
 
-# Home screens: only tools/set-home.sh may disable these, behind the safety switch
+# Home screens: only the home step in tools/setup-steps.txt may disable these, behind the safety switch
 com.google.android.apps.tv.launcherx   # Google TV home
 com.google.android.tvlauncher          # Android TV home (older sets)
 com.google.android.tungsten.setupwraith
