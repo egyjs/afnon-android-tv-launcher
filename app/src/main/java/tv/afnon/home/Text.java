@@ -260,6 +260,8 @@ final class Text {
      */
     String[][] news() {
         if (ar) return new String[][] {
+            {"0.10",
+                "كل التطبيقات: اضغط مطولًا على تطبيق ثبّته واختر إلغاء التثبيت"},
             {"0.9",
                 "إعدادات الجهاز ← تحديث أفنون: يتحقّق من وجود إصدار جديد ويثبّته عند الضغط، ولا يتصل بالإنترنت وحده"},
             {"0.8.2",
@@ -302,6 +304,8 @@ final class Text {
                 "مرجع الآية «النساء 103» بالأرقام المختارة"},
         };
         return new String[][] {
+            {"0.10",
+                "All apps: hold OK on an app you installed and choose Uninstall"},
             {"0.9",
                 "Device settings → Afnon updates: checks for a new version and installs it when you press OK, never online on its own"},
             {"0.8.2",
