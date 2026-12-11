@@ -16,9 +16,10 @@ const apps = APPS.map((a, i) => ({ name: a[lang], icon: a.icon, fav: i < FAVS ? 
 const favNames = apps.slice(0, FAVS).map((a) => a.name);
 const site = t.ar ? 'على التلفاز يفتح هذا' : 'On the TV this opens';
 const menuText = {
-  earlier: t.s('moveEarlier'), later: t.s('moveLater'), cancel: t.s('cancel'),
+  earlier: t.s('moveEarlier'), later: t.s('moveLater'), uninstall: t.s('uninstall'), cancel: t.s('cancel'),
   instead: favNames.map((n) => t.s('putInPlaceOf', { app: n })),
   done: t.ar ? 'على التلفاز يُحفظ هذا الترتيب' : 'On the TV this arranges your favourites',
+  removed: t.ar ? 'على التلفاز يطلب أندرويد تأكيد الحذف' : 'On the TV Android asks you to confirm the uninstall',
 };
 ---
 <a class="ft back" href={href('', lang) + '#tv'} aria-label={t.s('back')} data-home data-name={t.s('back')} data-note={t.s('hintBackHome')}>
@@ -93,7 +94,8 @@ const menuText = {
       toastTimer = window.setTimeout(() => (toast.hidden = true), 2600);
     };
 
-    // The menu: for a favourite, move earlier/later; otherwise put it in place of one; always cancel.
+    // The menu: for a favourite, move earlier/later; otherwise put it in place of one; then uninstall (on the TV
+    // only for apps the user installed) and cancel.
     const menu = $('[data-menu]');
     const text = JSON.parse(menu.dataset.text!);
     let from: HTMLElement | null = null;
@@ -105,6 +107,7 @@ const menuText = {
       if (fav > 1) items.push(text.earlier);
       if (fav && fav < 4) items.push(text.later);
       if (!fav) items.push(...text.instead);
+      items.push(text.uninstall);
       $('[data-menu-title]').textContent = tile.dataset.name!;
       $('[data-menu-items]').replaceChildren(...[...items, text.cancel].map((label, i, all) => {
         const b = document.createElement('button');
@@ -116,7 +119,11 @@ const menuText = {
         b.dataset.navUp = nth(Math.max(1, i));
         b.dataset.navDown = nth(Math.min(all.length, i + 2));
         b.dataset.navLeft = b.dataset.navRight = nth(i + 1);
-        b.addEventListener('click', () => { closeMenu(); if (i < all.length - 1) say(text.done); });
+        b.addEventListener('click', () => {
+          closeMenu();
+          if (label === text.uninstall) say(text.removed);
+          else if (i < all.length - 1) say(text.done);
+        });
         return b;
       }));
       menu.hidden = false;

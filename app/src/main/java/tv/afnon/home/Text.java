@@ -172,10 +172,11 @@ final class Text {
     }
     String notFav() { return ar ? "اضغط مطولًا على OK لوضعه في المفضلة" : "Hold OK to put it in favourites"; }
     String hintOpen() { return ar ? "OK  فتح" : "OK  Open"; }
-    String hintHold() { return ar ? "اضغط مطولًا  ترتيب المفضلة" : "Hold OK  Arrange favourites"; }
+    String hintHold() { return ar ? "اضغط مطولًا  ترتيب المفضلة أو الحذف" : "Hold OK  Arrange or uninstall"; }
     String moveEarlier() { return ar ? "تقديمه في المفضلة" : "Move earlier in favourites"; }
     String moveLater() { return ar ? "تأخيره في المفضلة" : "Move later in favourites"; }
     String putInPlaceOf(String app) { return ar ? "ضعه في المفضلة مكان " + app : "Put in favourites instead of " + app; }
+    String uninstall() { return ar ? "إلغاء تثبيت التطبيق" : "Uninstall"; }
     String cancel() { return ar ? "إلغاء" : "Cancel"; }
     String favourite() { return ar ? "مفضل" : "Favourite"; }
 

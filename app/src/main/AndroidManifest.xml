@@ -19,6 +19,8 @@
          install appop is set at setup; on Android 12+ the second lets the update go in without a dialog. -->
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
     <uses-permission android:name="android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION" />
+    <!-- All apps: hold OK, Uninstall (Android asks the user to confirm). -->
+    <uses-permission android:name="android.permission.REQUEST_DELETE_PACKAGES" />
     <!-- Reading the Wi-Fi network name needs location on Android 9+. Granted with pm grant at install,
          never requested at runtime. -->
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"

@@ -60,6 +60,9 @@ final class Apps {
     private static List<String> cached;
     private static long cachedAt;
 
+    /** Drops the cached app list, after an install or uninstall. */
+    static void forget() { cached = null; }
+
     /**
      * Every app that has a TV or a phone-style launcher entry, one per package, not hidden. Cached for two
      * seconds: one screen build asks several times, and each query is slow on this TV.

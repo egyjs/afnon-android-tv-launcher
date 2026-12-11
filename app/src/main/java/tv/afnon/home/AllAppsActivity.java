@@ -1,6 +1,9 @@
 package tv.afnon.home;
 
 import android.content.Intent;
+import android.content.pm.ApplicationInfo;
+import android.content.pm.PackageManager;
+import android.net.Uri;
 import android.graphics.drawable.GradientDrawable;
 import android.text.TextUtils;
 import android.view.Gravity;
@@ -20,7 +23,7 @@ import java.util.List;
  * All apps (design/AllApps.dc.html): five columns, three rows in view, paging a row at a time. The info bar
  * names the focused app and its place in favourites. Hold OK arranges favourites: a favourite moves earlier or
  * later; any other app can take a favourite's place (Home always has four). The chip shows the next prayer and
- * opens Prayer day; Back returns Home.
+ * opens Prayer day; Back returns Home. The same menu uninstalls apps the user installed.
  */
 public class AllAppsActivity extends Screen {
 
@@ -48,6 +51,8 @@ public class AllAppsActivity extends Screen {
     private boolean swallowOkUp;
     /** The tile the menu was opened from, focused again when it closes without a change. */
     private int menuFrom;
+    /** The app sent to the system uninstaller, checked again when the screen comes back. */
+    private String uninstalling;
 
     @Override
     void build() {
@@ -330,6 +335,7 @@ public class AllAppsActivity extends Screen {
                 menuActions.add(() -> replaceFav(slot, pkg));
             }
         }
+        if (removable(pkg)) { labels.add(t.uninstall()); menuActions.add(() -> uninstall(pkg)); }
         labels.add(t.cancel());
         menuActions.add(null);
 
@@ -402,6 +408,46 @@ public class AllAppsActivity extends Screen {
         menu = null;
         if (choice >= 0 && choice < menuActions.size() - 1) menuActions.get(choice).run();
         else focusTile(menuFrom);
+    }
+
+    /** Apps the user installed (or a system app's update); never Afnon itself. */
+    private boolean removable(String pkg) {
+        if (pkg.equals(getPackageName())) return false;
+        try {
+            int f = getPackageManager().getApplicationInfo(pkg, 0).flags;
+            return (f & ApplicationInfo.FLAG_SYSTEM) == 0 || (f & ApplicationInfo.FLAG_UPDATED_SYSTEM_APP) != 0;
+        } catch (PackageManager.NameNotFoundException e) {
+            return false;
+        }
+    }
+
+    /** Android's own confirmation dialog does the removal; onResume rebuilds the grid if it went. */
+    private void uninstall(String pkg) {
+        uninstalling = pkg;
+        focusTile(menuFrom);
+        try {
+            startActivity(new Intent(Intent.ACTION_DELETE, Uri.fromParts("package", pkg, null)));
+        } catch (RuntimeException e) {
+            uninstalling = null;
+        }
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        String pkg = uninstalling;
+        uninstalling = null;
+        if (pkg == null) return;
+        try {
+            getPackageManager().getApplicationInfo(pkg, 0);
+            focusPkg = pkg;
+        } catch (PackageManager.NameNotFoundException gone) {
+            int at = apps.indexOf(pkg);
+            if (at >= 0 && at + 1 < apps.size()) focusPkg = apps.get(at + 1);
+            else if (at > 0) focusPkg = apps.get(at - 1);
+        }
+        Apps.forget();
+        build();
     }
 
     private void swapFav(int a, int b, String pkg) {

@@ -4,6 +4,10 @@ All notable changes to Afnon. Versions match `versionName` in `app/build.gradle`
 
 ## [Unreleased]
 
+### Added
+- All apps: hold OK on an app you installed and choose **Uninstall**; Android asks to confirm. System apps
+  are not offered (for an updated one it removes the updates), nor is Afnon itself.
+
 ## [0.9] - 2026-11-15
 
 ### Added
