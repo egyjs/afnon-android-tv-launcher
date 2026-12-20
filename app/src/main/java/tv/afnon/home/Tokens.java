@@ -3,8 +3,9 @@ package tv.afnon.home;
 // Generated from afnon-mihrab/tokens.json by site/scripts/tokens.mjs. Do not edit: run `npm run tokens` in site/.
 
 /**
- * Design tokens in px at 1920×1080. Multiply lengths by {@link Ui#px}. Colours are the day palette until
- * {@link #use} switches them to night mode's (afnon-mihrab/tokens.night.json).
+ * Design tokens in px at 1920×1080. Multiply lengths by {@link Ui#px}. Colours are the day palette in lapis until
+ * {@link #use} switches them to another colour scheme (afnon-mihrab/tokens.themes.json) or to night mode's
+ * (afnon-mihrab/tokens.night.json).
  */
 final class Tokens {
     private Tokens() {}
@@ -270,56 +271,64 @@ final class Tokens {
     /** timing.approach: Before a prayer, the arch switches to its approaching outline */
     static final int APPROACH_MIN = 15;
 
-    /** Whether the colours above are night mode's. */
+    /** Colour schemes (Settings → Display → Colours) by the id Prefs saves, in Text.themes() order. */
+    static final String[] THEMES = {"lapis", "emerald", "deep-emerald", "turquoise", "burgundy", "plum", "kiswa"};
+
+    /** Which of {@link #THEMES} the colours above are, by day. */
+    static int theme;
+
+    /** Whether the colours above are night mode's, which replace any scheme's. */
     static boolean night;
 
     /**
-     * The day or the night palette for every colour above. Views take their colours when they are built, so a
-     * screen in front rebuilds after a switch; the others build in the new palette when they next open.
+     * A colour scheme by day, or the night palette, for every colour above. Views take their colours when they are
+     * built, so a screen in front rebuilds after a switch; the others build in the new palette when they next open.
      */
-    static void use(boolean night) {
-        if (Tokens.night == night) return;
+    static void use(int theme, boolean night) {
+        if (theme < 0 || theme >= THEMES.length) theme = 0;
+        if (Tokens.theme == theme && Tokens.night == night) return;
+        Tokens.theme = theme;
         Tokens.night = night;
-        LAPIS_950 = night ? 0xFF090806 : 0xFF0A1730;
-        LAPIS_900 = night ? 0xFF0B0A08 : 0xFF0C1B33;
-        LAPIS_800 = night ? 0xFF17140F : 0xFF12264A;
-        LAPIS_700 = night ? 0xFF221D16 : 0xFF1A3360;
+        LAPIS_950 = night ? 0xFF090806 : Schemes.LAPIS_950[theme];
+        LAPIS_900 = night ? 0xFF0B0A08 : Schemes.LAPIS_900[theme];
+        LAPIS_800 = night ? 0xFF17140F : Schemes.LAPIS_800[theme];
+        LAPIS_700 = night ? 0xFF221D16 : Schemes.LAPIS_700[theme];
         GOLD_400 = night ? 0xFF84703F : 0xFFD8B46A;
         GOLD_200 = night ? 0xFF93835C : 0xFFF0D79C;
         PLASTER_100 = night ? 0xFF8F877A : 0xFFEFE7D6;
-        MIST_400 = night ? 0xFF6A655C : 0xFF9FB0CC;
-        DISABLED_TEXT = night ? 0xFF57524A : 0xFF6F7F9C;
-        LAPIS_800_60 = night ? 0x9917140F : 0x9912264A;
+        MIST_400 = night ? 0xFF6A655C : Schemes.MIST_400[theme];
+        DISABLED_TEXT = night ? 0xFF57524A : Schemes.DISABLED_TEXT[theme];
+        LAPIS_800_60 = night ? 0x9917140F : Schemes.LAPIS_800_60[theme];
         GOLD_400_60 = night ? 0x9984703F : 0x99D8B46A;
         LINE_SOFT = night ? 0x388F877A : 0x40EFE7D6;
         LINE_DASH = night ? 0x458F877A : 0x4DEFE7D6;
         ARCH_INNER = night ? 0x7384703F : 0x73D8B46A;
-        BELL_OFF_BORDER = night ? 0x666A655C : 0x669FB0CC;
+        BELL_OFF_BORDER = night ? 0x666A655C : Schemes.BELL_OFF_BORDER[theme];
         BANNER_TRACK = night ? 0x4084703F : 0x40D8B46A;
-        SEG_TRACK_FOCUSED = night ? 0x4D0B0A08 : 0x260C1B33;
+        SEG_TRACK_FOCUSED = night ? 0x4D0B0A08 : Schemes.SEG_TRACK_FOCUSED[theme];
         QIBLA_RING = night ? 0x1A8F877A : 0x1AEFE7D6;
         QIBLA_TICK = night ? 0x738F877A : 0x80EFE7D6;
-        SCRIM = night ? 0xF0070605 : 0xF0081224;
-        SCRIM_MENU = night ? 0xF00B0A08 : 0xEB0C1B33;
-        SCRIM_PANEL = night ? 0xB8050403 : 0xB8060D1A;
-        PATTERN_LINE = night ? 0x0F84703F : 0x12D8B46A;
+        SCRIM = night ? 0xF0070605 : Schemes.SCRIM[theme];
+        SCRIM_MENU = night ? 0xF00B0A08 : Schemes.SCRIM_MENU[theme];
+        SCRIM_PANEL = night ? 0xB8050403 : Schemes.SCRIM_PANEL[theme];
+        PATTERN_LINE = night ? 0x0F84703F : Schemes.PATTERN_LINE[theme];
         APP_ICON_TINT = night ? 0xFFA0927A : 0xFFFFFFFF;
         ON_PLASTER_LABEL = night ? 0xFF84703F : 0xFF5A4A22;
-        ON_PLASTER_SECONDARY = night ? 0xFF6A655C : 0xFF3D4A63;
-        ON_PLASTER_BORDER = night ? 0x8084703F : 0x990C1B33;
-        ON_PLASTER_BUTTON_BORDER = night ? 0x598F877A : 0x590C1B33;
+        ON_PLASTER_SECONDARY = night ? 0xFF6A655C : Schemes.ON_PLASTER_SECONDARY[theme];
+        ON_PLASTER_BORDER = night ? 0x8084703F : Schemes.ON_PLASTER_BORDER[theme];
+        ON_PLASTER_BUTTON_BORDER = night ? 0x598F877A : Schemes.ON_PLASTER_BUTTON_BORDER[theme];
         CARD_FILL = night ? 0xFF221D16 : 0xFFEFE7D6;
-        CARD_TEXT = night ? 0xFFA99C80 : 0xFF0C1B33;
+        CARD_TEXT = night ? 0xFFA99C80 : Schemes.CARD_TEXT[theme];
         CURRENT_FILL = night ? 0xFF2A241B : 0xFFEFE7D6;
-        CURRENT_TEXT = night ? 0xFFB0A27F : 0xFF0C1B33;
+        CURRENT_TEXT = night ? 0xFFB0A27F : Schemes.CURRENT_TEXT[theme];
         SCREENSAVER_TEXT = night ? 0xFF6A655C : 0xFFA69F90;
         SCREENSAVER_TEXT_DIM = night ? 0xFF4F4B44 : 0xFF7D7769;
         SCREENSAVER_NEXT = night ? 0xFF75684A : 0xFFB8A578;
         SCREENSAVER_ARCH_LINE = night ? 0x4784703F : 0x59D8B46A;
         FOCUS_FILL = night ? 0xFF3A3022 : 0xFFD8B46A;
-        FOCUS_TEXT = night ? 0xFFCDB68A : 0xFF0C1B33;
+        FOCUS_TEXT = night ? 0xFFCDB68A : Schemes.FOCUS_TEXT[theme];
         FOCUS_RING_COLOR = night ? 0xFFA8987A : 0xFFEFE7D6;
-        FOCUS_ON_LIGHT_FILL = night ? 0xFF0B0A08 : 0xFF0C1B33;
+        FOCUS_ON_LIGHT_FILL = night ? 0xFF0B0A08 : Schemes.FOCUS_ON_LIGHT_FILL[theme];
         FOCUS_ON_LIGHT_TEXT = night ? 0xFF8F877A : 0xFFEFE7D6;
         FOCUS_ON_LIGHT_RING_COLOR = night ? 0xFF84703F : 0xFFD8B46A;
         FOCUS_PRESSED_FILL = night ? 0xFF93835C : 0xFFF0D79C;
@@ -328,5 +337,29 @@ final class Tokens {
         BORDER_ARCH_APPROACHING_COLOR = night ? 0xFF93835C : 0xFFF0D79C;
         BORDER_NEXT_PRAYER_COLOR = night ? 0xFF84703F : 0xFFD8B46A;
         BORDER_CHIP_COLOR = night ? 0x388F877A : 0x40EFE7D6;
+    }
+
+    /** Each colour that a scheme changes, by scheme in {@link #THEMES} order (also Settings' samples of each). */
+    static final class Schemes {
+        static final int[] LAPIS_950 = {0xFF0A1730, 0xFF01381D, 0xFF001E10, 0xFF01262E, 0xFF360B12, 0xFF2C102B, 0xFF181818};
+        static final int[] LAPIS_900 = {0xFF0C1B33, 0xFF003C1F, 0xFF012213, 0xFF002A33, 0xFF3A0F16, 0xFF30142E, 0xFF1B1B1B};
+        static final int[] LAPIS_800 = {0xFF12264A, 0xFF004B28, 0xFF00301D, 0xFF013842, 0xFF51111D, 0xFF431940, 0xFF272727};
+        static final int[] LAPIS_700 = {0xFF1A3360, 0xFF015C32, 0xFF004027, 0xFF044754, 0xFF671826, 0xFF562253, 0xFF353535};
+        static final int[] MIST_400 = {0xFF9FB0CC, 0xFF99B8A3, 0xFF97B8A5, 0xFF8FB7C1, 0xFFCAA4A6, 0xFFC0A5BD, 0xFFBCAD8F};
+        static final int[] DISABLED_TEXT = {0xFF6F7F9C, 0xFF688772, 0xFF668875, 0xFF5D8691, 0xFF997375, 0xFF90748C, 0xFF8C7D5D};
+        static final int[] LAPIS_800_60 = {0x9912264A, 0x99004B28, 0x9900301D, 0x99013842, 0x9951111D, 0x99431940, 0x99272727};
+        static final int[] BELL_OFF_BORDER = {0x669FB0CC, 0x6699B8A3, 0x6697B8A5, 0x668FB7C1, 0x66CAA4A6, 0x66C0A5BD, 0x66BCAD8F};
+        static final int[] SEG_TRACK_FOCUSED = {0x260C1B33, 0x26003C1F, 0x26012213, 0x26002A33, 0x263A0F16, 0x2630142E, 0x261B1B1B};
+        static final int[] SCRIM = {0xF0081224, 0xF0023018, 0xF001180C, 0xF0012026, 0xF02A0B0F, 0xF0230E21, 0xF0121212};
+        static final int[] SCRIM_MENU = {0xEB0C1B33, 0xEB003C1F, 0xEB012213, 0xEB002A33, 0xEB3A0F16, 0xEB30142E, 0xEB1B1B1B};
+        static final int[] SCRIM_PANEL = {0xB8060D1A, 0xB8012A14, 0xB8021109, 0xB8011A20, 0xB820090C, 0xB81A0B19, 0xB80D0D0D};
+        static final int[] PATTERN_LINE = {0x12D8B46A, 0x1AD8B46A, 0x12D8B46A, 0x14D8B46A, 0x14D8B46A, 0x12D8B46A, 0x12D8B46A};
+        static final int[] ON_PLASTER_SECONDARY = {0xFF3D4A63, 0xFF025931, 0xFF335241, 0xFF045362, 0xFF663C40, 0xFF5B3F58, 0xFF4A4A4A};
+        static final int[] ON_PLASTER_BORDER = {0x990C1B33, 0x9900230F, 0x99012213, 0x99012026, 0x99340A11, 0x992B0F29, 0x991B1B1B};
+        static final int[] ON_PLASTER_BUTTON_BORDER = {0x590C1B33, 0x5900230F, 0x59012213, 0x59012026, 0x59340A11, 0x592B0F29, 0x591B1B1B};
+        static final int[] CARD_TEXT = {0xFF0C1B33, 0xFF003C1F, 0xFF012213, 0xFF002A33, 0xFF3A0F16, 0xFF30142E, 0xFF1B1B1B};
+        static final int[] CURRENT_TEXT = {0xFF0C1B33, 0xFF003C1F, 0xFF012213, 0xFF002A33, 0xFF3A0F16, 0xFF30142E, 0xFF1B1B1B};
+        static final int[] FOCUS_TEXT = {0xFF0C1B33, 0xFF003C1F, 0xFF012213, 0xFF002A33, 0xFF3A0F16, 0xFF30142E, 0xFF1B1B1B};
+        static final int[] FOCUS_ON_LIGHT_FILL = {0xFF0C1B33, 0xFF003C1F, 0xFF012213, 0xFF002A33, 0xFF3A0F16, 0xFF30142E, 0xFF1B1B1B};
     }
 }

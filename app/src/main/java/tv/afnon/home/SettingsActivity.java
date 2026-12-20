@@ -440,6 +440,21 @@ public class SettingsActivity extends Screen {
                     int selected() { return Math.max(0, Arrays.asList(values).indexOf(Prefs.clock(c))); }
                     void select(int i) { prefs().edit().putString("clock", values[i]).apply(); readClockFormat(); }
                 },
+                new Row(VALUE) {
+                    String label() { return t.themeRow(); }
+                    String help() { return t.themeHelp(); }
+                    String value() { return t.themes()[Prefs.theme(c)]; }
+                    // Every colour changes, as for night mode: rebuild this screen where it is, in the new scheme.
+                    void open() {
+                        // Each scheme's sample: its ground, with its raised colour in the middle.
+                        int[][] samples = new int[Tokens.THEMES.length][];
+                        for (int i = 0; i < samples.length; i++) {
+                            samples[i] = new int[] {Tokens.Schemes.LAPIS_900[i], Tokens.Schemes.LAPIS_700[i]};
+                        }
+                        openChooser(t.themeRow(), t.themes(), samples, Prefs.theme(c),
+                            i -> { Prefs.setTheme(c, i); relaunch(); }, null);
+                    }
+                },
                 new Row(TOGGLE) {
                     String label() { return t.nightRow(); }
                     String help() { return t.nightHelp(); }

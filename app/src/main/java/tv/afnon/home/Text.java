@@ -399,6 +399,13 @@ final class Text {
     String clockRow() { return ar ? "الساعة" : "Clock"; }
     String clockHelp() { return ar ? "«التلفاز» يتبع إعداد الوقت في التلفاز" : "“TV” follows the TV's time setting"; }
     String[] clocks() { return ar ? new String[] {"التلفاز", "12 س", "24 س"} : new String[] {"TV", "12 h", "24 h"}; }
+    // Colour schemes: Settings → Display → Colours. themes() names Tokens.THEMES, in the same order.
+    String themeRow() { return ar ? "الألوان" : "Colours"; }
+    String themeHelp() { return ar ? "للوضع الليلي ألوانه الخاصة" : "Night mode keeps its own colours"; }
+    String[] themes() {
+        return ar ? new String[] {"لازوردي", "زمردي", "زمردي داكن", "فيروزي", "عنابي", "برقوقي", "أسود الكسوة"}
+            : new String[] {"Lapis", "Emerald", "Deep emerald", "Turquoise", "Burgundy", "Plum", "Kiswa black"};
+    }
     // Night mode: Settings → Display, and the moon button beside Home's Settings.
     String nightRow() { return ar ? "الوضع الليلي" : "Night mode"; }
     String nightHelp() { return ar ? "ألوان أهدأ وأخفت للمشاهدة ليلًا" : "Calmer, dimmer colours for watching at night"; }

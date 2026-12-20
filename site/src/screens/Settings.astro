@@ -34,7 +34,7 @@ const { t, lang } = ctx;
 <script>
   import { live } from '../scripts/live';
   import { href } from '../lib/site';
-  import { CITIES, METHODS, cityOf, stationOf } from '../lib/data';
+  import { CITIES, METHODS, THEMES, THEME_SWATCHES, cityOf, stationOf, themeOf } from '../lib/data';
   import type { Ctx } from '../lib/ctx';
   import type { Lang } from '../lib/text';
   import {
@@ -227,6 +227,10 @@ const { t, lang } = ctx;
         } else if (r.id === 'remind') {
           open(ctx.t.s('remind'), ctx.t.list('remindChoices').map((s, k) => ({ label: ctx.t.d(s), chosen: k === r.selected })),
             (k) => save({ ...p(), remind: REMIND[k] }));
+        } else if (r.id === 'theme') {
+          // Every colour changes, as for night mode (live.ts puts the scheme on the stage).
+          open(ctx.t.s('themeRow'), ctx.t.list('themes').map((s, k) => ({ label: s, chosen: k === themeOf(ctx.prefs), swatch: THEME_SWATCHES[k] })),
+            (k) => save({ ...p(), theme: THEMES[k] }));
         } else if (r.id === 'station') openStationGroups();
         else if (r.id === 'voice' || r.id === 'voiceFajr') openVoices(r.id === 'voiceFajr');
         else if (r.id === 'room') location.href = href('prayer-day', lang) + '#tv';

@@ -5,6 +5,10 @@
 // Night mode: afnon-mihrab/tokens.night.json overrides colours by the same paths (references follow), the usual
 // Style Dictionary theme. Tokens.java gets both palettes, its colours as fields that Tokens.use(night) switches,
 // and colors.xml the night colours that differ, as night_<name>.
+// Colour schemes (Settings → Display → Colours): afnon-mihrab/tokens.themes.json, one override like the night one
+// per scheme after tokens.json's own (lapis). Tokens.java gets each changed colour by scheme, which
+// Tokens.use(theme, night) picks from (night mode's palette replaces any scheme), and tokens.css a
+// .tv[data-theme='<id>'] block per scheme. colors.xml keeps lapis: the window behind the screens is never seen.
 // `--check` writes nothing and fails if the app's committed outputs differ (for CI).
 import StyleDictionary from 'style-dictionary';
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
@@ -31,6 +35,9 @@ const durationMs = (v) => {
 /** Night values by Java name (colours only), filled in from tokens.night.json before the formats run. */
 const night = new Map();
 const nightAndroid = new Map();
+/** Scheme ids in Settings order (lapis, then tokens.themes.json's), and each one's colours by Java name. */
+const themeIds = ['lapis'];
+const themeColors = [];
 
 function javaLine(t) {
   const v = t.$value;
@@ -67,34 +74,55 @@ StyleDictionary.registerFormat({
       })
       .filter(Boolean)
       .join('\n');
-    const changes = dictionary.allTokens
-      .filter((t) => t.$type === 'color' && night.get(constName(t)) !== t.$value)
-      .map((t) => `        ${constName(t)} = night ? ${javaColor(night.get(constName(t)))} : ${javaColor(t.$value)};`)
+    const colors = dictionary.allTokens.filter((t) => t.$type === 'color');
+    const byScheme = (t) => themeColors.map((m) => m.get(constName(t)) ?? t.$value);
+    const varies = (t) => byScheme(t).some((v) => v !== t.$value);
+    const changes = colors
+      .filter((t) => night.get(constName(t)) !== t.$value || varies(t))
+      .map((t) => `        ${constName(t)} = night ? ${javaColor(night.get(constName(t)))} : `
+        + (varies(t) ? `Schemes.${constName(t)}[theme];` : `${javaColor(t.$value)};`))
+      .join('\n');
+    const schemes = colors.filter(varies)
+      .map((t) => `        static final int[] ${constName(t)} = {${byScheme(t).map(javaColor).join(', ')}};`)
       .join('\n');
     return `package tv.afnon.home;
 
 // ${HEADER}
 
 /**
- * Design tokens in px at 1920×1080. Multiply lengths by {@link Ui#px}. Colours are the day palette until
- * {@link #use} switches them to night mode's (afnon-mihrab/tokens.night.json).
+ * Design tokens in px at 1920×1080. Multiply lengths by {@link Ui#px}. Colours are the day palette in lapis until
+ * {@link #use} switches them to another colour scheme (afnon-mihrab/tokens.themes.json) or to night mode's
+ * (afnon-mihrab/tokens.night.json).
  */
 final class Tokens {
     private Tokens() {}
 
 ${body}
 
-    /** Whether the colours above are night mode's. */
+    /** Colour schemes (Settings → Display → Colours) by the id Prefs saves, in Text.themes() order. */
+    static final String[] THEMES = {${themeIds.map((id) => `"${id}"`).join(', ')}};
+
+    /** Which of {@link #THEMES} the colours above are, by day. */
+    static int theme;
+
+    /** Whether the colours above are night mode's, which replace any scheme's. */
     static boolean night;
 
     /**
-     * The day or the night palette for every colour above. Views take their colours when they are built, so a
-     * screen in front rebuilds after a switch; the others build in the new palette when they next open.
+     * A colour scheme by day, or the night palette, for every colour above. Views take their colours when they are
+     * built, so a screen in front rebuilds after a switch; the others build in the new palette when they next open.
      */
-    static void use(boolean night) {
-        if (Tokens.night == night) return;
+    static void use(int theme, boolean night) {
+        if (theme < 0 || theme >= THEMES.length) theme = 0;
+        if (Tokens.theme == theme && Tokens.night == night) return;
+        Tokens.theme = theme;
         Tokens.night = night;
 ${changes}
+    }
+
+    /** Each colour that a scheme changes, by scheme in {@link #THEMES} order (also Settings' samples of each). */
+    static final class Schemes {
+${schemes}
     }
 }
 `;
@@ -118,15 +146,23 @@ StyleDictionary.registerFormat({
 
 const DAY = resolve(root, 'afnon-mihrab/tokens.json');
 const NIGHT = resolve(root, 'afnon-mihrab/tokens.night.json');
+const THEMES = resolve(root, 'afnon-mihrab/tokens.themes.json');
 
-// Every night token must override a day one: a misspelt path would otherwise add a colour nothing reads.
+// Every night or scheme token must override a day one: a misspelt path would otherwise add a colour nothing reads.
 const leaves = (o, at = []) => Object.entries(o).flatMap(([k, v]) =>
   k.startsWith('$') || typeof v !== 'object' ? [] : '$value' in v ? [[...at, k].join('.')] : leaves(v, [...at, k]));
-const dayPaths = new Set(leaves(JSON.parse(readFileSync(DAY, 'utf8'))));
-const unknown = leaves(JSON.parse(readFileSync(NIGHT, 'utf8'))).filter((p) => !dayPaths.has(p));
-if (unknown.length) {
-  console.error('tokens.night.json has paths that tokens.json lacks:\n  ' + unknown.join('\n  '));
-  process.exit(1);
+const dayTokens = JSON.parse(readFileSync(DAY, 'utf8'));
+const dayPaths = new Set(leaves(dayTokens));
+const themes = JSON.parse(readFileSync(THEMES, 'utf8'));
+const schemeIds = Object.keys(themes).filter((k) => !k.startsWith('$'));
+const overrides = [['tokens.night.json', JSON.parse(readFileSync(NIGHT, 'utf8'))],
+  ...schemeIds.map((id) => [`tokens.themes.json "${id}"`, themes[id]])];
+for (const [name, tokens] of overrides) {
+  const unknown = leaves(tokens).filter((p) => !dayPaths.has(p));
+  if (unknown.length) {
+    console.error(`${name} has paths that tokens.json lacks:\n  ` + unknown.join('\n  '));
+    process.exit(1);
+  }
 }
 
 // The night theme: tokens.json underneath, tokens.night.json on top; references resolve against the merge.
@@ -147,6 +183,35 @@ const nightCss = new Map();
 for (const t of (await sdNight.getPlatformTokens('css')).allTokens) if (t.$type === 'color') nightCss.set(t.name, t.$value);
 for (const t of (await sdNight.getPlatformTokens('android')).allTokens) {
   if (t.path[0] === 'color') nightAndroid.set(path(t).join('_').replace(/-/g, '_'), t.$value);
+}
+
+// Each colour scheme the same way: tokens.json with the scheme on top. Lapis is tokens.json itself, so its colours
+// are Tokens.java's field values (an empty map: every colour falls back to the day value).
+const merge = (a, b) => {
+  const out = { ...a };
+  for (const [k, v] of Object.entries(b)) {
+    out[k] = v && typeof v === 'object' && !('$value' in v) && a[k] ? merge(a[k], v) : v;
+  }
+  return out;
+};
+themeColors.push(new Map());
+/** The site's block for each scheme after lapis: its id and every colour's resolved value (as for night). */
+const themeCss = [];
+for (const id of schemeIds) {
+  const sdTheme = new StyleDictionary({
+    tokens: merge(dayTokens, themes[id]),
+    log: { verbosity: 'silent', warnings: 'error' },
+    platforms: {
+      java: { transforms: ['attribute/cti', 'name/constant', 'color/hex8android'] },
+      css: { transforms: ['attribute/cti', 'name/kebab', 'color/css'] },
+    },
+  });
+  const java = new Map(), css = new Map();
+  for (const t of (await sdTheme.getPlatformTokens('java')).allTokens) if (t.$type === 'color') java.set(constName(t), t.$value);
+  for (const t of (await sdTheme.getPlatformTokens('css')).allTokens) if (t.$type === 'color') css.set(t.name, t.$value);
+  themeIds.push(id);
+  themeColors.push(java);
+  themeCss.push([id, css]);
 }
 
 const sd = new StyleDictionary({
@@ -177,6 +242,12 @@ for (const platform of check ? ['java', 'android'] : ['css', 'java', 'android'])
   for (let { output, destination } of await sd.formatPlatform(platform)) {
     if (platform === 'css') {
       const day = (await sd.getPlatformTokens('css')).allTokens.filter((t) => t.$type === 'color');
+      for (const [id, css] of themeCss) {
+        const lines = day.filter((t) => css.get(t.name) !== t.$value).map((t) => `  --${t.name}: ${css.get(t.name)};`);
+        output += `\n/* Colour scheme "${id}" (afnon-mihrab/tokens.themes.json): the colours that differ, on the TV stage. */\n`
+          + `.tv[data-theme='${id}'] {\n${lines.join('\n')}\n}\n`;
+      }
+      // Night mode last, so that it wins over any scheme.
       const lines = day.filter((t) => nightCss.get(t.name) !== t.$value).map((t) => `  --${t.name}: ${nightCss.get(t.name)};`);
       output += `\n/* Night mode (afnon-mihrab/tokens.night.json): the colours that differ, on the TV stage. */\n`
         + `.tv[data-night] {\n${lines.join('\n')}\n}\n`;

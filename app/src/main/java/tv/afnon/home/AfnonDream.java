@@ -67,7 +67,7 @@ public class AfnonDream extends DreamService {
         Ui.init(this);
         t = Screen.loadText(this);
         // Night mode dims the screensaver's text and arch too (tokens.night.json, screensaver.*).
-        Tokens.use(Prefs.night(this));
+        Prefs.usePalette(this);
         int ink = Tokens.SCREENSAVER_TEXT, dim = Tokens.SCREENSAVER_TEXT_DIM, gold = Tokens.SCREENSAVER_NEXT;
 
         Typeface ui = getResources().getFont(R.font.alexandria_regular);
