@@ -114,6 +114,7 @@ export function rowsFor(c: Ctx, section: number, radioOn = false): Row[] {
       { id: 'clock', kind: 'seg', label: t.s('clockRow'), help: t.s('clockHelp'), segs: t.list('clocks').map(t.d), selected: Math.max(0, CLOCKS.indexOf(p.clock)) },
       { id: 'theme', kind: 'value', label: t.s('themeRow'), help: t.s('themeHelp'), value: t.list('themes')[themeOf(p)] },
       { id: 'night', kind: 'toggle', label: t.s('nightRow'), help: t.s('nightHelp'), on: !!p.night },
+      { id: 'favIcons', kind: 'toggle', label: t.s('favIconsRow'), help: t.s('favIconsHelp'), on: !!p.favIcons },
     ];
     case NETWORK: return [{ id: 'network', kind: 'value', label: t.s('networkRow'), help: t.s('networkHelp'), value: '' }];
     default: return [

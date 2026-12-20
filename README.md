@@ -139,7 +139,7 @@ on an Android phone (8 or later) on the same Wi-Fi as the TV, open it and follow
 3. **Install.** The latest `afnon.apk` from this repo's releases (skipped when the TV already has it), then the
    steps in [`tools/setup-steps.txt`](tools/setup-steps.txt) at that release's tag, the same file
    `tools/install.sh` runs.
-4. **Make it yours.** The city and prayer settings, the four favourites (with the TV's own app icons) and a
+4. **Make it yours.** The city and prayer settings, up to six favourites (with the TV's own app icons) and a
    cleanup: ads, tracking and preloaded apps, turned off (never uninstalled) from
    [`tools/clean-catalog.tsv`](tools/clean-catalog.tsv), with an undo.
 
@@ -201,7 +201,7 @@ in Developer options, revoke the USB debugging authorisations, reboot, and check
 
 | I want to… | Do this |
 |---|---|
-| Change favourites | All apps → hold **OK** on an app → *Put in favourites instead of…* |
+| Change favourites | All apps → hold **OK** on an app → *Add to favourites* (up to six) or *Put in favourites instead of…* |
 | Uninstall an app | All apps → hold **OK** on it → *Uninstall*, then confirm (apps you installed only) |
 | Change city, method, adhan voice, radio options | The remote's **Settings** button, or the gear on Home |
 | Point a remote button at another app | Edit the table at the top of `RemoteKeys.java`, then `bash tools/install.sh` |

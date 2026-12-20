@@ -51,12 +51,13 @@ import java.util.Set;
 /** Afnon Home: the mihrab arch on the start side, the courtyard (clock, prayer strip, apps) beside it. */
 public class MainActivity extends Screen {
 
-    // Focus nodes, in the order of design/FocusMap.dc.html.
+    // Focus nodes, in the order of design/FocusMap.dc.html. FAV is the favourites row as a whole: its tiles are
+    // favTiles, one per favourite (four to six), all in view at once.
     // Section labels sit 10px above the design (478 / 722) so the focus ring and 1.06 scale never touch them.
     private static final int LABEL_ABOVE_FAV = 468, LABEL_ABOVE_MORE = 712;
 
-    private static final int ARCH = 0, WIFI = 1, SETTINGS = 2, F0 = 3, M0 = 7, ALL = 12, RADIO = 13, NIGHT = 14, INPUTS = 15,
-        NODES = 16;
+    private static final int ARCH = 0, WIFI = 1, SETTINGS = 2, FAV = 3, M0 = 4, ALL = 9, RADIO = 10, NIGHT = 11, INPUTS = 12,
+        NODES = 13;
 
     private final View[] nodes = new View[NODES];
     private final TextView[] cellTag = new TextView[6], cellName = new TextView[6], cellTime = new TextView[6];
@@ -67,7 +68,13 @@ public class MainActivity extends Screen {
     private LinearLayout hints;
     private PrayerDay day;
     private long lastMinute = -1;
-    private int lastFav = F0;
+    /**
+     * The favourites row: its tiles and app names, and the last focused tile. Its size, four to six, drives the
+     * tiles' width and every move into and out of the row.
+     */
+    private final List<FocusTile> favTiles = new ArrayList<>();
+    private final List<String> favNames = new ArrayList<>();
+    private int lastFav;
     private boolean archFocused;
     /** What Home was built with, so it rebuilds when All apps changes favourites or apps come and go. */
     private String builtApps = "";
@@ -288,13 +295,10 @@ public class MainActivity extends Screen {
             place(v, Tokens.COURT_X + i * (cw + 12), 290, cw, 146);
         }
 
-        TextView fav = caps(text(ui400, 22, Tokens.MIST_400));
-        fav.setText(t.fav());
-        place(fav, Tokens.COURT_X, LABEL_ABOVE_FAV, ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        float fw = (Tokens.COURT_W - 3 * 24) / 4f;
-        for (int i = 0; i < 4; i++) {
-            nodes[F0 + i] = favouriteTile(i < favApps.size() ? favApps.get(i) : null, F0 + i, Tokens.COURT_X + i * (fw + 24), 520, fw);
-        }
+        TextView favLabel = caps(text(ui400, 22, Tokens.MIST_400));
+        favLabel.setText(t.fav());
+        place(favLabel, Tokens.COURT_X, LABEL_ABOVE_FAV, ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        buildFavourites();
 
         TextView more = caps(text(ui400, 22, Tokens.MIST_400));
         more.setText(t.more());
@@ -436,29 +440,69 @@ public class MainActivity extends Screen {
         return b;
     }
 
-    private View favouriteTile(String pkg, int node, float x, float y, float w) {
+    /**
+     * The favourites row at the design's place (520): every favourite in view, four to six tiles sharing the
+     * courtyard's width. Four are the design's 248 px tiles, exactly as before; five and six are narrower, with a
+     * little less padding and smaller names so they still read. Icons only (Settings → Display) keeps the same
+     * tiles with the icon alone, larger, in the middle.
+     */
+    private void buildFavourites() {
+        boolean iconsOnly = Prefs.favIconsOnly(this);
+        int count = Math.max(Apps.FAVOURITE_SLOTS, Math.min(favApps.size(), Apps.FAVOURITES_MAX));
+        float gap = Tokens.LAYOUT_GAP_FAVOURITES, h = Tokens.LAYOUT_TILE_FAVOURITE_HEIGHT;
+        float w = (Tokens.COURT_W - (count - 1) * gap) / count;
+        favTiles.clear();
+        favNames.clear();
+        for (int i = 0; i < count; i++) {
+            String pkg = i < favApps.size() ? favApps.get(i) : null;
+            FocusTile b = favouriteTile(pkg, iconsOnly, count);
+            placeTile(b, Tokens.COURT_X + i * (w + gap), 520, w, h);
+            final int index = i;
+            b.setOnFocusChangeListener((v, has) -> { if (has) onFavFocused(index); });
+            favTiles.add(b);
+            favNames.add(appName(pkg));
+        }
+        lastFav = 0;
+    }
+
+    private FocusTile favouriteTile(String pkg, boolean iconsOnly, int count) {
         FocusTile b = new FocusTile(this, Tokens.RADIUS_TILE);
-        LinearLayout col = new LinearLayout(this);
-        col.setOrientation(LinearLayout.VERTICAL);
-        col.setPadding(Ui.ipx(24), Ui.ipx(22), Ui.ipx(24), Ui.ipx(22));
         ImageView icon = new ImageView(this);
-        icon.setScaleType(ImageView.ScaleType.FIT_START);
         if (!icons.containsKey(pkg)) icons.put(pkg, Apps.icon(this, pkg));
         Apps.showIcon(icon, icons.get(pkg));
         String name = appName(pkg);
-        TextView label = text(ui500, Apps.isLatin(name) ? 28 : 30, Tokens.PLASTER_100);
-        label.setText(name);
-        label.setSingleLine(true);
-        label.setEllipsize(TextUtils.TruncateAt.END);
-        col.addView(icon, new LinearLayout.LayoutParams(Ui.ipx(48), Ui.ipx(48)));
-        col.addView(new View(this), new LinearLayout.LayoutParams(1, 0, 1));
-        col.addView(label, new LinearLayout.LayoutParams(-1, -2));
-        b.addView(col, new FrameLayout.LayoutParams(-1, -1));
-        b.setLook(f -> label.setTextColor(f ? Tokens.FOCUS_TEXT : Tokens.PLASTER_100));
+        // TalkBack reads this in both modes; as icons only it is the tile's only name.
+        b.setContentDescription(name);
+        if (iconsOnly) {
+            // The name moves to the hints; the icon takes the tile.
+            icon.setScaleType(ImageView.ScaleType.FIT_CENTER);
+            b.addView(icon, new FrameLayout.LayoutParams(Ui.ipx(72), Ui.ipx(72), Gravity.CENTER));
+        } else {
+            // Four as in the design; five and six a step smaller each, so names keep most of their letters.
+            int step = count - Apps.FAVOURITE_SLOTS, pad = 24 - 4 * step;
+            LinearLayout col = new LinearLayout(this);
+            col.setOrientation(LinearLayout.VERTICAL);
+            col.setPadding(Ui.ipx(pad), Ui.ipx(22), Ui.ipx(pad), Ui.ipx(22));
+            icon.setScaleType(ImageView.ScaleType.FIT_START);
+            TextView label = text(ui500, (Apps.isLatin(name) ? 28 : 30) - 2 * step, Tokens.PLASTER_100);
+            label.setText(name);
+            label.setSingleLine(true);
+            label.setEllipsize(TextUtils.TruncateAt.END);
+            label.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+            col.addView(icon, new LinearLayout.LayoutParams(Ui.ipx(48), Ui.ipx(48)));
+            col.addView(new View(this), new LinearLayout.LayoutParams(1, 0, 1));
+            col.addView(label, new LinearLayout.LayoutParams(-1, -2));
+            b.addView(col, new FrameLayout.LayoutParams(-1, -1));
+            b.setLook(f -> label.setTextColor(f ? Tokens.FOCUS_TEXT : Tokens.PLASTER_100));
+        }
         b.setOnClickListener(v -> { if (pkg != null) Apps.launch(this, pkg); });
-        nodeLabel[node] = name;
-        placeTile(b, x, y, w, 150);
         return b;
+    }
+
+    /** Focuses favourite i, kept within the row. */
+    private void focusFav(int i) {
+        if (favTiles.isEmpty()) return;
+        favTiles.get(Math.max(0, Math.min(favTiles.size() - 1, i))).requestFocus();
     }
 
     private String appName(String pkg) {
@@ -588,8 +632,23 @@ public class MainActivity extends Screen {
 
     // ---------------------------------------------------------------- focus
 
+    /** A favourite took focus: its name in the hints, the only place it shows as icons only. */
+    private void onFavFocused(int i) {
+        lastFav = i;
+        setArchFocused(false);
+        List<String> h = new ArrayList<>();
+        h.add(t.hintOk(t.open(favNames.get(i))));
+        h.add(t.hintMore());
+        setHints(hints, h);
+    }
+
+    /** Every focus node and favourite on or off at once, while a card or panel holds the focus. */
+    private void setNodesFocusable(boolean on) {
+        for (View n : nodes) if (n != null) n.setFocusable(on);
+        for (View f : favTiles) f.setFocusable(on);
+    }
+
     private void onNodeFocused(int n) {
-        if (n >= F0 && n < M0) lastFav = n;
         setArchFocused(n == ARCH);
         List<String> h = new ArrayList<>();
         if (n == ARCH) {
@@ -597,9 +656,6 @@ public class MainActivity extends Screen {
             h.add(t.hintApps());
         } else if (n == RADIO || n == NIGHT || n == INPUTS) {
             h.add(t.hintOk(nodeLabel[n]));
-        } else if (n >= F0 && n < M0) {
-            h.add(t.hintOk(t.open(nodeLabel[n])));
-            h.add(t.hintMore());
         } else if (n >= M0) {
             h.add(t.hintOk(n == ALL ? nodeLabel[n] : t.open(nodeLabel[n])));
             h.add(t.hintFavs());
@@ -744,7 +800,7 @@ public class MainActivity extends Screen {
         lp.setMarginEnd(Ui.ipx(1920 - (Tokens.COURT_X + Tokens.COURT_W)));
         lp.topMargin = Ui.ipx(56 + 72 + 24);
         root.addView(radioCard, lp);
-        for (View n : nodes) if (n != null) n.setFocusable(false);
+        setNodesFocusable(false);
         styleRadio();
         cardPlay.requestFocus();
         cardHints(cardPlay);
@@ -799,7 +855,7 @@ public class MainActivity extends Screen {
         if (chooser != null) closeChooser();
         root.removeView(radioCard);
         radioCard = null;
-        for (View n : nodes) if (n != null) n.setFocusable(true);
+        setNodesFocusable(true);
         if (focusPill) nodes[RADIO].requestFocus();
     }
 
@@ -875,7 +931,7 @@ public class MainActivity extends Screen {
 
         inputsPanel.addView(panel, new FrameLayout.LayoutParams(Ui.ipx(600), -1, Gravity.END));
         root.addView(inputsPanel, new FrameLayout.LayoutParams(-1, -1));
-        for (View n : nodes) if (n != null) n.setFocusable(false);
+        setNodesFocusable(false);
         inputRows.get(0).requestFocus();
     }
 
@@ -954,7 +1010,7 @@ public class MainActivity extends Screen {
         root.removeView(inputsPanel);
         inputsPanel = null;
         inputRows.clear();
-        for (View n : nodes) if (n != null) n.setFocusable(true);
+        setNodesFocusable(true);
         if (focusButton && nodes[INPUTS] != null) nodes[INPUTS].requestFocus();
     }
 
@@ -1018,7 +1074,7 @@ public class MainActivity extends Screen {
         lp.setMarginEnd(Ui.ipx(96));
         lp.bottomMargin = Ui.ipx(56);
         root.addView(card, lp);
-        for (View n : nodes) if (n != null) n.setFocusable(false);
+        setNodesFocusable(false);
         cardOk.requestFocus();
         List<String> h = new ArrayList<>();
         h.add(t.hintOk(t.apOk()));
@@ -1043,7 +1099,7 @@ public class MainActivity extends Screen {
         if (card == null) return;
         root.removeView(card);
         card = null;
-        for (View n : nodes) if (n != null) n.setFocusable(true);
+        setNodesFocusable(true);
         nodes[ARCH].requestFocus();
     }
 
@@ -1133,33 +1189,46 @@ public class MainActivity extends Screen {
         if (from < 0) { nodes[ARCH].requestFocus(); return; }
         boolean left = key == KeyEvent.KEYCODE_DPAD_LEFT, right = key == KeyEvent.KEYCODE_DPAD_RIGHT;
         boolean up = key == KeyEvent.KEYCODE_DPAD_UP, down = key == KeyEvent.KEYCODE_DPAD_DOWN;
-        int to = -1;
+        // The header reaches the row's second, next-to-last and last tile, however many there are; four is the
+        // design's FocusMap (RADIO 2nd, WIFI 3rd, the rest 4th).
+        int to = -1, fav = -1;
+        int n = favTiles.size(), last = n - 1;
         switch (from) {
-            case ARCH: to = right ? F0 : up ? RADIO : -1; break;
-            case RADIO: to = left ? ARCH : right ? WIFI : down ? F0 + 1 : -1; break;
-            case WIFI: to = left ? RADIO : right ? (nodes[INPUTS] != null ? INPUTS : NIGHT) : down ? F0 + 2 : -1; break;
-            case INPUTS: to = left ? WIFI : right ? NIGHT : down ? F0 + 3 : -1; break;
-            case NIGHT: to = left ? (nodes[INPUTS] != null ? INPUTS : WIFI) : right ? SETTINGS : down ? F0 + 3 : -1; break;
-            case SETTINGS: to = left ? NIGHT : down ? F0 + 3 : -1; break;
-            default:
-                if (from >= F0 && from < M0) {
-                    int i = from - F0;
-                    if (left) to = i == 0 ? ARCH : from - 1;
-                    else if (right) to = i == 3 ? -1 : from + 1;
-                    else if (up) to = i == 3 ? SETTINGS : i == 2 ? WIFI : RADIO;
-                    else to = M0 + new int[] {0, 1, 3, 4}[i];
-                } else {
-                    int i = from - M0;
-                    if (left) to = i == 0 ? ARCH : from - 1;
-                    else if (right) to = from == ALL ? -1 : from + 1;
-                    else if (up) to = lastFav;
-                }
+            case ARCH: if (right) fav = 0; else if (up) to = RADIO; break;
+            case RADIO: if (down) fav = 1; else to = left ? ARCH : right ? WIFI : -1; break;
+            case WIFI:
+                if (down) fav = last - 1;
+                else to = left ? RADIO : right ? (nodes[INPUTS] != null ? INPUTS : NIGHT) : -1;
+                break;
+            case INPUTS: if (down) fav = last; else to = left ? WIFI : right ? NIGHT : -1; break;
+            case NIGHT: if (down) fav = last; else to = left ? (nodes[INPUTS] != null ? INPUTS : WIFI) : right ? SETTINGS : -1; break;
+            case SETTINGS: if (down) fav = last; else to = left ? NIGHT : -1; break;
+            case FAV: {
+                int i = favTiles.indexOf(getCurrentFocus());
+                if (left) { if (i == 0) to = ARCH; else fav = i - 1; }
+                else if (right) { if (i < last) fav = i + 1; }
+                // The way back up from each header button lands on the tile it came down to.
+                else if (up) to = i == last ? SETTINGS : i == last - 1 ? WIFI : RADIO;
+                // Down to the More tile below: four skip the middle as before, five keep to their own side of
+                // it, six sit straight over the six below.
+                else to = M0 + (n == 4 ? new int[] {0, 1, 3, 4} : n == 5 ? new int[] {0, 1, 3, 4, 5}
+                    : new int[] {0, 1, 2, 3, 4, 5})[i];
+                break;
+            }
+            default: {
+                int i = from - M0;
+                if (left) to = i == 0 ? ARCH : from - 1;
+                else if (right) to = from == ALL ? -1 : from + 1;
+                else if (up) fav = lastFav;
+            }
         }
-        if (to >= 0 && nodes[to] != null) nodes[to].requestFocus();
+        if (fav >= 0) focusFav(fav);
+        else if (to >= 0 && nodes[to] != null) nodes[to].requestFocus();
     }
 
     private int currentNode() {
         View f = getCurrentFocus();
+        if (f != null && favTiles.contains(f)) return FAV;
         for (int i = 0; i < NODES; i++) if (nodes[i] == f) return i;
         return -1;
     }

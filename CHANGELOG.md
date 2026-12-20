@@ -14,10 +14,21 @@ All notable changes to Afnon. Versions match `versionName` in `app/build.gradle`
 - `afnon-mihrab/tokens.themes.json`: the schemes, as overrides of `tokens.json` like `tokens.night.json`.
   `npm run tokens` puts each into `Tokens.java` (`Tokens.use(theme, night)`, `Tokens.THEMES`) and the site's
   CSS (`.tv[data-theme]`).
+- Up to six favourites, all on Home at once. All apps' hold-OK menu has **Add to favourites** (while there are
+  fewer than six) and, on a favourite when there are more than four, **Remove from favourites**. Home's row fits
+  the number chosen: four look exactly as before, five or six share the same width with narrower tiles, and the
+  header's buttons go down to (and come back up from) the row's second, next-to-last and last tile.
+- Settings → Display: **Favourites as icons only**. Each favourite shows its icon alone, larger; the focused app's
+  name is in the key hints, and every favourite tile has the app's name for TalkBack.
+- Phone installer: **Your favourites** offers up to six on a TV with this release (four on older ones), and keeps
+  the five or six already chosen on the TV.
 
 ### Fixed
 - Today & Qibla: the next-prayer name and countdown in the arch, and the key hints, sit exactly where Home has
   them, so they no longer jump when you open the screen and go back.
+
+### Changed
+- `SetupProvider.API` 2: `apps` rows' `fav` is 0–5 and `favourites` takes up to six packages.
 
 ## [0.10] - 2026-12-11
 

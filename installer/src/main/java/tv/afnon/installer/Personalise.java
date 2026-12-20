@@ -26,8 +26,8 @@ import java.util.Map;
 import java.util.Set;
 
 /**
- * "Make it yours", after the install: the city and prayer settings, the four favourites, the remote's app buttons
- * and the cleanup. Every choice is read from and written to Afnon on the TV (SetupProvider), so its cities and
+ * "Make it yours", after the install: the city and prayer settings, the favourites (up to six), the remote's app
+ * buttons and the cleanup. Every choice is read from and written to Afnon on the TV (SetupProvider), so its cities and
  * settings stay the one source of truth; on an Afnon without the provider (0.5) only the cleanup runs.
  */
 final class Personalise {
@@ -42,6 +42,8 @@ final class Personalise {
     private String city, locale;
     private boolean adhan, remind;
     private final List<String> favourites = new ArrayList<>();
+    /** How many favourites the TV keeps: six from SetupProvider API 2, four before. */
+    private int favMax = 4;
     /** The remote's app buttons (key without KEYCODE_ to package), read so the cleanup never offers their apps. */
     private final Map<String, String> keys = new LinkedHashMap<>();
     private final Map<String, byte[]> icons = new HashMap<>();
@@ -72,6 +74,7 @@ final class Personalise {
                     locale = info.optString("locale", "system");
                     adhan = info.optBoolean("adhan", true);
                     remind = info.optBoolean("remind_voice", true);
+                    favMax = info.optInt("api", 1) >= 2 ? 6 : 4;
                     List<String[]> fav = new ArrayList<>();
                     for (int i = 0; i < apps.length(); i++) {
                         JSONObject app = apps.getJSONObject(i);
@@ -203,7 +206,7 @@ final class Personalise {
         a.add(grid, 14);
         List<View> tiles = new ArrayList<>();
         Runnable paint = () -> {
-            count.setText(a.getString(R.string.fav_count, favourites.size()));
+            count.setText(a.getString(R.string.fav_count, favourites.size(), favMax));
             for (View t : tiles) paintTile(t);
         };
         LinearLayout row = null;
@@ -263,7 +266,7 @@ final class Personalise {
         t.addView(name, Ui.wide(a, 8));
         t.setOnClickListener(v -> {
             if (favourites.contains(pkg)) favourites.remove(pkg);
-            else if (favourites.size() < 4) favourites.add(pkg);
+            else if (favourites.size() < favMax) favourites.add(pkg);
             paint.run();
         });
         return t;
@@ -616,6 +619,7 @@ final class Personalise {
         locale = "system";
         adhan = true;
         remind = true;
+        favMax = 6;
         favourites.add("com.google.android.youtube.tv");
         favourites.add("net.mbc.shahidTV");
         favourites.add("dev.ctv.tv");

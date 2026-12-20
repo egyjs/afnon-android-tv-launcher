@@ -328,7 +328,10 @@ public class AllAppsActivity extends Screen {
         if (at >= 0) {
             if (at > 0) { labels.add(t.moveEarlier()); menuActions.add(() -> swapFav(at, at - 1, pkg)); }
             if (at < favs.size() - 1) { labels.add(t.moveLater()); menuActions.add(() -> swapFav(at, at + 1, pkg)); }
+            // At four, another app would only take its place on Home's row.
+            if (favs.size() > Apps.FAVOURITE_SLOTS) { labels.add(t.removeFav()); menuActions.add(() -> removeFav(at)); }
         } else {
+            if (favs.size() < Apps.FAVOURITES_MAX) { labels.add(t.addFav()); menuActions.add(() -> addFav(pkg)); }
             for (int j = 0; j < favs.size(); j++) {
                 final int slot = j;
                 labels.add(t.putInPlaceOf(Apps.name(this, t, favs.get(j))));
@@ -465,6 +468,22 @@ public class AllAppsActivity extends Screen {
         f.set(slot, pkg);
         Apps.saveFavourites(this, f);
         focusPkg = pkg;
+        build();
+    }
+
+    /** At the end of Home's row; Move earlier brings it forward. */
+    private void addFav(String pkg) {
+        List<String> f = new ArrayList<>(favs);
+        f.add(pkg);
+        Apps.saveFavourites(this, f);
+        focusPkg = pkg;
+        build();
+    }
+
+    private void removeFav(int slot) {
+        List<String> f = new ArrayList<>(favs);
+        focusPkg = f.remove(slot);
+        Apps.saveFavourites(this, f);
         build();
     }
 }

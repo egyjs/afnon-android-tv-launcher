@@ -26,7 +26,10 @@ import java.util.Set;
 final class Apps {
     private Apps() {}
 
+    /** Home's favourites row is never shorter than this: when fewer are saved, other apps fill it. */
     static final int FAVOURITE_SLOTS = 4;
+    /** How many favourites can be saved: Home shows them all at once, the tiles narrowing to fit five or six. */
+    static final int FAVOURITES_MAX = 6;
 
     private static final String[] DEFAULT_FAVOURITES = {
         "com.google.android.youtube.tv", "net.mbc.shahidTV", "dev.ctv.tv", "com.tcl.browser"};
@@ -145,7 +148,7 @@ final class Apps {
         return c.getSharedPreferences("afnon", Context.MODE_PRIVATE);
     }
 
-    /** At most {@link #FAVOURITE_SLOTS}, in Home order. Uninstalled ones are kept, so a reinstall brings them back. */
+    /** At most {@link #FAVOURITES_MAX}, in Home order. Uninstalled ones are kept, so a reinstall brings them back. */
     static List<String> favourites(Context c) {
         String s = prefs(c).getString("favourites", null);
         if (s == null) return new ArrayList<>(Arrays.asList(DEFAULT_FAVOURITES));
@@ -155,13 +158,14 @@ final class Apps {
     }
 
     /**
-     * Four for Home: the saved favourites that are installed, topped up from the rest if some went away. Fewer on
-     * a TV with fewer apps; Home shows the missing ones as empty tiles.
+     * Home's favourites row: the saved favourites that are installed, up to {@link #FAVOURITES_MAX}, topped up to
+     * {@link #FAVOURITE_SLOTS} from the rest if fewer are saved or some went away. Fewer on a TV with fewer apps;
+     * Home shows the missing ones as empty tiles.
      */
     static List<String> slots(Context c, Text t) {
         List<String> installed = installed(c);
         List<String> out = new ArrayList<>();
-        for (String p : favourites(c)) if (installed.contains(p) && out.size() < FAVOURITE_SLOTS) out.add(p);
+        for (String p : favourites(c)) if (installed.contains(p) && out.size() < FAVOURITES_MAX) out.add(p);
         for (String p : sorted(c, t)) if (out.size() < FAVOURITE_SLOTS && !out.contains(p)) out.add(p);
         return out;
     }
