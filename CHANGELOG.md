@@ -15,6 +15,10 @@ All notable changes to Afnon. Versions match `versionName` in `app/build.gradle`
   `npm run tokens` puts each into `Tokens.java` (`Tokens.use(theme, night)`, `Tokens.THEMES`) and the site's
   CSS (`.tv[data-theme]`).
 
+### Fixed
+- Today & Qibla: the next-prayer name and countdown in the arch, and the key hints, sit exactly where Home has
+  them, so they no longer jump when you open the screen and go back.
+
 ## [0.10] - 2026-12-11
 
 ### Added
