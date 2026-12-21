@@ -537,7 +537,26 @@ final class Prefs {
     /** Saves night mode and switches {@link Tokens} to it; screens built from then on take the new colours. */
     static void setNight(Context c, boolean on) {
         of(c).edit().putBoolean("night", on).apply();
-        Tokens.use(on);
+        Tokens.use(theme(c), on);
+    }
+
+    /**
+     * Settings → Display → Colours: an index into {@link Tokens#THEMES} (afnon-mihrab/tokens.themes.json), saved by
+     * id so that a new scheme in the list moves none. Lapis (0) by default, and for an id no longer there.
+     */
+    static int theme(Context c) {
+        return Math.max(0, java.util.Arrays.asList(Tokens.THEMES).indexOf(of(c).getString("theme", Tokens.THEMES[0])));
+    }
+
+    /** Saves the colour scheme and switches {@link Tokens} to it, as {@link #setNight}. */
+    static void setTheme(Context c, int theme) {
+        of(c).edit().putString("theme", Tokens.THEMES[theme]).apply();
+        Tokens.use(theme, night(c));
+    }
+
+    /** The saved colour scheme and night mode, into {@link Tokens}: before anything is built in their colours. */
+    static void usePalette(Context c) {
+        Tokens.use(theme(c), night(c));
     }
 
     /** Everything a built screen depends on; a screen whose key changed while it was away rebuilds. */
@@ -545,6 +564,6 @@ final class Prefs {
         SharedPreferences p = of(c);
         return p.getString("locale", "") + "|" + p.getString("digits", "") + "|" + clock24(c) + "|" + cityIndex(c)
             + "|" + method(c) + "|" + madhab(c) + "|" + java.util.Arrays.toString(adjustments(c)) + "|" + hijriOffset(c)
-            + "|" + p.getInt("facing", -1) + "|" + night(c);
+            + "|" + p.getInt("facing", -1) + "|" + night(c) + "|" + theme(c);
     }
 }

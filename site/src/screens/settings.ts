@@ -3,7 +3,7 @@
 import voicesJson from '../data/adhans.json';
 import newsJson from '../data/news.json';
 import type { Ctx } from '../lib/ctx';
-import { CITIES, METHODS, REGIONS, STATIONS, adjustOf, cityOf, methodOf, stationOf, type Prefs, type Station } from '../lib/data';
+import { CITIES, METHODS, REGIONS, STATIONS, adjustOf, cityOf, methodOf, stationOf, themeOf, type Prefs, type Station } from '../lib/data';
 import { ASR, clock, dayAdjustment, hijri, methodParams } from '../lib/prayer';
 import type { Text } from '../lib/text';
 import { loadFacing } from './prayer-day';
@@ -112,6 +112,7 @@ export function rowsFor(c: Ctx, section: number, radioOn = false): Row[] {
       { id: 'lang', kind: 'seg', label: t.s('language'), help: t.s('languageHelp'), segs: [t.ar ? 'التلفاز' : 'TV', 'العربية', 'English'], selected: t.ar ? 1 : 2 },
       { id: 'digits', kind: 'seg', label: t.s('digits'), help: '', segs: ['0123', '٠١٢٣'], selected: t.eastern ? 1 : 0 },
       { id: 'clock', kind: 'seg', label: t.s('clockRow'), help: t.s('clockHelp'), segs: t.list('clocks').map(t.d), selected: Math.max(0, CLOCKS.indexOf(p.clock)) },
+      { id: 'theme', kind: 'value', label: t.s('themeRow'), help: t.s('themeHelp'), value: t.list('themes')[themeOf(p)] },
       { id: 'night', kind: 'toggle', label: t.s('nightRow'), help: t.s('nightHelp'), on: !!p.night },
     ];
     case NETWORK: return [{ id: 'network', kind: 'value', label: t.s('networkRow'), help: t.s('networkHelp'), value: '' }];
@@ -219,7 +220,8 @@ export const previewHtml = (c: Ctx) => clock(c.t, c.day.times[ASR], c.h24);
 
 // ---------------------------------------------------------------- chooser lists
 
-export type Item = { label: string; chosen: boolean };
+/** swatch: a colour sample before the label (Screen.openChooser's swatches), the outer colour and the middle one. */
+export type Item = { label: string; chosen: boolean; swatch?: string[] };
 
 /** The region a city's country is in (index into REGIONS). */
 export const regionOf = (c: (typeof CITIES)[number]) => REGIONS.findIndex((r) => r.includes(c.countryEn));
@@ -236,6 +238,8 @@ export const stationsOf = (reciters: boolean) => STATIONS.filter((s) => !!s.reci
 export function chooserHtml(t: Text, title: string, items: Item[]) {
   const hint = esc(JSON.stringify([t.s('hintMove'), t.s('hintChoose'), t.s('hintBackCancel')]));
   return `<div class="ch-card"><div class="ch-title display-bold">${esc(title)}</div><div class="ch-list">`
-    + items.map((it, i) => `<button class="ft ch-item${it.chosen ? ' chosen' : ''}" data-item="${i}" data-hints="${hint}">${esc(it.label)}</button>`).join('')
+    + items.map((it, i) => `<button class="ft ch-item${it.chosen ? ' chosen' : ''}" data-item="${i}" data-hints="${hint}">`
+      + (it.swatch ? `<span class="ch-swatch" style="--a:${esc(it.swatch[0])};--b:${esc(it.swatch[1] ?? it.swatch[0])}"></span>` : '')
+      + `${esc(it.label)}</button>`).join('')
     + '</div></div>';
 }

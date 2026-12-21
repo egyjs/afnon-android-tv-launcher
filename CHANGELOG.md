@@ -4,6 +4,17 @@ All notable changes to Afnon. Versions match `versionName` in `app/build.gradle`
 
 ## [Unreleased]
 
+### Added
+- Settings → Display → **Colours**: lapis (as before, the default), emerald, deep emerald, turquoise, burgundy,
+  plum or kiswa black on every screen, each with a sample of its colours in the list. Only the ground, surfaces
+  and grey-blue text change; gold, plaster text and the calligraphy stay. Each keeps the lightness of the lapis
+  colour it replaces, so text keeps its contrast, and the star lattice is a little stronger where gold shows less
+  on the ground, so it stands out as on lapis. Night mode keeps its own palette over any of them. The web preview
+  has the same row.
+- `afnon-mihrab/tokens.themes.json`: the schemes, as overrides of `tokens.json` like `tokens.night.json`.
+  `npm run tokens` puts each into `Tokens.java` (`Tokens.use(theme, night)`, `Tokens.THEMES`) and the site's
+  CSS (`.tv[data-theme]`).
+
 ## [0.10] - 2026-12-11
 
 ### Added

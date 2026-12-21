@@ -26,11 +26,12 @@ const { mode, screen, ground = 'lattice' } = Astro.props;
 <script is:inline>
   (() => {
     const frame = document.currentScript.previousElementSibling, stage = frame.firstElementChild;
-    // Night mode (Settings → Display, or Home's night button) before the first paint: the night palette on the stage.
-    // Arabic with Western digits: the big numbers in Marcellus (live.ts keeps both in step).
+    // Night mode (Settings → Display, or Home's night button) and the colour scheme before the first paint: their
+    // palettes on the stage. Arabic with Western digits: the big numbers in Marcellus (live.ts keeps all in step).
     try {
       const p = JSON.parse(localStorage.getItem('afnon-prefs') || '{}');
       if (p.night) stage.setAttribute('data-night', '');
+      if (p.theme && p.theme !== 'lapis') stage.setAttribute('data-theme', p.theme);
       if (document.documentElement.lang === 'ar' && p.digits === 'western') stage.setAttribute('data-latin-digits', '');
     } catch (e) {}
     const fit = () => stage.style.setProperty('--k', String(frame.clientWidth / 1920));

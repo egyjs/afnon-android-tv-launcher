@@ -9,7 +9,9 @@ import android.content.res.Configuration;
 import android.net.wifi.WifiInfo;
 import android.net.wifi.WifiManager;
 import android.graphics.Typeface;
+import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
+import android.graphics.drawable.LayerDrawable;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
@@ -82,8 +84,8 @@ abstract class Screen extends Activity {
 
     @Override
     protected void onCreate(Bundle state) {
-        // Night mode: the night ground under the window too, before the window is made.
-        Tokens.use(Prefs.night(this));
+        // The colour scheme and night mode, and night mode's ground under the window too, before the window is made.
+        Prefs.usePalette(this);
         if (Tokens.night && nightTheme() != 0) setTheme(nightTheme());
         super.onCreate(state);
         Ui.init(this);
@@ -142,7 +144,7 @@ abstract class Screen extends Activity {
         }
         t = loadText(this);
         rtl = t.ar;
-        Tokens.use(Prefs.night(this));
+        Prefs.usePalette(this);
         builtSettings = Prefs.key(this);
         return changed || (built != null && !built.equals(builtSettings));
     }
@@ -515,6 +517,14 @@ abstract class Screen extends Activity {
 
     /** onFocus, if given, hears each item as focus reaches it (the adhan list plays that voice). */
     void openChooser(String title, String[] items, int selected, IntConsumer pick, IntConsumer onFocus) {
+        openChooser(title, items, null, selected, pick, onFocus);
+    }
+
+    /**
+     * swatches, if given, puts a sample before each item (Settings → Display → Colours): a disc in the item's first
+     * colour, ringed in gold, with a smaller disc in its second in the middle.
+     */
+    void openChooser(String title, String[] items, int[][] swatches, int selected, IntConsumer pick, IntConsumer onFocus) {
         chooser = new FrameLayout(this);
         chooser.setBackgroundColor(Tokens.SCRIM_MENU);
         chooser.setClickable(true);
@@ -560,6 +570,16 @@ abstract class Screen extends Activity {
             v.setGravity(Gravity.CENTER_VERTICAL | Gravity.START);
             v.setPadding(Ui.ipx(24), 0, Ui.ipx(24), 0);
             item.addView(v, new FrameLayout.LayoutParams(-1, -1));
+            if (swatches != null) {
+                int size = 40;
+                View swatch = new View(this);
+                swatch.setBackground(swatch(swatches[i], size));
+                FrameLayout.LayoutParams sl = new FrameLayout.LayoutParams(Ui.ipx(size), Ui.ipx(size),
+                    Gravity.START | Gravity.CENTER_VERTICAL);
+                sl.setMarginStart(Ui.ipx(24));
+                item.addView(swatch, sl);
+                v.setPaddingRelative(Ui.ipx(24 + size + 20), 0, Ui.ipx(24), 0);
+            }
             item.setLook(f -> {
                 v.setTextColor(f ? Tokens.FOCUS_TEXT : (chosen ? Tokens.GOLD_400 : Tokens.PLASTER_100));
                 if (f && onFocus != null) onFocus.accept(index);
@@ -594,6 +614,22 @@ abstract class Screen extends Activity {
         h.add(t.hintChoose());
         h.add(t.hintBackCancel());
         setHints(hints, h);
+    }
+
+    /** A chooser item's sample: a disc in colours[0] ringed in gold, and colours[1], if given, as a disc inside. */
+    private static Drawable swatch(int[] colours, int size) {
+        GradientDrawable outer = new GradientDrawable();
+        outer.setShape(GradientDrawable.OVAL);
+        outer.setColor(colours[0]);
+        outer.setStroke(Ui.ipx(2), Tokens.GOLD_400);
+        if (colours.length < 2) return outer;
+        GradientDrawable inner = new GradientDrawable();
+        inner.setShape(GradientDrawable.OVAL);
+        inner.setColor(colours[1]);
+        LayerDrawable both = new LayerDrawable(new Drawable[] {outer, inner});
+        int inset = Ui.ipx(size / 4f);
+        both.setLayerInset(1, inset, inset, inset, inset);
+        return both;
     }
 
     void closeChooser() {
