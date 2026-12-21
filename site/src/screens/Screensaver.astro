@@ -2,7 +2,8 @@
 // Screensaver (AfnonDream): on black, a dim arch outline holding the clock, the Hijri date, the next prayer and the
 // time left. It drifts every motion.screensaver-drift-interval with a fade. Any key or click wakes it (Home).
 // Settings → Display → Screensaver: the Quran's verses instead, one after another, each in a spot of its own and as
-// large as fits, with the translation in English and a line with the time (here from a few example surahs).
+// large as fits, with the translation in English and a line with the time (here from a few example surahs); or one
+// verse all day, moving every drift interval.
 import type { Ctx } from '../lib/ctx';
 import { href } from '../lib/site';
 import { DRIFT_MS, screensaverModel } from './screensaver';
@@ -42,7 +43,7 @@ const m = screensaverModel(ctx);
   import { saverOf } from '../lib/data';
   import { makeText, type Lang } from '../lib/text';
   import mushaf from '../data/mushaf.json';
-  import { screensaverModel } from './screensaver';
+  import { DRIFT_MS, screensaverModel } from './screensaver';
 
   const stage = document.querySelector<HTMLElement>('.tv')!;
   if (stage.dataset.screen === 'screensaver') {
@@ -73,9 +74,12 @@ const m = screensaverModel(ctx);
       group.hidden = true;
       box.hidden = false;
       under.hidden = prefs.saverTime === false;
+      const daily = saver === 3;
       const order = saver === 2
         ? mushaf.revelation.flatMap((s) => mushaf.verses.filter((v) => v.surah === s))
         : mushaf.verses;
+      // The verse of the day (Mushaf.ofDay): by the local date alone, here one of the examples.
+      const ofDay = () => { const d = new Date(); return Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86_400_000) % order.length; };
       const words = (s: string | null) => (s ? s.trim().split(/\s+/).length : 0);
       const set = (el: HTMLElement, s: string | null) => { el.textContent = s ?? ''; el.hidden = !s; };
       // Pause marks (AfnonDream.quran): Tanzil writes them after a space, where Amiri hangs them far above the line.
@@ -95,10 +99,11 @@ const m = screensaverModel(ctx);
         for (let i = 0; i < AR.length; i++) {
           box.style.setProperty('--ar', `${AR[i]}px`);
           box.style.setProperty('--en', `${EN[i]}px`);
-          if (box.offsetHeight <= 968) break;
+          if (box.offsetHeight <= (daily ? 968 - 160 : 968)) break;
         }
         const x = 96 + Math.random() * Math.max(0, 1728 - box.offsetWidth), y = 56 + Math.random() * Math.max(0, 968 - box.offsetHeight);
         box.style.transform = `translate(${x}px, ${y}px)`;
+        if (daily) return DRIFT_MS;
         const read = 6000 + 500 * words(v.arabic) + 350 * (lang === 'en' ? words(v.translation) : 0);
         return Math.max(20_000, Math.min(120_000, read));
       };
@@ -106,6 +111,7 @@ const m = screensaverModel(ctx);
       const next = (first = false) => {
         box.style.opacity = '0';
         window.setTimeout(() => {
+          if (daily) i = ofDay();
           const stay = show(order[i]);
           i = (i + 1) % order.length;
           box.style.opacity = '1';

@@ -5,7 +5,7 @@
 set -e
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 DEST="$ROOT/app/src/main/assets/quran/en.sahih.txt"
-[ -f "$DEST" ] && { echo "The translation is in $DEST"; exit 0; }
+[ -s "$DEST" ] && { echo "The translation is in $DEST"; exit 0; }
 mkdir -p "$(dirname "$DEST")"
 TMP="$DEST.part"
 curl -fsSL -o "$TMP" "https://tanzil.net/trans/en.sahih"

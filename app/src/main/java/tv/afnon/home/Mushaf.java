@@ -70,6 +70,9 @@ final class Mushaf {
         32, 52, 67, 69, 70, 78, 79, 82, 84, 30, 29, 83, 2, 8, 3, 33, 60, 4, 99, 57, 47, 13, 55, 76, 65, 98, 59,
         24, 22, 63, 58, 49, 66, 64, 61, 62, 48, 5, 9, 110};
 
+    /** The ayahs in the whole Quran, as Tanzil counts them. */
+    static final int AYAHS = 6236;
+
     /** Each surah's ayahs, and their translation or null. */
     private final String[][] arabic = new String[SURAH_AR.length][];
     private final String[][] translation;
@@ -78,25 +81,30 @@ final class Mushaf {
         translation = translated ? new String[SURAH_AR.length][] : null;
     }
 
-    /** Reads the text off the main thread (about 1.3 MB); null if it can't be read. */
+    /** Reads the text off the main thread (about 1.3 MB); null if it can't be read or isn't all there. */
     static Mushaf load(Context c, boolean english) {
         try {
             String[][] en = english ? read(c, "quran/en.sahih.txt", true) : null;
             Mushaf m = new Mushaf(en != null);
             String[][] ar = read(c, "quran/quran-simple.txt", false);
+            int ayahs = 0;
             for (int s = 0; s < ar.length; s++) {
-                if (ar[s] == null || ar[s].length == 0) return null;
+                if (ar[s].length == 0) return null;
+                // get() cuts the basmala's four words off a surah's first ayah.
+                if (basmalaBefore(s + 1) && ar[s][0].split(" ").length < 5) return null;
+                ayahs += ar[s].length;
                 m.arabic[s] = ar[s];
                 // The translation has every ayah in the same place; a surah that doesn't isn't shown beside the wrong verse.
                 if (en != null && en[s] != null && en[s].length == ar[s].length) m.translation[s] = en[s];
             }
-            return m;
-        } catch (IOException e) {
+            return ayahs == AYAHS ? m : null;
+        } catch (IOException | RuntimeException e) {
+            // Missing or malformed (a number that isn't one, a surah past the last): the next prayer shows instead.
             return null;
         }
     }
 
-    /** "surah|ayah|text" lines into each surah's ayahs; null if the file is missing and may be. */
+    /** "surah|ayah|text" lines into each surah's ayahs; null if the file is missing or malformed and may be. */
     private static String[][] read(Context c, String path, boolean optional) throws IOException {
         List<List<String>> out = new ArrayList<>();
         for (int i = 0; i < SURAH_AR.length; i++) out.add(new ArrayList<>());
@@ -109,7 +117,7 @@ final class Mushaf {
                 if (surah.size() != n - 1) throw new IOException(path + ": " + s + ":" + n + " out of order");
                 surah.add(line.substring(b + 1));
             }
-        } catch (IOException e) {
+        } catch (IOException | RuntimeException e) {
             if (optional) return null;
             throw e;
         }
@@ -122,11 +130,15 @@ final class Mushaf {
         return arabic[surah - 1].length;
     }
 
+    /** Tanzil writes the basmala before each surah's first ayah (it is ayah 1 of Al-Fatihah; At-Tawbah has none). */
+    private static boolean basmalaBefore(int surah) {
+        return surah != 1 && surah != 9;
+    }
+
     Verse get(int surah, int ayah) {
         if (surah < 1 || surah > arabic.length || ayah < 1 || ayah > ayahs(surah)) { surah = 1; ayah = 1; }
         String text = arabic[surah - 1][ayah - 1], basmala = null;
-        // Tanzil writes the basmala before each surah's first ayah (it is ayah 1 of Al-Fatihah; At-Tawbah has none).
-        if (ayah == 1 && surah != 1 && surah != 9) {
+        if (ayah == 1 && basmalaBefore(surah)) {
             int cut = 0;
             for (int word = 0; word < 4; word++) cut = text.indexOf(' ', cut) + 1;
             basmala = text.substring(0, cut - 1);
@@ -134,6 +146,13 @@ final class Mushaf {
         }
         String en = translation == null || translation[surah - 1] == null ? null : translation[surah - 1][ayah - 1];
         return new Verse(surah, ayah, basmala, text, en);
+    }
+
+    /** The verse of a day (LocalDate.toEpochDay): one ayah on each day, first surah to last, round to the start. */
+    int[] ofDay(long epochDay) {
+        int n = (int) Math.floorMod(epochDay, (long) AYAHS), s = 1;
+        while (n >= ayahs(s)) n -= ayahs(s++);
+        return new int[] {s, n + 1};
     }
 
     /** The ayah after this one: the next in the surah, else the next surah's first, round to the start at the end. */

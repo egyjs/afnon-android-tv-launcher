@@ -7,6 +7,7 @@ import android.graphics.Path;
 import android.graphics.Typeface;
 import android.os.Handler;
 import android.os.Looper;
+import android.os.SystemClock;
 import android.service.dreams.DreamService;
 import android.text.SpannableString;
 import android.text.Spanned;
@@ -31,8 +32,9 @@ import java.util.Random;
  * the TV back to whatever was on.
  *
  * Settings → Display → Screensaver can show the Quran's verses instead (Mushaf), one after another from where they
- * stopped last time, first surah to last or in the order of revelation, with the translation in English and, unless
- * it is turned off, a line with the time and the next prayer. Each verse has its own spot, so nothing burns in.
+ * stopped last time, first surah to last or in the order of revelation, or one verse all day; with the translation in
+ * English and, unless it is turned off, a line with the time and the next prayer. Each verse has its own spot, and the
+ * verse of the day a new one every 60 seconds, so nothing burns in.
  */
 public class AfnonDream extends DreamService {
 
@@ -68,12 +70,22 @@ public class AfnonDream extends DreamService {
     private static final long READ_START_MS = 6_000, READ_ARABIC_MS = 500, READ_ENGLISH_MS = 350, READ_MIN_MS = 20_000,
         READ_MAX_MS = 120_000;
 
-    private boolean verses, byRevelation, gone;
+    /** The verse of the day moves about, so it leaves at least this much of the height free, if its text can. */
+    private static final float DAILY_ROOM = 160;
+
+    /** Prefs.SAVER_*, and whether it is one of the verses' (false too when their text can't be read). */
+    private int saver;
+    private boolean verses;
+    /** Counts attaches and detaches: what an earlier one started (the text's reading, a fade) sees it is over. */
+    private int session;
     private Mushaf mushaf;
     private int surah, ayah;
     private TextView basmala, arabic, translation, reference, footer;
-    /** When the verse on screen came up, and how long it stays; 0 while none is up or one is fading. */
-    private long verseAt, verseFor;
+    /**
+     * When the verse on screen came up, and how long it stays; 0 while none is up or one is fading. As
+     * SystemClock.elapsedRealtime, less the time the screen was dark (since darkAt) for the radio.
+     */
+    private long verseAt, verseFor, darkAt;
 
     private final Runnable everySecond = new Runnable() {
         @Override
@@ -82,7 +94,7 @@ public class AfnonDream extends DreamService {
             long now = System.currentTimeMillis();
             if (verses) {
                 // Not while the screen is dark for the radio: no verse goes by unseen.
-                if (verseAt > 0 && !dark && now - verseAt >= verseFor) nextVerse();
+                if (verseAt > 0 && !dark && SystemClock.elapsedRealtime() - verseAt >= verseFor) nextVerse();
             } else if (now - lastDrift >= DRIFT_MS) drift(true);
             tick.postDelayed(this, 1000 - (now % 1000) + 5);
         }
@@ -91,6 +103,10 @@ public class AfnonDream extends DreamService {
     @Override
     public void onAttachedToWindow() {
         super.onAttachedToWindow();
+        // Android may attach the same instance again: nothing from the last time counts.
+        session++;
+        mushaf = null;
+        verseAt = 0;
         setInteractive(false);
         setFullscreen(true);
         setScreenBright(false);
@@ -110,9 +126,8 @@ public class AfnonDream extends DreamService {
         root.setClipChildren(false);
         setContentView(root);
 
-        int saver = Prefs.saver(this);
+        saver = Prefs.saver(this);
         verses = saver != Prefs.SAVER_PRAYER;
-        byRevelation = saver == Prefs.SAVER_REVELATION;
         if (verses) versesUp(ui, ink, dim, gold);
         else prayerUp(ui, display, numbers, ink, dim, gold);
     }
@@ -213,17 +228,21 @@ public class AfnonDream extends DreamService {
         group.setAlpha(0f);
         root.addView(group, new FrameLayout.LayoutParams(-2, -2, Gravity.TOP | Gravity.LEFT));
 
-        int[] from = Prefs.saverVerse(this);
-        surah = from[0];
-        ayah = from[1];
+        if (saver != Prefs.SAVER_DAY) {
+            int[] from = Prefs.saverVerse(this, saver);
+            surah = from[0];
+            ayah = from[1];
+        }
         // The text is about 1.3 MB: read off the main thread. Without it, the next prayer as before.
         boolean english = !t.ar;
+        int mine = session;
         new Thread(() -> {
             Mushaf m = Mushaf.load(this, english);
             tick.post(() -> {
-                if (gone) return;
+                if (mine != session) return;
                 mushaf = m;
                 if (m != null) {
+                    if (saver == Prefs.SAVER_DAY) verseOfTheDay();
                     showVerse();
                     group.animate().alpha(1f).setDuration(FADE_MS).start();
                     return;
@@ -237,12 +256,20 @@ public class AfnonDream extends DreamService {
         }, "mushaf").start();
     }
 
-    /** The verse at {@link #surah}:{@link #ayah}, as large as fits, in a spot of its own; saved as the one to resume. */
+    /** The same verse all day, by the TV's date alone, and the next one tomorrow. */
+    private void verseOfTheDay() {
+        int[] v = mushaf.ofDay(java.time.LocalDate.now().toEpochDay());
+        surah = v[0];
+        ayah = v[1];
+    }
+
+    /** The verse at {@link #surah}:{@link #ayah}, as large as fits, in a spot of its own; in order, saved to resume. */
     private void showVerse() {
         Mushaf.Verse v = mushaf.get(surah, ayah);
         surah = v.surah;
         ayah = v.ayah;
-        Prefs.setSaverVerse(this, surah, ayah);
+        boolean daily = saver == Prefs.SAVER_DAY;
+        if (!daily) Prefs.setSaverVerse(this, saver, surah, ayah);
         basmala.setText(quran(v.basmala, basmala));
         basmala.setVisibility(v.basmala == null ? View.GONE : View.VISIBLE);
         arabic.setText(quran(v.arabic, arabic));
@@ -257,15 +284,16 @@ public class AfnonDream extends DreamService {
             quranSize(basmala, ARABIC[i] * 0.55f);
             translation.setTextSize(TypedValue.COMPLEX_UNIT_PX, Ui.px(ENGLISH[i]));
             group.measure(w, any);
-            if (group.getMeasuredHeight() <= Ui.ipx(VERSE_H)) break;
+            if (group.getMeasuredHeight() <= Ui.ipx(daily ? VERSE_H - DAILY_ROOM : VERSE_H)) break;
         }
         // Anywhere inside the safe area (96 inline, 56 block), as far as the verse's size leaves room.
         float vw = group.getMeasuredWidth() / Ui.scale, vh = group.getMeasuredHeight() / Ui.scale;
         place(96 + random.nextFloat() * Math.max(0, 1920 - 2 * 96 - vw), 56 + random.nextFloat() * Math.max(0, 1080 - 2 * 56 - vh));
 
         long read = READ_START_MS + READ_ARABIC_MS * words(v.arabic) + READ_ENGLISH_MS * words(v.translation);
-        verseFor = Math.max(READ_MIN_MS, Math.min(READ_MAX_MS, read));
-        verseAt = System.currentTimeMillis();
+        // The verse of the day comes up again at another spot, as often as the prayer's arch moves.
+        verseFor = daily ? DRIFT_MS : Math.max(READ_MIN_MS, Math.min(READ_MAX_MS, read));
+        verseAt = SystemClock.elapsedRealtime();
     }
 
     /**
@@ -312,14 +340,19 @@ public class AfnonDream extends DreamService {
         return s == null ? 0 : s.trim().split("\\s+").length;
     }
 
-    /** Fades the verse out, and the next one in at another spot. */
+    /** Fades the verse out, and the next one in at another spot (the verse of the day: the same one, until tomorrow). */
     private void nextVerse() {
         verseAt = 0;
+        int mine = session;
         group.animate().alpha(0f).setDuration(FADE_MS).withEndAction(() -> {
-            if (gone) return;
-            int[] next = mushaf.next(surah, ayah, byRevelation);
-            surah = next[0];
-            ayah = next[1];
+            if (mine != session) return;
+            if (saver == Prefs.SAVER_DAY) {
+                verseOfTheDay();
+            } else {
+                int[] next = mushaf.next(surah, ayah, saver == Prefs.SAVER_REVELATION);
+                surah = next[0];
+                ayah = next[1];
+            }
             showVerse();
             group.animate().alpha(1f).setDuration(FADE_MS).start();
         }).start();
@@ -354,8 +387,9 @@ public class AfnonDream extends DreamService {
     @Override
     public void onDetachedFromWindow() {
         running = false;
-        gone = true;
+        session++;
         mushaf = null;
+        verseAt = 0;
         setDark(false);
         tick.removeCallbacks(everySecond);
         super.onDetachedFromWindow();
@@ -415,6 +449,10 @@ public class AfnonDream extends DreamService {
     private void setDark(boolean on) {
         if (dark == on) return;
         dark = on;
+        // The verse keeps the reading time it had left: the dark doesn't count.
+        long now = SystemClock.elapsedRealtime();
+        if (on) darkAt = now;
+        else if (verseAt > 0) verseAt += now - Math.max(darkAt, verseAt);
         if (on && ScreenOffActivity.audioOnly(this)) return;
         if (group != null) group.setVisibility(on ? View.INVISIBLE : View.VISIBLE);
         if (getWindow() != null) {

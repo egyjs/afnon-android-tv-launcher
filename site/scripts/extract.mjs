@@ -213,7 +213,7 @@ console.log('copied docs/screenshots to site/public/screenshots');
   const arabic = verses('quran-simple.txt');
   let english = new Map();
   try { english = verses('en.sahih.txt'); } catch { console.log('no translation here: the site shows the verses in Arabic only'); }
-  const examples = [1, 103, 108, 112, 113, 114].flatMap((s) => [...arabic.keys()].filter((k) => k.startsWith(s + ':')));
+  const examples = [1, 96, 103, 108, 112, 113, 114].flatMap((s) => [...arabic.keys()].filter((k) => k.startsWith(s + ':')));
   examples.splice(7, 0, '2:255');
   write('mushaf.json', { surahAr, surahEn, revelation, verses: examples.map((k) => {
     const [surah, ayah] = k.split(':').map(Number);

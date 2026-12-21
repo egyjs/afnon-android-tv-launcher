@@ -47,6 +47,7 @@ would have to uninstall and lose their settings. Keep a backup of that keystore 
    bash tools/fetch-translation.sh     # the screensaver verses' English translation; no-op if there
    ls app/src/main/assets/adhan/*.mp3 | wc -l   # expect 16
    ls app/src/main/assets/announce/*.mp3 | wc -l   # expect 12
+   test -s app/src/main/assets/quran/en.sahih.txt && echo "translation ok" || echo "NO TRANSLATION: do not release"
    ./gradlew clean :app:assembleDebug
    cp app/build/outputs/apk/debug/app-debug.apk afnon.apk
    ```
@@ -55,6 +56,7 @@ would have to uninstall and lose their settings. Keep a backup of that keystore 
    BT=~/AppData/Local/Android/Sdk/build-tools/35.0.0     # Linux: ~/Android/Sdk/build-tools/35.0.0, no .exe/.bat
    $BT/aapt.exe dump badging afnon.apk | head -1          # versionCode and versionName are the new ones
    $BT/apksigner.bat verify --print-certs afnon.apk | grep SHA-256   # b061307c0c67a15b…
+   $BT/aapt.exe list -v afnon.apk | grep quran/           # quran-simple.txt and en.sahih.txt, neither empty
    sha256sum afnon.apk                                     # for the release notes
    ```
 6. **Test the upgrade on the TV**, installing over the previous release (that is what users do):

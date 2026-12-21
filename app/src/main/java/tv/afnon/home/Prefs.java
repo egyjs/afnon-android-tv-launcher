@@ -559,9 +559,9 @@ final class Prefs {
         Tokens.use(theme(c), night(c));
     }
 
-    /** Settings → Display → Screensaver: the next prayer (the default), or the Quran's verses in either order. */
-    static final int SAVER_PRAYER = 0, SAVER_MUSHAF = 1, SAVER_REVELATION = 2;
-    private static final String[] SAVERS = {"prayer", "mushaf", "revelation"};
+    /** Settings → Display → Screensaver: the next prayer (the default), the Quran's verses in either order, or one a day. */
+    static final int SAVER_PRAYER = 0, SAVER_MUSHAF = 1, SAVER_REVELATION = 2, SAVER_DAY = 3;
+    private static final String[] SAVERS = {"prayer", "mushaf", "revelation", "day"};
 
     static int saver(Context c) {
         return Math.max(0, java.util.Arrays.asList(SAVERS).indexOf(of(c).getString("saver", SAVERS[0])));
@@ -580,20 +580,28 @@ final class Prefs {
         of(c).edit().putBoolean("saver_time", on).apply();
     }
 
-    /** The verse the screensaver showed last, {surah, ayah}: it carries on from there. Al-Fatihah 1:1 at first. */
-    static int[] saverVerse(Context c) {
+    /**
+     * The verse the screensaver showed last in this order (SAVER_MUSHAF or SAVER_REVELATION), {surah, ayah}: it
+     * carries on from there. Each order has its own place, and starts at its own first surah.
+     */
+    static int[] saverVerse(Context c, int saver) {
+        int first = saver == SAVER_REVELATION ? Mushaf.REVELATION[0] : 1;
         try {
-            String[] v = of(c).getString("saver_verse", "1:1").split(":");
+            String[] v = of(c).getString(saverVerseKey(saver), "").split(":");
             int surah = Integer.parseInt(v[0]), ayah = Integer.parseInt(v[1]);
             if (surah >= 1 && surah <= Mushaf.SURAH_EN.length && ayah >= 1) return new int[] {surah, ayah};
-            return new int[] {1, 1};
         } catch (RuntimeException e) {
-            return new int[] {1, 1};
+            // Nothing saved yet, or not a verse.
         }
+        return new int[] {first, 1};
     }
 
-    static void setSaverVerse(Context c, int surah, int ayah) {
-        of(c).edit().putString("saver_verse", surah + ":" + ayah).apply();
+    static void setSaverVerse(Context c, int saver, int surah, int ayah) {
+        of(c).edit().putString(saverVerseKey(saver), surah + ":" + ayah).apply();
+    }
+
+    private static String saverVerseKey(int saver) {
+        return saver == SAVER_REVELATION ? "saver_verse_revelation" : "saver_verse";
     }
 
     /** Everything a built screen depends on; a screen whose key changed while it was away rebuilds. */

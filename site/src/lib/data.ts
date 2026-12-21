@@ -42,7 +42,7 @@ export const THEME_SWATCHES = THEMES.map((id) => (['lapis-900', 'lapis-700'] as 
   (id === 'lapis' ? tokensJson.color[k] : (themesJson as Record<string, any>)[id].color[k]).$value as string));
 
 /** What the screensaver shows (Prefs.SAVER_*), as Text.savers() names them. */
-export const SAVERS = ['prayer', 'mushaf', 'revelation'] as const;
+export const SAVERS = ['prayer', 'mushaf', 'revelation', 'day'] as const;
 export const saverOf = (p: Prefs) => Math.max(0, SAVERS.indexOf(p.saver ?? 'prayer'));
 
 /** The six adjustments, zeros when unset. */

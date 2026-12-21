@@ -97,8 +97,9 @@ Afnon started from [cleanyourtv](https://github.com/Gathin23/cleanyourtv):
 - **Colours.** Settings → Display → Colours: lapis (the default), emerald, deep emerald, turquoise, burgundy,
   plum or kiswa black on every screen, with the same gold and text. Night mode keeps its own colours.
 - **Quran on the screensaver.** Settings → Display → Screensaver shows the Quran's verses one after another instead
-  of the next prayer, first surah to last or in the order of revelation, carrying on from where it stopped. With the
-  Saheeh International translation in English, and a line with the time and the next prayer (which can be turned off).
+  of the next prayer, first surah to last or in the order of revelation, carrying on from where it stopped or from a
+  surah you pick, or one verse a day. With the Saheeh International translation in English, and a line with the time
+  and the next prayer (which can be turned off).
 - **Light on the TV.** Plain Java and Views, with no AndroidX, Kotlin or Compose. No blur, no
   video, no shadows. It runs smoothly on a 1.8 GB TV.
 

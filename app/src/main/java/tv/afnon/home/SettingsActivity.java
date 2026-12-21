@@ -417,7 +417,8 @@ public class SettingsActivity extends Screen {
                     }
                     void select(int i) { Prefs.setRadioScreenOff(c, minutes[i]); }
                 });
-            case DISPLAY: return Arrays.asList(
+            case DISPLAY: {
+                List<Row> list = new ArrayList<>(Arrays.asList(
                 new Row(SEG) {
                     final String[] values = {"system", "ar", "en"};
                     String label() { return t.language(); }
@@ -465,20 +466,32 @@ public class SettingsActivity extends Screen {
                 new Row(VALUE) {
                     String label() { return t.saverRow(); }
                     String help() {
-                        int[] v = Prefs.saverVerse(c);
-                        return Prefs.saver(c) == Prefs.SAVER_PRAYER ? t.saverPrayerHelp() : t.saverVerseHelp(v[0], v[1]);
+                        int saver = Prefs.saver(c);
+                        if (saver == Prefs.SAVER_PRAYER) return t.saverPrayerHelp();
+                        if (saver == Prefs.SAVER_DAY) return t.saverDayHelp();
+                        int[] v = Prefs.saverVerse(c, saver);
+                        return t.saverVerseHelp(v[0], v[1]);
                     }
                     String value() { return t.savers()[Prefs.saver(c)]; }
                     void open() {
-                        openChooser(t.saverRow(), t.savers(), Prefs.saver(c), i -> { Prefs.setSaver(c, i); showSaved(); });
+                        openChooser(t.saverRow(), t.savers(), Prefs.saver(c), i -> {
+                            Prefs.setSaver(c, i);
+                            // The row under this one is only there with verses.
+                            showSection();
+                            showSaved();
+                            // An order's next list opens once this chooser has closed, as Location's do.
+                            if (i == Prefs.SAVER_MUSHAF || i == Prefs.SAVER_REVELATION) root.post(() -> openVerseStart(i));
+                        });
                     }
-                },
-                new Row(TOGGLE) {
+                }));
+                if (Prefs.saver(c) != Prefs.SAVER_PRAYER) list.add(new Row(TOGGLE) {
                     String label() { return t.saverTimeRow(); }
                     String help() { return t.saverTimeHelp(); }
                     boolean on() { return Prefs.saverTime(c); }
                     void set(boolean on) { Prefs.setSaverTime(c, on); }
                 });
+                return list;
+            }
             case NETWORK: return Arrays.asList(
                 new Row(VALUE) {
                     String label() { return t.networkRow(); }
@@ -894,6 +907,26 @@ public class SettingsActivity extends Screen {
         }
         openChooser(country, names, sel, k -> { Prefs.setCity(this, found.get(k)); showSaved(); });
         chooserBack = back;
+    }
+
+    /**
+     * Screensaver's second step, for the verses in an order: carry on from the last verse shown (Back does too), or
+     * start from a surah, listed in that order; its first is the beginning.
+     */
+    private void openVerseStart(int saver) {
+        int n = Mushaf.SURAH_EN.length;
+        int[] surahs = new int[n];
+        String[] names = new String[n + 1];
+        int[] v = Prefs.saverVerse(this, saver);
+        names[0] = t.saverResume(v[0], v[1]);
+        for (int i = 0; i < n; i++) {
+            surahs[i] = saver == Prefs.SAVER_REVELATION ? Mushaf.REVELATION[i] : i + 1;
+            names[i + 1] = t.surahChoice(surahs[i]);
+        }
+        openChooser(t.saverStart(), names, 0, i -> {
+            if (i > 0) Prefs.setSaverVerse(this, saver, surahs[i - 1], 1);
+            showSaved();
+        });
     }
 
     // The list chooser itself (and Station's two steps) is Screen's, shared with Home's radio card.
