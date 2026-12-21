@@ -559,6 +559,43 @@ final class Prefs {
         Tokens.use(theme(c), night(c));
     }
 
+    /** Settings → Display → Screensaver: the next prayer (the default), or the Quran's verses in either order. */
+    static final int SAVER_PRAYER = 0, SAVER_MUSHAF = 1, SAVER_REVELATION = 2;
+    private static final String[] SAVERS = {"prayer", "mushaf", "revelation"};
+
+    static int saver(Context c) {
+        return Math.max(0, java.util.Arrays.asList(SAVERS).indexOf(of(c).getString("saver", SAVERS[0])));
+    }
+
+    static void setSaver(Context c, int saver) {
+        of(c).edit().putString("saver", SAVERS[saver]).apply();
+    }
+
+    /** With verses: a line with the time and the next prayer under them. On by default. */
+    static boolean saverTime(Context c) {
+        return of(c).getBoolean("saver_time", true);
+    }
+
+    static void setSaverTime(Context c, boolean on) {
+        of(c).edit().putBoolean("saver_time", on).apply();
+    }
+
+    /** The verse the screensaver showed last, {surah, ayah}: it carries on from there. Al-Fatihah 1:1 at first. */
+    static int[] saverVerse(Context c) {
+        try {
+            String[] v = of(c).getString("saver_verse", "1:1").split(":");
+            int surah = Integer.parseInt(v[0]), ayah = Integer.parseInt(v[1]);
+            if (surah >= 1 && surah <= Mushaf.SURAH_EN.length && ayah >= 1) return new int[] {surah, ayah};
+            return new int[] {1, 1};
+        } catch (RuntimeException e) {
+            return new int[] {1, 1};
+        }
+    }
+
+    static void setSaverVerse(Context c, int surah, int ayah) {
+        of(c).edit().putString("saver_verse", surah + ":" + ayah).apply();
+    }
+
     /** Everything a built screen depends on; a screen whose key changed while it was away rebuilds. */
     static String key(Context c) {
         SharedPreferences p = of(c);

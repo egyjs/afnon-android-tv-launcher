@@ -8,6 +8,12 @@ import android.graphics.Typeface;
 import android.os.Handler;
 import android.os.Looper;
 import android.service.dreams.DreamService;
+import android.text.SpannableString;
+import android.text.Spanned;
+import android.text.TextPaint;
+import android.text.TextUtils;
+import android.text.style.LineHeightSpan;
+import android.text.style.MetricAffectingSpan;
 import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.View;
@@ -23,6 +29,10 @@ import java.util.Random;
  * the idle timeout: black, a dim arch outline, the clock, the date and the next prayer. The whole group moves to
  * a new spot every 60 seconds, fading out and in, so nothing burns into the panel. Not interactive: any key wakes
  * the TV back to whatever was on.
+ *
+ * Settings → Display → Screensaver can show the Quran's verses instead (Mushaf), one after another from where they
+ * stopped last time, first surah to last or in the order of revelation, with the translation in English and, unless
+ * it is turned off, a line with the time and the next prayer. Each verse has its own spot, so nothing burns in.
  */
 public class AfnonDream extends DreamService {
 
@@ -48,12 +58,32 @@ public class AfnonDream extends DreamService {
     private long dreamStart;
     private boolean dark;
 
+    // ---- the Quran's verses (Settings → Display → Screensaver)
+
+    /** The widest a verse gets, and the tallest: the safe area's height. Longer verses take smaller steps to fit. */
+    private static final float VERSE_W = 1480, VERSE_H = 1080 - 2 * 56;
+    /** Arabic and translation sizes, largest first; the longest ayah (2:282) needs the last. */
+    private static final float[] ARABIC = {76, 68, 60, 54, 48, 43, 39, 35, 31}, ENGLISH = {34, 32, 30, 28, 26, 25, 24, 22, 20};
+    /** A verse stays for a reading time: this long to begin with, and this much for each word, within these ends. */
+    private static final long READ_START_MS = 6_000, READ_ARABIC_MS = 500, READ_ENGLISH_MS = 350, READ_MIN_MS = 20_000,
+        READ_MAX_MS = 120_000;
+
+    private boolean verses, byRevelation, gone;
+    private Mushaf mushaf;
+    private int surah, ayah;
+    private TextView basmala, arabic, translation, reference, footer;
+    /** When the verse on screen came up, and how long it stays; 0 while none is up or one is fading. */
+    private long verseAt, verseFor;
+
     private final Runnable everySecond = new Runnable() {
         @Override
         public void run() {
             render();
             long now = System.currentTimeMillis();
-            if (now - lastDrift >= DRIFT_MS) drift(true);
+            if (verses) {
+                // Not while the screen is dark for the radio: no verse goes by unseen.
+                if (verseAt > 0 && !dark && now - verseAt >= verseFor) nextVerse();
+            } else if (now - lastDrift >= DRIFT_MS) drift(true);
             tick.postDelayed(this, 1000 - (now % 1000) + 5);
         }
     };
@@ -72,14 +102,23 @@ public class AfnonDream extends DreamService {
 
         Typeface ui = getResources().getFont(R.font.alexandria_regular);
         Typeface display = getResources().getFont(t.ar ? R.font.amiri_regular : R.font.marcellus_regular);
-        // The clock in Marcellus also in Arabic with Western digits, its ص/م in Amiri (Screen.marcellusDigits).
-        Typeface numbers = Screen.marcellusDigits(t) ? getResources().getFont(R.font.marcellus_regular) : display;
-        marker = numbers != display ? display : null;
+        Typeface numbers = numbers();
 
         root = new FrameLayout(this);
         root.setBackgroundColor(Tokens.SCREENSAVER_GROUND);
         root.setLayoutDirection(t.ar ? View.LAYOUT_DIRECTION_RTL : View.LAYOUT_DIRECTION_LTR);
+        root.setClipChildren(false);
+        setContentView(root);
 
+        int saver = Prefs.saver(this);
+        verses = saver != Prefs.SAVER_PRAYER;
+        byRevelation = saver == Prefs.SAVER_REVELATION;
+        if (verses) versesUp(ui, ink, dim, gold);
+        else prayerUp(ui, display, numbers, ink, dim, gold);
+    }
+
+    /** The clock, the date and the next prayer inside the arch (design/Screensaver.dc.html). */
+    private void prayerUp(Typeface ui, Typeface display, Typeface numbers, int ink, int dim, int gold) {
         group = new FrameLayout(this);
         group.addView(new Outline(this), new FrameLayout.LayoutParams(-1, -1));
         LinearLayout col = new LinearLayout(this);
@@ -101,6 +140,24 @@ public class AfnonDream extends DreamService {
         col.addView(rule, rlp);
         col.addView(next, wrap(10));
         col.addView(left, wrap(10));
+        col.addView(radioRow(ui, dim, gold), wrap(22));
+        Screen.lineHeight(clock, 1f);
+        FrameLayout.LayoutParams clp = new FrameLayout.LayoutParams(-1, -2, Gravity.TOP);
+        clp.leftMargin = Ui.ipx(20);
+        clp.rightMargin = Ui.ipx(20);
+        clp.topMargin = Ui.ipx(190);
+        group.addView(col, clp);
+        group.setClipChildren(false);
+        // Pinned to the physical top-left, so the drift's translation means the same in Arabic and English.
+        root.addView(group, new FrameLayout.LayoutParams(Ui.ipx(W), Ui.ipx(H), Gravity.TOP | Gravity.LEFT));
+
+        // The design's own spot first; drifting starts a minute later.
+        place(1140, 250);
+        lastDrift = System.currentTimeMillis();
+    }
+
+    /** The radio line: the bars and the station, shown while it plays. */
+    private LinearLayout radioRow(Typeface ui, int dim, int gold) {
         radioRow = new LinearLayout(this);
         radioRow.setGravity(Gravity.CENTER_VERTICAL);
         radioBars = new RadioBars(this, 3);
@@ -110,22 +167,170 @@ public class AfnonDream extends DreamService {
         LinearLayout.LayoutParams tlp = new LinearLayout.LayoutParams(-2, -2);
         tlp.setMarginStart(Ui.ipx(12));
         radioRow.addView(radioText, tlp);
-        col.addView(radioRow, wrap(22));
-        Screen.lineHeight(clock, 1f);
-        FrameLayout.LayoutParams clp = new FrameLayout.LayoutParams(-1, -2, Gravity.TOP);
-        clp.leftMargin = Ui.ipx(20);
-        clp.rightMargin = Ui.ipx(20);
-        clp.topMargin = Ui.ipx(190);
-        group.addView(col, clp);
-        group.setClipChildren(false);
-        root.setClipChildren(false);
-        // Pinned to the physical top-left, so the drift's translation means the same in Arabic and English.
-        root.addView(group, new FrameLayout.LayoutParams(Ui.ipx(W), Ui.ipx(H), Gravity.TOP | Gravity.LEFT));
-        setContentView(root);
+        return radioRow;
+    }
 
-        // The design's own spot first; drifting starts a minute later.
-        place(1140, 250);
-        lastDrift = System.currentTimeMillis();
+    /** The verse, its translation in English, its reference, and the line with the time. Empty until it is read. */
+    private void versesUp(Typeface ui, int ink, int dim, int gold) {
+        Typeface amiri = getResources().getFont(R.font.amiri_regular);
+        group = new FrameLayout(this);
+        LinearLayout col = new LinearLayout(this);
+        col.setOrientation(LinearLayout.VERTICAL);
+        col.setGravity(Gravity.CENTER_HORIZONTAL);
+        basmala = text(amiri, 40, dim);
+        arabic = text(amiri, ARABIC[0], gold);
+        for (TextView v : new TextView[] {basmala, arabic}) {
+            v.setTextDirection(View.TEXT_DIRECTION_RTL);
+            v.setTextLocale(new java.util.Locale("ar"));
+            v.setIncludeFontPadding(false);   // quranSize leaves its own room
+        }
+        translation = text(ui, ENGLISH[0], ink);
+        // The width showVerse measures with, or the layout would wrap the text at the screen's.
+        // Lines of even length, so no word is left alone on the last.
+        for (TextView v : new TextView[] {basmala, arabic, translation}) {
+            v.setMaxWidth(Ui.ipx(VERSE_W));
+            v.setBreakStrategy(android.text.Layout.BREAK_STRATEGY_BALANCED);
+        }
+        translation.setTextDirection(View.TEXT_DIRECTION_LTR);
+        translation.setLineSpacing(0, 1.25f);
+        reference = text(ui, 24, dim);
+        footer = text(ui, 24, dim);
+        col.addView(basmala, wrap(0));
+        col.addView(arabic, wrap(0));
+        col.addView(translation, wrap(20));
+        col.addView(reference, wrap(18));
+        View rule = new View(this);
+        rule.setBackgroundColor(Tokens.SCREENSAVER_ARCH_LINE);
+        LinearLayout.LayoutParams rlp = new LinearLayout.LayoutParams(Ui.ipx(80), Math.max(1, Ui.ipx(1)));
+        rlp.topMargin = Ui.ipx(24);
+        col.addView(rule, rlp);
+        col.addView(footer, wrap(20));
+        col.addView(radioRow(ui, dim, gold), wrap(16));
+        boolean time = Prefs.saverTime(this);
+        rule.setVisibility(time ? View.VISIBLE : View.GONE);
+        footer.setVisibility(time ? View.VISIBLE : View.GONE);
+        group.addView(col, new FrameLayout.LayoutParams(-2, -2));
+        group.setAlpha(0f);
+        root.addView(group, new FrameLayout.LayoutParams(-2, -2, Gravity.TOP | Gravity.LEFT));
+
+        int[] from = Prefs.saverVerse(this);
+        surah = from[0];
+        ayah = from[1];
+        // The text is about 1.3 MB: read off the main thread. Without it, the next prayer as before.
+        boolean english = !t.ar;
+        new Thread(() -> {
+            Mushaf m = Mushaf.load(this, english);
+            tick.post(() -> {
+                if (gone) return;
+                mushaf = m;
+                if (m != null) {
+                    showVerse();
+                    group.animate().alpha(1f).setDuration(FADE_MS).start();
+                    return;
+                }
+                verses = false;
+                root.removeView(group);
+                prayerUp(ui, getResources().getFont(t.ar ? R.font.amiri_regular : R.font.marcellus_regular), numbers(), ink, dim, gold);
+                lastMinute = -1;
+                render();
+            });
+        }, "mushaf").start();
+    }
+
+    /** The verse at {@link #surah}:{@link #ayah}, as large as fits, in a spot of its own; saved as the one to resume. */
+    private void showVerse() {
+        Mushaf.Verse v = mushaf.get(surah, ayah);
+        surah = v.surah;
+        ayah = v.ayah;
+        Prefs.setSaverVerse(this, surah, ayah);
+        basmala.setText(quran(v.basmala, basmala));
+        basmala.setVisibility(v.basmala == null ? View.GONE : View.VISIBLE);
+        arabic.setText(quran(v.arabic, arabic));
+        translation.setText(v.translation);
+        translation.setVisibility(v.translation == null ? View.GONE : View.VISIBLE);
+        reference.setText(t.verseRef(surah, ayah));
+
+        int w = View.MeasureSpec.makeMeasureSpec(Ui.ipx(VERSE_W), View.MeasureSpec.AT_MOST);
+        int any = View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED);
+        for (int i = 0; i < ARABIC.length; i++) {
+            quranSize(arabic, ARABIC[i]);
+            quranSize(basmala, ARABIC[i] * 0.55f);
+            translation.setTextSize(TypedValue.COMPLEX_UNIT_PX, Ui.px(ENGLISH[i]));
+            group.measure(w, any);
+            if (group.getMeasuredHeight() <= Ui.ipx(VERSE_H)) break;
+        }
+        // Anywhere inside the safe area (96 inline, 56 block), as far as the verse's size leaves room.
+        float vw = group.getMeasuredWidth() / Ui.scale, vh = group.getMeasuredHeight() / Ui.scale;
+        place(96 + random.nextFloat() * Math.max(0, 1920 - 2 * 96 - vw), 56 + random.nextFloat() * Math.max(0, 1080 - 2 * 56 - vh));
+
+        long read = READ_START_MS + READ_ARABIC_MS * words(v.arabic) + READ_ENGLISH_MS * words(v.translation);
+        verseFor = Math.max(READ_MIN_MS, Math.min(READ_MAX_MS, read));
+        verseAt = System.currentTimeMillis();
+    }
+
+    /**
+     * Quranic text as it is set in v, never changed: Tanzil writes each pause mark after a space, where Amiri hangs
+     * it far above the line, into the words over it. Lowered to the letters' height, a little smaller, and never at
+     * the start of a line (nor the sajdah sign), with every line as tall as Amiri's own.
+     */
+    private static CharSequence quran(String s, TextView v) {
+        if (s == null) return null;
+        SpannableString out = new SpannableString(s.replaceAll(" (?=[\\u06D6-\\u06DC\\u06E9])", "\u00A0"));
+        for (int i = 1; i < out.length(); i++) {
+            char c = out.charAt(i);
+            if (c >= '\u06D6' && c <= '\u06DC') out.setSpan(new PauseMark(), i - 1, i + 1, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        }
+        LineHeightSpan even = (text, start, end, top, height, fm) -> {
+            Paint.FontMetricsInt own = v.getPaint().getFontMetricsInt();
+            fm.top = fm.ascent = own.ascent;
+            fm.bottom = fm.descent = own.descent;
+        };
+        out.setSpan(even, 0, out.length(), Spanned.SPAN_INCLUSIVE_INCLUSIVE);
+        return out;
+    }
+
+    /** The size, and room over the first line for stacked marks, which reach past Amiri's ascent and would be cut. */
+    private static void quranSize(TextView v, float px) {
+        v.setTextSize(TypedValue.COMPLEX_UNIT_PX, Ui.px(px));
+        v.setPadding(0, Ui.ipx(px * 0.25f), 0, Ui.ipx(px * 0.1f));
+    }
+
+    private static final class PauseMark extends MetricAffectingSpan {
+        @Override
+        public void updateDrawState(TextPaint p) { set(p); }
+
+        @Override
+        public void updateMeasureState(TextPaint p) { set(p); }
+
+        private static void set(TextPaint p) {
+            p.setTextSize(p.getTextSize() * 0.85f);
+            p.baselineShift += Math.round(p.getTextSize() * 0.62f);
+        }
+    }
+
+    private static int words(String s) {
+        return s == null ? 0 : s.trim().split("\\s+").length;
+    }
+
+    /** Fades the verse out, and the next one in at another spot. */
+    private void nextVerse() {
+        verseAt = 0;
+        group.animate().alpha(0f).setDuration(FADE_MS).withEndAction(() -> {
+            if (gone) return;
+            int[] next = mushaf.next(surah, ayah, byRevelation);
+            surah = next[0];
+            ayah = next[1];
+            showVerse();
+            group.animate().alpha(1f).setDuration(FADE_MS).start();
+        }).start();
+    }
+
+    /** The clock's digits: Marcellus also in Arabic with Western digits, its ص/م then in Amiri (Screen.marcellusDigits). */
+    private Typeface numbers() {
+        Typeface display = getResources().getFont(t.ar ? R.font.amiri_regular : R.font.marcellus_regular);
+        Typeface numbers = Screen.marcellusDigits(t) ? getResources().getFont(R.font.marcellus_regular) : display;
+        marker = numbers != display ? display : null;
+        return numbers;
     }
 
     @Override
@@ -149,6 +354,8 @@ public class AfnonDream extends DreamService {
     @Override
     public void onDetachedFromWindow() {
         running = false;
+        gone = true;
+        mushaf = null;
         setDark(false);
         tick.removeCallbacks(everySecond);
         super.onDetachedFromWindow();
@@ -168,14 +375,23 @@ public class AfnonDream extends DreamService {
             boolean arrived = day != null && Screen.secondsUntil(day.nextTime, now) == 0;
             day = new PrayerDay(this, arrived ? new Date(now.getTime() + 1000) : now);
             boolean h24 = Prefs.clock24(this);
-            clock.setText(Screen.clock(t, now, h24, 0.35f, marker));
-            date.setText(t.d(Screen.weekday(t, day) + t.sep() + day.hijriDay + " " + t.hijriMonths()[day.hijriMonth]));
             String[] names = t.prayerNames();
             if (day.friday) names[PrayerDay.DHUHR] = t.jumuah();
-            next.setText(names[day.nextIndex] + " " + Screen.clock(t, day.nextTime, h24, 1f));
+            CharSequence prayer = TextUtils.concat(names[day.nextIndex], " ", Screen.clock(t, day.nextTime, h24, 1f));
+            if (verses) {
+                long mins = (Screen.secondsUntil(day.nextTime, now) + 59) / 60;
+                footer.setText(TextUtils.concat(Screen.clock(t, now, h24, 1f), t.sep(), prayer, t.ar ? " " : ", ",
+                    t.inMinutes(mins, Screen.duration(mins * 60, false))));
+            } else {
+                clock.setText(Screen.clock(t, now, h24, 0.35f, marker));
+                date.setText(t.d(Screen.weekday(t, day) + t.sep() + day.hijriDay + " " + t.hijriMonths()[day.hijriMonth]));
+                next.setText(prayer.toString());
+            }
         }
-        long secs = Screen.secondsUntil(day.nextTime, now);
-        left.setText(t.inMinutes((secs + 59) / 60, Screen.duration(secs, false)));
+        if (!verses) {
+            long secs = Screen.secondsUntil(day.nextTime, now);
+            left.setText(t.inMinutes((secs + 59) / 60, Screen.duration(secs, false)));
+        }
         renderRadio(now.getTime());
     }
 

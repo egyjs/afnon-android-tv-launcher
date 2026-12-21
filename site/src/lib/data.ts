@@ -31,6 +31,7 @@ export type Prefs = {
   adjust?: number[]; // Settings → Adjust the times: minutes added to Fajr…Isha, −30 to +30 (Prefs.adjustments)
   night?: boolean; // night mode (Prefs.night): tokens.night.json's palette
   theme?: string; // Settings → Display → Colours (Prefs.theme): one of THEMES; unset is lapis
+  saver?: (typeof SAVERS)[number]; saverTime?: boolean; // Settings → Display → Screensaver (Prefs.saver); saverTime on when unset
 };
 
 /** Colour schemes (Tokens.THEMES): lapis (tokens.json), then tokens.themes.json's, as Text.themes() names them. */
@@ -39,6 +40,10 @@ export const themeOf = (p: Prefs) => Math.max(0, THEMES.indexOf(p.theme ?? 'lapi
 /** Each scheme's sample in Settings' Colours list: its ground and, in the middle, its raised colour. */
 export const THEME_SWATCHES = THEMES.map((id) => (['lapis-900', 'lapis-700'] as const).map((k) =>
   (id === 'lapis' ? tokensJson.color[k] : (themesJson as Record<string, any>)[id].color[k]).$value as string));
+
+/** What the screensaver shows (Prefs.SAVER_*), as Text.savers() names them. */
+export const SAVERS = ['prayer', 'mushaf', 'revelation'] as const;
+export const saverOf = (p: Prefs) => Math.max(0, SAVERS.indexOf(p.saver ?? 'prayer'));
 
 /** The six adjustments, zeros when unset. */
 export const adjustOf = (p: Prefs) => [0, 1, 2, 3, 4, 5].map((i) => Math.max(-30, Math.min(30, p.adjust?.[i] ?? 0)));

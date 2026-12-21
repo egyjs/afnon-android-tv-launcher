@@ -461,6 +461,23 @@ public class SettingsActivity extends Screen {
                     boolean on() { return Prefs.night(c); }
                     // Every colour changes: rebuild this screen where it is, in the new palette.
                     void set(boolean on) { Prefs.setNight(c, on); relaunch(); }
+                },
+                new Row(VALUE) {
+                    String label() { return t.saverRow(); }
+                    String help() {
+                        int[] v = Prefs.saverVerse(c);
+                        return Prefs.saver(c) == Prefs.SAVER_PRAYER ? t.saverPrayerHelp() : t.saverVerseHelp(v[0], v[1]);
+                    }
+                    String value() { return t.savers()[Prefs.saver(c)]; }
+                    void open() {
+                        openChooser(t.saverRow(), t.savers(), Prefs.saver(c), i -> { Prefs.setSaver(c, i); showSaved(); });
+                    }
+                },
+                new Row(TOGGLE) {
+                    String label() { return t.saverTimeRow(); }
+                    String help() { return t.saverTimeHelp(); }
+                    boolean on() { return Prefs.saverTime(c); }
+                    void set(boolean on) { Prefs.setSaverTime(c, on); }
                 });
             case NETWORK: return Arrays.asList(
                 new Row(VALUE) {

@@ -411,6 +411,22 @@ final class Text {
     String nightHelp() { return ar ? "ألوان أهدأ وأخفت للمشاهدة ليلًا" : "Calmer, dimmer colours for watching at night"; }
     String nightOn() { return ar ? "تشغيل الوضع الليلي" : "Night mode on"; }
     String nightOff() { return ar ? "إيقاف الوضع الليلي" : "Night mode off"; }
+    // Settings → Display → Screensaver, and its verses (Mushaf).
+    String saverRow() { return ar ? "شاشة التوقف" : "Screensaver"; }
+    /** In Prefs.SAVER_* order. */
+    String[] savers() {
+        return ar ? new String[] {"الصلاة القادمة", "آيات القرآن بترتيب المصحف", "آيات القرآن بترتيب النزول"}
+            : new String[] {"Next prayer", "Quran, first surah to last", "Quran, in order of revelation"};
+    }
+    String saverPrayerHelp() { return ar ? "الوقت والتاريخ والصلاة القادمة" : "The time, the date and the next prayer"; }
+    /** Where the verses carry on from. */
+    String saverVerseHelp(int surah, int ayah) { return ar ? "يتابع من " + verseRef(surah, ayah) : "Carries on from " + verseRef(surah, ayah); }
+    String saverTimeRow() { return ar ? "الوقت والصلاة القادمة تحت الآية" : "Time and next prayer under the verse"; }
+    String saverTimeHelp() { return ar ? "عند الإيقاف تظهر الآية وحدها" : "Off: the verse alone"; }
+    /** A verse's reference, as the arch's (ref): "Al-Baqarah 2:255", «البقرة ٢٥٥». */
+    String verseRef(int surah, int ayah) {
+        return d(ar ? Mushaf.SURAH_AR[surah - 1] + " " + ayah : Mushaf.SURAH_EN[surah - 1] + " " + surah + ":" + ayah);
+    }
     String networkRow() { return ar ? "إعدادات الشبكة في التلفاز" : "TV network settings"; }
     String networkHelp() { return ar ? "واي فاي وإيثرنت" : "Wi-Fi and Ethernet"; }
     String deviceRow() { return ar ? "إعدادات التلفاز" : "TV settings"; }

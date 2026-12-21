@@ -3,7 +3,7 @@
 import voicesJson from '../data/adhans.json';
 import newsJson from '../data/news.json';
 import type { Ctx } from '../lib/ctx';
-import { CITIES, METHODS, REGIONS, STATIONS, adjustOf, cityOf, methodOf, stationOf, themeOf, type Prefs, type Station } from '../lib/data';
+import { CITIES, METHODS, REGIONS, STATIONS, adjustOf, cityOf, methodOf, stationOf, themeOf, saverOf, type Prefs, type Station } from '../lib/data';
 import { ASR, clock, dayAdjustment, hijri, methodParams } from '../lib/prayer';
 import type { Text } from '../lib/text';
 import { loadFacing } from './prayer-day';
@@ -114,6 +114,9 @@ export function rowsFor(c: Ctx, section: number, radioOn = false): Row[] {
       { id: 'clock', kind: 'seg', label: t.s('clockRow'), help: t.s('clockHelp'), segs: t.list('clocks').map(t.d), selected: Math.max(0, CLOCKS.indexOf(p.clock)) },
       { id: 'theme', kind: 'value', label: t.s('themeRow'), help: t.s('themeHelp'), value: t.list('themes')[themeOf(p)] },
       { id: 'night', kind: 'toggle', label: t.s('nightRow'), help: t.s('nightHelp'), on: !!p.night },
+      // The TV carries on from the last verse it showed; the preview starts at the beginning each time.
+      { id: 'saver', kind: 'value', label: t.s('saverRow'), help: saverOf(p) ? t.saverVerseHelp(1, 1) : t.s('saverPrayerHelp'), value: t.list('savers')[saverOf(p)] },
+      { id: 'saverTime', kind: 'toggle', label: t.s('saverTimeRow'), help: t.s('saverTimeHelp'), on: p.saverTime !== false },
     ];
     case NETWORK: return [{ id: 'network', kind: 'value', label: t.s('networkRow'), help: t.s('networkHelp'), value: '' }];
     default: return [

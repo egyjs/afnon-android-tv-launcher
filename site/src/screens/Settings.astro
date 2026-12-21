@@ -34,7 +34,7 @@ const { t, lang } = ctx;
 <script>
   import { live } from '../scripts/live';
   import { href } from '../lib/site';
-  import { CITIES, METHODS, THEMES, THEME_SWATCHES, cityOf, stationOf, themeOf } from '../lib/data';
+  import { CITIES, METHODS, THEMES, THEME_SWATCHES, SAVERS, cityOf, stationOf, themeOf, saverOf } from '../lib/data';
   import type { Ctx } from '../lib/ctx';
   import type { Lang } from '../lib/text';
   import {
@@ -220,6 +220,7 @@ const { t, lang } = ctx;
       else if (r.id === 'adhan') save({ ...p(), adhan: !ctx.prefs.adhan });
       // Night mode: every colour changes (live.ts puts the night palette on the stage).
       else if (r.id === 'night') save({ ...p(), night: !ctx.prefs.night });
+      else if (r.id === 'saverTime') save({ ...p(), saverTime: ctx.prefs.saverTime === false });
       else if (r.kind === 'value') {
         if (r.id === 'city') openRegions();
         else if (r.id === 'method') {
@@ -231,6 +232,9 @@ const { t, lang } = ctx;
           // Every colour changes, as for night mode (live.ts puts the scheme on the stage).
           open(ctx.t.s('themeRow'), ctx.t.list('themes').map((s, k) => ({ label: s, chosen: k === themeOf(ctx.prefs), swatch: THEME_SWATCHES[k] })),
             (k) => save({ ...p(), theme: THEMES[k] }));
+        } else if (r.id === 'saver') {
+          open(ctx.t.s('saverRow'), ctx.t.list('savers').map((s, k) => ({ label: s, chosen: k === saverOf(ctx.prefs) })),
+            (k) => save({ ...p(), saver: SAVERS[k] }));
         } else if (r.id === 'station') openStationGroups();
         else if (r.id === 'voice' || r.id === 'voiceFajr') openVoices(r.id === 'voiceFajr');
         else if (r.id === 'room') location.href = href('prayer-day', lang) + '#tv';

@@ -1,6 +1,7 @@
 // Interface strings. Plain ones come from the app's Text.java via scripts/extract.mjs (src/data/strings.json);
 // the ones with logic are ported here from Text.java, method for method. Keep both in step with the app.
 import S from '../data/strings.json';
+import M from '../data/mushaf.json';
 import type { Station } from './data';
 
 export type Lang = 'ar' | 'en';
@@ -45,8 +46,13 @@ export function makeText(lang: Lang, eastern = lang === 'ar') {
   const station = (st: Station) => d(ar ? st.ar : st.en);
   const stationWhere = (st: Station) => d(ar ? st.whereAr : st.whereEn);
 
+  const verseRef = (surah: number, ayah: number) =>
+    d(ar ? `${M.surahAr[surah - 1]} ${ayah}` : `${M.surahEn[surah - 1]} ${surah}:${ayah}`);
+
   return {
     lang, ar, eastern, d, s, list,
+    verseRef,
+    saverVerseHelp: (surah: number, ayah: number) => (ar ? 'يتابع من ' : 'Carries on from ') + verseRef(surah, ayah),
     dir: ar ? 'rtl' : 'ltr',
     sep: () => d(' · '),
     ampm: (am: boolean) => (ar ? (am ? 'ص' : 'م') : am ? 'AM' : 'PM'),

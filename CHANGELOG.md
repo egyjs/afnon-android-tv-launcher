@@ -14,6 +14,15 @@ All notable changes to Afnon. Versions match `versionName` in `app/build.gradle`
 - `afnon-mihrab/tokens.themes.json`: the schemes, as overrides of `tokens.json` like `tokens.night.json`.
   `npm run tokens` puts each into `Tokens.java` (`Tokens.use(theme, night)`, `Tokens.THEMES`) and the site's
   CSS (`.tv[data-theme]`).
+- Settings → Display → **Screensaver**: the Quran's verses instead of the next prayer (which stays the default),
+  one after another from the first surah to the last or in the order of revelation, round to the start at the end,
+  and carrying on from the last verse shown. Each is in Amiri as large as fits, with its reference and, in English,
+  the Saheeh International translation, stays as long as it takes to read (20 s to 2 min) and has a spot of its
+  own, so nothing burns in. **Time and next prayer under the verse** can be turned off.
+- The Quran text is Tanzil's (`assets/quran/quran-simple.txt`, CC BY 3.0, never edited), with its surah names and
+  order of revelation in `Mushaf`. The translation isn't in the source (Tanzil: non-commercial use only):
+  `tools/fetch-translation.sh` downloads it, from `install.sh` and the release steps in `gh.md`. Without it the
+  verses show in Arabic only.
 
 ### Fixed
 - Today & Qibla: the next-prayer name and countdown in the arch, and the key hints, sit exactly where Home has
