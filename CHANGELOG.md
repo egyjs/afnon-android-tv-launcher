@@ -4,6 +4,10 @@ All notable changes to Afnon. Versions match `versionName` in `app/build.gradle`
 
 ## [Unreleased]
 
+### Fixed
+- Today & Qibla: the next-prayer name and countdown in the arch, and the key hints, sit exactly where Home has
+  them, so they no longer jump when you open the screen and go back.
+
 ## [0.10] - 2026-12-11
 
 ### Added

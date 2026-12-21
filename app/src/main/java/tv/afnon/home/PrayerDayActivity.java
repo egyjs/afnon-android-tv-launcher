@@ -58,7 +58,8 @@ public class PrayerDayActivity extends Screen {
     @Override
     void build() {
         newRoot();
-        buildArch(500, 24, 16, Tokens.MIST_400, 0);
+        // Info column and hint line sit where Home has them, so nothing shifts when this screen opens over it.
+        buildArch(488, 24, 16, Tokens.MIST_400, 0);
 
         LinearLayout head = new LinearLayout(this);
         head.setOrientation(LinearLayout.VERTICAL);
@@ -80,7 +81,7 @@ public class PrayerDayActivity extends Screen {
 
         hints = new LinearLayout(this);
         hints.setOrientation(LinearLayout.HORIZONTAL);
-        place(hints, Tokens.COURT_X, 976, ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        place(hints, Tokens.COURT_X, 962, ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
 
         setContentView(root);
         lastMinute = -1;
