@@ -97,9 +97,9 @@ abstract class Screen extends Activity {
     @Override
     public void onConfigurationChanged(Configuration c) {
         super.onConfigurationChanged(c);
-        boolean wasAr = t.ar;
+        boolean wasAr = t.ar, wasUs = t.us;
         loadSettings(null);
-        if (t.ar != wasAr) build();
+        if (t.ar != wasAr || t.us != wasUs) build();
     }
 
     @Override
@@ -162,14 +162,16 @@ abstract class Screen extends Activity {
     static Text loadText(Context c) {
         SharedPreferences p = c.getSharedPreferences("afnon", MODE_PRIVATE);
         String locale = p.getString("locale", "system");
-        boolean ar = "system".equals(locale)
-            ? "ar".equals(c.getResources().getConfiguration().getLocales().get(0).getLanguage())
-            : "ar".equals(locale);
+        boolean system = "system".equals(locale);
+        Locale tv = c.getResources().getConfiguration().getLocales().get(0);
+        boolean ar = "ar".equals(system ? tv.getLanguage() : locale);
         String digits = p.getString("digits", "");
         boolean eastern = digits.isEmpty() ? ar : "eastern".equals(digits);
         Prefs.City city = Prefs.city(c);
-        // English is spelled the American way for a city in the US (Location), the British way elsewhere.
-        Text t = new Text(ar, eastern, !ar && "United States".equals(city.countryEn));
+        // English is American for a city in the US (Location), British elsewhere, and British in any city when
+        // Settings → Language is "TV" and the TV's own language is English (United Kingdom).
+        boolean uk = system && Locale.UK.equals(new Locale(tv.getLanguage(), tv.getCountry()));
+        Text t = new Text(ar, eastern, !ar && !uk && "United States".equals(city.countryEn));
         t.cityName = ar ? city.ar : city.en;
         return t;
     }

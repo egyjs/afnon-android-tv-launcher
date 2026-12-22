@@ -9,7 +9,7 @@ final class Text {
     final boolean ar;
     /** Eastern Arabic digits (٠١٢٣). Its own setting; defaults to on in Arabic. */
     final boolean eastern;
-    /** American spelling in English (favorites, colors), when the city chosen in Location is in the United States. */
+    /** American English (favorites, colors, the date): set by {@link Screen#loadText}, mostly by the city chosen. */
     final boolean us;
 
     Text(boolean ar, boolean eastern) {

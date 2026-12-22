@@ -16,6 +16,7 @@ All notable changes to Afnon. Versions match `versionName` in `app/build.gradle`
   CSS (`.tv[data-theme]`).
 - American English when the city in Location is in the United States: favorites and colors, and dates as
   "December 21, 2026". Elsewhere English stays British, as before. Settings switches as soon as the city changes.
+  With the language on "TV" and the TV in English (United Kingdom), it is British in any city.
 
 ### Fixed
 - Today & Qibla: the next-prayer name and countdown in the arch, and the key hints, sit exactly where Home has
