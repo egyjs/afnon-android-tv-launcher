@@ -54,10 +54,6 @@ Afnon started from [cleanyourtv](https://github.com/Gathin23/cleanyourtv):
 | ![Six favourites](docs/screenshots/favourites-six.png) | ![Favourites as icons only](docs/screenshots/favourites-icons.png) |
 | **Six favourites.** Four to six, all in view; the tiles narrow to fit. | **Icons only.** Settings → Display; the focused app's name is in the hints. |
 
-![American and British English on Home](docs/screenshots/english-us.png)
-
-**English by city.** A city in the US (top) gets American spelling and dates; anywhere else (bottom), British.
-
 ![Home in each colour scheme](docs/screenshots/colours.png)
 
 **Colours.** Settings → Display → Colours: lapis (the default), emerald, deep emerald, turquoise, burgundy, plum
