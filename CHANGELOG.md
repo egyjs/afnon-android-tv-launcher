@@ -14,8 +14,8 @@ All notable changes to Afnon. Versions match `versionName` in `app/build.gradle`
 - `afnon-mihrab/tokens.themes.json`: the schemes, as overrides of `tokens.json` like `tokens.night.json`.
   `npm run tokens` puts each into `Tokens.java` (`Tokens.use(theme, night)`, `Tokens.THEMES`) and the site's
   CSS (`.tv[data-theme]`).
-- English in American spelling (favorites, colors) when the city in Location is in the United States; elsewhere
-  it stays British, as before.
+- American English when the city in Location is in the United States: favorites and colors, and dates as
+  "December 21, 2026". Elsewhere English stays British, as before. Settings switches as soon as the city changes.
 
 ### Fixed
 - Today & Qibla: the next-prayer name and countdown in the arch, and the key hints, sit exactly where Home has

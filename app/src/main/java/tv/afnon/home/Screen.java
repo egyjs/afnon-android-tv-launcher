@@ -323,9 +323,12 @@ abstract class Screen extends Activity {
         return withSeconds ? String.format(Locale.US, "%d:%02d:%02d", h, m, s) : String.format(Locale.US, "%d:%02d", h, m);
     }
 
-    /** "21 October 2026" in the screen's language and digits; the weekday goes with the Hijri date. */
+    /**
+     * "21 October 2026" in the screen's language and digits ("October 21, 2026" in American English); the weekday
+     * goes with the Hijri date.
+     */
     String gregorian(Date now) {
-        return t.d(new SimpleDateFormat("d MMMM yyyy", dateLocale(t)).format(now));
+        return t.d(new SimpleDateFormat(t.us ? "MMMM d, yyyy" : "d MMMM yyyy", dateLocale(t)).format(now));
     }
 
     /** "Saturday 10 Jumada al-Ula 1448 AH": the weekday turns at Maghrib with the Hijri date. */

@@ -248,7 +248,7 @@ public class SettingsActivity extends Screen {
             list.addView(head, hlp);
             for (int i = 1; i < group.length; i++) {
                 TextView line = text(ui400, 24, Tokens.PLASTER_100);
-                line.setText("•  " + t.d(group[i]));
+                line.setText("•  " + t.d(t.us(group[i])));
                 LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, -2);
                 lp.topMargin = Ui.ipx(10);
                 list.addView(line, lp);
@@ -861,8 +861,10 @@ public class SettingsActivity extends Screen {
         }
         if (found.size() == 1) {
             Prefs.setCity(this, found.get(0));
-            refresh();
-            focusRow(rowIndex);
+            if (!respelled()) {
+                refresh();
+                focusRow(rowIndex);
+            }
             showSaved();
             return;
         }
@@ -892,8 +894,20 @@ public class SettingsActivity extends Screen {
         setRowsFocusable(!open);
         if (open) return;
         stopPreview();
+        if (respelled()) return;
         refresh();
         focusRow(rowIndex);
+    }
+
+    /**
+     * A new city in or out of the US changes how English is spelled (Text.us): rebuilds the screen in the new
+     * spelling, as for a new language, and shows Saved on it. Arabic and the same country: nothing to do.
+     */
+    private boolean respelled() {
+        if (Screen.loadText(this).us == t.us) return false;
+        relaunch();
+        showSaved();
+        return true;
     }
 
     private void setRowsFocusable(boolean on) {
