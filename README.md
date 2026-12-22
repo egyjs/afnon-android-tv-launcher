@@ -91,7 +91,8 @@ Afnon started from [cleanyourtv](https://github.com/Gathin23/cleanyourtv):
   does, for remotes without one. Where the TV has no menu of its own, Afnon lists the sources itself:
   TV channels (the built-in receiver) first, then the HDMI ports.
 - **Arabic and English.** RTL and LTR layouts. Language follows the TV or is set in Afnon. Digits
-  are Arabic-Indic or Latin.
+  are Arabic-Indic or Latin. English follows your city: American spelling and dates ("Favorites",
+  "December 21, 2026") for a city in the US, British everywhere else.
 - **Night mode.** Calmer, dimmer, warmer colours on every screen, from the moon button beside Home's Settings
   gear or Settings → Display.
 - **Colours.** Settings → Display → Colours: lapis (the default), emerald, deep emerald, turquoise, burgundy,
