@@ -32,6 +32,9 @@ function template(expr, params) {
   let d = false;
   const m = /^d\((.*)\)$/s.exec(e);
   if (m) { d = true; e = m[1].trim(); }
+  // us(...): American spelling when chosen (Text.us); the preview shows the English as written.
+  const u = /^us\((.*)\)$/s.exec(e);
+  if (u) e = u[1].trim();
   const parts = [];
   const re = new RegExp(String.raw`\s*(?:${STR}|(\w+))\s*(\+|$)`, 'y');
   let pos = 0;

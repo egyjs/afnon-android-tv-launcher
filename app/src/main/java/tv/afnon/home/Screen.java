@@ -167,8 +167,9 @@ abstract class Screen extends Activity {
             : "ar".equals(locale);
         String digits = p.getString("digits", "");
         boolean eastern = digits.isEmpty() ? ar : "eastern".equals(digits);
-        Text t = new Text(ar, eastern);
         Prefs.City city = Prefs.city(c);
+        // English is spelled the American way for a city in the US (Location), the British way elsewhere.
+        Text t = new Text(ar, eastern, !ar && "United States".equals(city.countryEn));
         t.cityName = ar ? city.ar : city.en;
         return t;
     }

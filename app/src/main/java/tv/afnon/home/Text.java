@@ -9,10 +9,27 @@ final class Text {
     final boolean ar;
     /** Eastern Arabic digits (٠١٢٣). Its own setting; defaults to on in Arabic. */
     final boolean eastern;
+    /** American spelling in English (favorites, colors), when the city chosen in Location is in the United States. */
+    final boolean us;
 
     Text(boolean ar, boolean eastern) {
+        this(ar, eastern, false);
+    }
+
+    Text(boolean ar, boolean eastern, boolean us) {
         this.ar = ar;
         this.eastern = eastern;
+        this.us = us;
+    }
+
+    /**
+     * English as written here (British), or in American spelling. Only the words the interface uses differ, so
+     * a new string with one of them goes through this too.
+     */
+    String us(String s) {
+        if (!us) return s;
+        return s.replace("avourite", "avorite").replace("AVOURITE", "AVORITE")
+            .replace("olour", "olor").replace("OLOUR", "OLOR");
     }
 
     String d(String s) {
@@ -38,7 +55,7 @@ final class Text {
     /** The saved city in this language; set by {@link Screen#loadText}. */
     String cityName = "";
     String city() { return cityName; }
-    String fav() { return ar ? "المفضلة" : "FAVOURITES"; }
+    String fav() { return ar ? "المفضلة" : us("FAVOURITES"); }
     String more() { return ar ? "المزيد" : "MORE"; }
     /** Home's tile: the label over the count. */
     String all(int n) { return d((ar ? "كل التطبيقات" : "All apps") + "\n" + n); }
@@ -59,7 +76,7 @@ final class Text {
     String hintOk(String what) { return "OK  " + what; }
     String hintApps() { return ar ? "◀  التطبيقات" : "▶  Apps"; }
     String hintMore() { return ar ? "▼  المزيد" : "▼  More"; }
-    String hintFavs() { return ar ? "▲  المفضلة" : "▲  Favourites"; }
+    String hintFavs() { return ar ? "▲  المفضلة" : us("▲  Favourites"); }
     String open(String app) { return ar ? "فتح " + app : "Open " + app; }
     String network() { return ar ? "إعدادات الشبكة" : "Network settings"; }
 
@@ -168,17 +185,17 @@ final class Text {
     String chip(String prayer) { return ar ? prayer + " بعد" : prayer + " in"; }
     String favNote(int position) {
         String[] ord = {"الأول", "الثاني", "الثالث", "الرابع"};
-        return ar ? "في المفضلة · " + ord[position - 1] : d("In favourites · position " + position);
+        return ar ? "في المفضلة · " + ord[position - 1] : d(us("In favourites · position " + position));
     }
-    String notFav() { return ar ? "اضغط مطولًا على OK لوضعه في المفضلة" : "Hold OK to put it in favourites"; }
+    String notFav() { return ar ? "اضغط مطولًا على OK لوضعه في المفضلة" : us("Hold OK to put it in favourites"); }
     String hintOpen() { return ar ? "OK  فتح" : "OK  Open"; }
     String hintHold() { return ar ? "اضغط مطولًا  ترتيب المفضلة أو الحذف" : "Hold OK  Arrange or uninstall"; }
-    String moveEarlier() { return ar ? "تقديمه في المفضلة" : "Move earlier in favourites"; }
-    String moveLater() { return ar ? "تأخيره في المفضلة" : "Move later in favourites"; }
-    String putInPlaceOf(String app) { return ar ? "ضعه في المفضلة مكان " + app : "Put in favourites instead of " + app; }
+    String moveEarlier() { return ar ? "تقديمه في المفضلة" : us("Move earlier in favourites"); }
+    String moveLater() { return ar ? "تأخيره في المفضلة" : us("Move later in favourites"); }
+    String putInPlaceOf(String app) { return ar ? "ضعه في المفضلة مكان " + app : us("Put in favourites instead of " + app); }
     String uninstall() { return ar ? "إلغاء تثبيت التطبيق" : "Uninstall"; }
     String cancel() { return ar ? "إلغاء" : "Cancel"; }
-    String favourite() { return ar ? "مفضل" : "Favourite"; }
+    String favourite() { return ar ? "مفضل" : us("Favourite"); }
 
     // Prayer day (design/PrayerDay.dc.html)
     String dayTitle() { return ar ? "مواقيت اليوم" : "Today's prayers"; }
@@ -400,15 +417,15 @@ final class Text {
     String clockHelp() { return ar ? "«التلفاز» يتبع إعداد الوقت في التلفاز" : "“TV” follows the TV's time setting"; }
     String[] clocks() { return ar ? new String[] {"التلفاز", "12 س", "24 س"} : new String[] {"TV", "12 h", "24 h"}; }
     // Colour schemes: Settings → Display → Colours. themes() names Tokens.THEMES, in the same order.
-    String themeRow() { return ar ? "الألوان" : "Colours"; }
-    String themeHelp() { return ar ? "للوضع الليلي ألوانه الخاصة" : "Night mode keeps its own colours"; }
+    String themeRow() { return ar ? "الألوان" : us("Colours"); }
+    String themeHelp() { return ar ? "للوضع الليلي ألوانه الخاصة" : us("Night mode keeps its own colours"); }
     String[] themes() {
         return ar ? new String[] {"لازوردي", "زمردي", "زمردي داكن", "فيروزي", "عنابي", "برقوقي", "أسود الكسوة"}
             : new String[] {"Lapis", "Emerald", "Deep emerald", "Turquoise", "Burgundy", "Plum", "Kiswa black"};
     }
     // Night mode: Settings → Display, and the moon button beside Home's Settings.
     String nightRow() { return ar ? "الوضع الليلي" : "Night mode"; }
-    String nightHelp() { return ar ? "ألوان أهدأ وأخفت للمشاهدة ليلًا" : "Calmer, dimmer colours for watching at night"; }
+    String nightHelp() { return ar ? "ألوان أهدأ وأخفت للمشاهدة ليلًا" : us("Calmer, dimmer colours for watching at night"); }
     String nightOn() { return ar ? "تشغيل الوضع الليلي" : "Night mode on"; }
     String nightOff() { return ar ? "إيقاف الوضع الليلي" : "Night mode off"; }
     String networkRow() { return ar ? "إعدادات الشبكة في التلفاز" : "TV network settings"; }
