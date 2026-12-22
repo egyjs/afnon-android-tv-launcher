@@ -413,6 +413,29 @@ final class Text {
     String nightHelp() { return ar ? "ألوان أهدأ وأخفت للمشاهدة ليلًا" : "Calmer, dimmer colours for watching at night"; }
     String nightOn() { return ar ? "تشغيل الوضع الليلي" : "Night mode on"; }
     String nightOff() { return ar ? "إيقاف الوضع الليلي" : "Night mode off"; }
+    // Settings → Display → Screensaver, and its verses (Mushaf).
+    String saverRow() { return ar ? "شاشة التوقف" : "Screensaver"; }
+    /** In Prefs.SAVER_* order. */
+    String[] savers() {
+        return ar ? new String[] {"الصلاة القادمة", "آيات القرآن بترتيب المصحف", "آيات القرآن بترتيب النزول",
+            "آية اليوم"}
+            : new String[] {"Next prayer", "Quran, first surah to last", "Quran, in order of revelation",
+                "Verse of the day"};
+    }
+    String saverPrayerHelp() { return ar ? "الوقت والتاريخ والصلاة القادمة" : "The time, the date and the next prayer"; }
+    /** Where the verses carry on from. */
+    String saverVerseHelp(int surah, int ayah) { return ar ? "يتابع من " + verseRef(surah, ayah) : "Carries on from " + verseRef(surah, ayah); }
+    String saverDayHelp() { return ar ? "آية واحدة طوال اليوم، والتي تليها غدًا" : "The same verse all day, the next one tomorrow"; }
+    /** The verses' second list: carry on, or start from a surah. */
+    String saverStart() { return ar ? "البدء من" : "Start from"; }
+    String saverResume(int surah, int ayah) { return ar ? "المتابعة من " + verseRef(surah, ayah) : "Carry on from " + verseRef(surah, ayah); }
+    String surahChoice(int surah) { return d(surah + ". " + (ar ? Mushaf.SURAH_AR : Mushaf.SURAH_EN)[surah - 1]); }
+    String saverTimeRow() { return ar ? "الوقت والصلاة القادمة تحت الآية" : "Time and next prayer under the verse"; }
+    String saverTimeHelp() { return ar ? "عند الإيقاف تظهر الآية وحدها" : "Off: the verse alone"; }
+    /** A verse's reference, as the arch's (ref): "Al-Baqarah 2:255", «البقرة ٢٥٥». */
+    String verseRef(int surah, int ayah) {
+        return d(ar ? Mushaf.SURAH_AR[surah - 1] + " " + ayah : Mushaf.SURAH_EN[surah - 1] + " " + surah + ":" + ayah);
+    }
     String favIconsRow() { return ar ? "المفضلة أيقونات فقط" : "Favourites as icons only"; }
     String favIconsHelp() { return ar ? "اسم التطبيق في التلميح أسفل الشاشة" : "The app's name shows in the hints below"; }
     String networkRow() { return ar ? "إعدادات الشبكة في التلفاز" : "TV network settings"; }

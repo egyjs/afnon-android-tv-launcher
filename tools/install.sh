@@ -6,6 +6,8 @@ set -e
 . "$(dirname "$0")/env.sh"
 [ -n "$(ls "$ROOT/app/src/main/assets/adhan/"*.mp3 2>/dev/null)" ] || bash "$ROOT/tools/fetch-adhans.sh"
 [ -n "$(ls "$ROOT/app/src/main/assets/announce/"*.mp3 2>/dev/null)" ] || bash "$ROOT/tools/fetch-announce.sh" || true
+[ -s "$ROOT/app/src/main/assets/quran/en.sahih.txt" ] || bash "$ROOT/tools/fetch-translation.sh" \
+  || echo "No translation: the screensaver's verses will show in Arabic only. A release needs it (gh.md)." >&2
 (cd "$ROOT" && ./gradlew :app:assembleDebug -q)
 adb install -r "$ROOT/app/build/outputs/apk/debug/app-debug.apk" | tail -1
 # The setup steps, shared with the phone installer: tools/setup-steps.txt (required|en|ar|command, then ?|check).

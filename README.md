@@ -100,6 +100,10 @@ Afnon started from [cleanyourtv](https://github.com/Gathin23/cleanyourtv):
   gear or Settings → Display.
 - **Colours.** Settings → Display → Colours: lapis (the default), emerald, deep emerald, turquoise, burgundy,
   plum or kiswa black on every screen, with the same gold and text. Night mode keeps its own colours.
+- **Quran on the screensaver.** Settings → Display → Screensaver shows the Quran's verses one after another instead
+  of the next prayer, first surah to last or in the order of revelation, carrying on from where it stopped or from a
+  surah you pick, or one verse a day. With the Saheeh International translation in English, and a line with the time
+  and the next prayer (which can be turned off).
 - **Light on the TV.** Plain Java and Views, with no AndroidX, Kotlin or Compose. No blur, no
   video, no shadows. It runs smoothly on a 1.8 GB TV.
 
@@ -283,6 +287,7 @@ app/src/main/java/tv/afnon/home/
   SettingsActivity    On-TV settings (prayer, reminders, radio, display, network, device)
   NowActivity         The call to prayer
   AfnonDream          Screensaver
+  Mushaf              The Quran's verses for it (Tanzil's text, in assets/quran)
   PrayerWatch         Reminders, banner and the call, run inside the accessibility service
   RemoteKeys          Remote button mapping
   TclKeys             The same buttons through TCL's own remapping, so held keys still repeat
@@ -340,6 +345,9 @@ docs/screenshots/     the images above, all from the real TV
   the Saudi Broadcasting Authority's Holy Quran Radio and Nida Al-Islam Radio; and
   [mp3quran.net](https://mp3quran.net)'s reciter channels, each via its own public stream. Afnon is not
   affiliated with any of them.
+- The screensaver's verses: [Tanzil](https://tanzil.net) Quran text (CC BY 3.0), unchanged, and Saheeh International's
+  English translation, which `tools/fetch-translation.sh` downloads from Tanzil (non-commercial use only, so it isn't in
+  the source) and the release APK includes with this credit.
 - Fonts: [Amiri](https://github.com/aliftype/amiri), [Alexandria](https://fonts.google.com/specimen/Alexandria)
   and [Marcellus](https://fonts.google.com/specimen/Marcellus), all under the SIL Open Font Licence.
   See [THIRD_PARTY.md](THIRD_PARTY.md).

@@ -559,6 +559,49 @@ final class Prefs {
         Tokens.use(theme(c), night(c));
     }
 
+    /** Settings → Display → Screensaver: the next prayer (the default), the Quran's verses in either order, or one a day. */
+    static final int SAVER_PRAYER = 0, SAVER_MUSHAF = 1, SAVER_REVELATION = 2, SAVER_DAY = 3;
+    private static final String[] SAVERS = {"prayer", "mushaf", "revelation", "day"};
+
+    static int saver(Context c) {
+        return Math.max(0, java.util.Arrays.asList(SAVERS).indexOf(of(c).getString("saver", SAVERS[0])));
+    }
+
+    static void setSaver(Context c, int saver) {
+        of(c).edit().putString("saver", SAVERS[saver]).apply();
+    }
+
+    /** With verses: a line with the time and the next prayer under them. On by default. */
+    static boolean saverTime(Context c) {
+        return of(c).getBoolean("saver_time", true);
+    }
+
+    static void setSaverTime(Context c, boolean on) {
+        of(c).edit().putBoolean("saver_time", on).apply();
+    }
+
+    /**
+     * The verse the screensaver showed last in this order (SAVER_MUSHAF or SAVER_REVELATION), {surah, ayah}: it
+     * carries on from there. Each order has its own place, and starts at its own first surah.
+     */
+    static int[] saverVerse(Context c, int saver) {
+        int first = saver == SAVER_REVELATION ? Mushaf.REVELATION[0] : 1;
+        try {
+            String[] v = of(c).getString(saverVerseKey(saver), "").split(":");
+            int surah = Integer.parseInt(v[0]), ayah = Integer.parseInt(v[1]);
+            if (surah >= 1 && surah <= Mushaf.SURAH_EN.length && ayah >= 1) return new int[] {surah, ayah};
+        } catch (RuntimeException e) {
+            // Nothing saved yet, or not a verse.
+        }
+        return new int[] {first, 1};
+    }
+
+    static void setSaverVerse(Context c, int saver, int surah, int ayah) {
+        of(c).edit().putString(saverVerseKey(saver), surah + ":" + ayah).apply();
+    }
+
+    private static String saverVerseKey(int saver) {
+        return saver == SAVER_REVELATION ? "saver_verse_revelation" : "saver_verse";
     /** Home's favourites as icons only: each tile shows the icon alone, the name in the hints. Off by default. */
     static boolean favIconsOnly(Context c) {
         return of(c).getBoolean("fav_icons", false);
