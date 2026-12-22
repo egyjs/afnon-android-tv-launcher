@@ -14,6 +14,8 @@ All notable changes to Afnon. Versions match `versionName` in `app/build.gradle`
 - `afnon-mihrab/tokens.themes.json`: the schemes, as overrides of `tokens.json` like `tokens.night.json`.
   `npm run tokens` puts each into `Tokens.java` (`Tokens.use(theme, night)`, `Tokens.THEMES`) and the site's
   CSS (`.tv[data-theme]`).
+- American English when the city in Location is in the United States: favorites and colors, and dates as
+  "December 21, 2026". Elsewhere English stays British, as before. Settings switches as soon as the city changes.
 - Settings → Display → **Screensaver**: the Quran's verses instead of the next prayer (which stays the default),
   one after another from the first surah to the last or in the order of revelation, round to the start at the end.
   Each order carries on from the last verse it showed, or starts from a surah picked from a list. Each verse is in
