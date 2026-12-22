@@ -52,6 +52,11 @@ Afnon started from [cleanyourtv](https://github.com/Gathin23/cleanyourtv):
 | ![All apps](docs/screenshots/all-apps.png) | ![Settings, radio section](docs/screenshots/settings-radio.png) |
 | **All apps.** Every launchable app. Hold OK to put one in favourites or uninstall it. | **Settings on the TV.** Prayer times, reminders and adhan, radio, display and language. |
 
+![Home in each colour scheme](docs/screenshots/colours.png)
+
+**Colours.** Settings → Display → Colours: lapis (the default), emerald, deep emerald, turquoise, burgundy, plum
+and kiswa black, with the same gold and text; the last is burgundy in Arabic.
+
 ## Features
 
 - **Prayer times, fully offline.** Calculated on the TV with
