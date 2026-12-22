@@ -54,6 +54,10 @@ Afnon started from [cleanyourtv](https://github.com/Gathin23/cleanyourtv):
 | ![Six favourites](docs/screenshots/favourites-six.png) | ![Favourites as icons only](docs/screenshots/favourites-icons.png) |
 | **Six favourites.** Four to six, all in view; the tiles narrow to fit. | **Icons only.** Settings → Display; the focused app's name is in the hints. |
 
+![American and British English on Home](docs/screenshots/english-us.png)
+
+**English by city.** A city in the US (top) gets American spelling and dates; anywhere else (bottom), British.
+
 ## Features
 
 - **Prayer times, fully offline.** Calculated on the TV with
@@ -95,7 +99,8 @@ Afnon started from [cleanyourtv](https://github.com/Gathin23/cleanyourtv):
 - **Favourites.** Four to six apps first on Home, all in view, the tiles narrowing to fit. Add, remove and
   reorder them from All apps (hold OK), and show them as icons only in Settings → Display.
 - **Arabic and English.** RTL and LTR layouts. Language follows the TV or is set in Afnon. Digits
-  are Arabic-Indic or Latin.
+  are Arabic-Indic or Latin. English follows your city: American spelling and dates ("Favorites",
+  "December 21, 2026") for a city in the US, British everywhere else.
 - **Night mode.** Calmer, dimmer, warmer colours on every screen, from the moon button beside Home's Settings
   gear or Settings → Display.
 - **Colours.** Settings → Display → Colours: lapis (the default), emerald, deep emerald, turquoise, burgundy,
