@@ -27,7 +27,8 @@ real TV over ADB, never just in the build.
   `Text.java`. Arabic (RTL) is the
   default; check RTL and LTR. No letter-spacing on Arabic. Quranic text uses Amiri and must be exact (surah:ayah).
 - D-pad focus is explicit per screen, with Left/Right swapped in RTL.
-- Never commit `state/`, `local.properties`, APKs or the adhan MP3s (no licence; `tools/fetch-adhans.sh` downloads
+- Never commit `state/`, `local.properties`, APKs, the Quran translation (`tools/fetch-translation.sh` downloads it;
+  the Arabic in `assets/quran` is Tanzil's, never edited) or the adhan MP3s (no licence; `tools/fetch-adhans.sh` downloads
   them). No personal data in screenshots or logs (Wi-Fi names, IPs, serials).
 
 ## Build, install, test

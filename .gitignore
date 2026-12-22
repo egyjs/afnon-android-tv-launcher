@@ -9,6 +9,8 @@ local.properties
 app/src/main/assets/adhan/*.mp3
 # Recorded locally by tools/fetch-announce.sh with a Microsoft neural voice (not ours to redistribute)
 app/src/main/assets/announce/*.mp3
+# Downloaded by tools/fetch-translation.sh (Tanzil: non-commercial use only)
+app/src/main/assets/quran/en.sahih.txt
 # Per-TV state: disabled.log, screenshots, backups
 state/
 # Machine-specific notes for Claude

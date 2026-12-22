@@ -1,4 +1,5 @@
-// Screensaver (AfnonDream): clock, Hijri date, next prayer and the time left.
+// Screensaver (AfnonDream): clock, Hijri date, next prayer and the time left; or the Quran's verses, with one line
+// of the same under them (Settings → Display → Screensaver).
 import tokens from '../../../afnon-mihrab/tokens.json';
 import type { Ctx, Model } from '../lib/ctx';
 import { clock, duration, secondsUntil, weekday } from '../lib/prayer';
@@ -12,12 +13,16 @@ export const DRIFT_MS = ms(tokens.motion['screensaver-drift-interval'].$value);
 export function screensaverModel(c: Ctx): Model {
   const { t, day, now, h24 } = c;
   const secs = secondsUntil(day.nextTime, now);
+  const prayer = prayerNames(c)[day.nextIndex] + ' ' + clock(t, day.nextTime, h24);
+  const inTime = t.inMinutes(Math.ceil(secs / 60), t.d(duration(Math.ceil(secs / 60) * 60, false)));
   return {
     html: {
+      // AfnonDream's footer under a verse: "7:24 PM · Fajr 5:57 AM, in 10:33".
+      footer: `${clock(t, now, h24)}${t.sep()}${prayer}${t.ar ? ' ' : ', '}${inTime}`,
       clock: clock(t, now, h24, 0.35),
       // The Hijri day's weekday, which turns at Maghrib with its date (Screen.weekday).
       date: t.d(`${weekday(t, day)}${t.sep()}${day.hijri.day} ${t.list('hijriMonths')[day.hijri.month]}`),
-      next: prayerNames(c)[day.nextIndex] + ' ' + clock(t, day.nextTime, h24),
+      next: prayer,
       left: t.inMinutes(Math.ceil(secs / 60), t.d(duration(secs, false))),
     },
   };
