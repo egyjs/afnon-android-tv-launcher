@@ -58,6 +58,11 @@ Afnon started from [cleanyourtv](https://github.com/Gathin23/cleanyourtv):
 
 **English by city.** A city in the US (top) gets American spelling and dates; anywhere else (bottom), British.
 
+![Home in each colour scheme](docs/screenshots/colours.png)
+
+**Colours.** Settings → Display → Colours: lapis (the default), emerald, deep emerald, turquoise, burgundy, plum
+and kiswa black, with the same gold and text; the last is burgundy in Arabic.
+
 ## Features
 
 - **Prayer times, fully offline.** Calculated on the TV with
