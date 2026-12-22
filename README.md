@@ -90,6 +90,8 @@ Afnon started from [cleanyourtv](https://github.com/Gathin23/cleanyourtv):
 - **Inputs.** A round button on Home, beside the night-mode button, opens the TV's input menu, as the Source button
   does, for remotes without one. Where the TV has no menu of its own, Afnon lists the sources itself:
   TV channels (the built-in receiver) first, then the HDMI ports.
+- **Favourites.** Four to six apps first on Home, all in view, the tiles narrowing to fit. Add, remove and
+  reorder them from All apps (hold OK), and show them as icons only in Settings → Display.
 - **Arabic and English.** RTL and LTR layouts. Language follows the TV or is set in Afnon. Digits
   are Arabic-Indic or Latin.
 - **Night mode.** Calmer, dimmer, warmer colours on every screen, from the moon button beside Home's Settings
