@@ -602,6 +602,8 @@ final class Prefs {
 
     private static String saverVerseKey(int saver) {
         return saver == SAVER_REVELATION ? "saver_verse_revelation" : "saver_verse";
+    }
+
     /** Home's favourites as icons only: each tile shows the icon alone, the name in the hints. Off by default. */
     static boolean favIconsOnly(Context c) {
         return of(c).getBoolean("fav_icons", false);

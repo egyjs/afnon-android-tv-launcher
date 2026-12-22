@@ -489,7 +489,8 @@ public class SettingsActivity extends Screen {
                     String help() { return t.saverTimeHelp(); }
                     boolean on() { return Prefs.saverTime(c); }
                     void set(boolean on) { Prefs.setSaverTime(c, on); }
-                new Row(TOGGLE) {
+                });
+                list.add(new Row(TOGGLE) {
                     String label() { return t.favIconsRow(); }
                     String help() { return t.favIconsHelp(); }
                     boolean on() { return Prefs.favIconsOnly(c); }
