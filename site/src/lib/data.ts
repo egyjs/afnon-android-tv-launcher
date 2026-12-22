@@ -31,6 +31,7 @@ export type Prefs = {
   adjust?: number[]; // Settings → Adjust the times: minutes added to Fajr…Isha, −30 to +30 (Prefs.adjustments)
   night?: boolean; // night mode (Prefs.night): tokens.night.json's palette
   theme?: string; // Settings → Display → Colours (Prefs.theme): one of THEMES; unset is lapis
+  favIcons?: boolean; // Home's favourites as icons only (Prefs.favIconsOnly)
 };
 
 /** Colour schemes (Tokens.THEMES): lapis (tokens.json), then tokens.themes.json's, as Text.themes() names them. */

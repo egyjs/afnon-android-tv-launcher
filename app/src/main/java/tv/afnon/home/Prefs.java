@@ -559,11 +559,20 @@ final class Prefs {
         Tokens.use(theme(c), night(c));
     }
 
+    /** Home's favourites as icons only: each tile shows the icon alone, the name in the hints. Off by default. */
+    static boolean favIconsOnly(Context c) {
+        return of(c).getBoolean("fav_icons", false);
+    }
+
+    static void setFavIconsOnly(Context c, boolean on) {
+        of(c).edit().putBoolean("fav_icons", on).apply();
+    }
+
     /** Everything a built screen depends on; a screen whose key changed while it was away rebuilds. */
     static String key(Context c) {
         SharedPreferences p = of(c);
         return p.getString("locale", "") + "|" + p.getString("digits", "") + "|" + clock24(c) + "|" + cityIndex(c)
             + "|" + method(c) + "|" + madhab(c) + "|" + java.util.Arrays.toString(adjustments(c)) + "|" + hijriOffset(c)
-            + "|" + p.getInt("facing", -1) + "|" + night(c) + "|" + theme(c);
+            + "|" + p.getInt("facing", -1) + "|" + night(c) + "|" + theme(c) + "|" + favIconsOnly(c);
     }
 }

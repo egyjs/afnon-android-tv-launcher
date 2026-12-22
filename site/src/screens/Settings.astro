@@ -220,6 +220,7 @@ const { t, lang } = ctx;
       else if (r.id === 'adhan') save({ ...p(), adhan: !ctx.prefs.adhan });
       // Night mode: every colour changes (live.ts puts the night palette on the stage).
       else if (r.id === 'night') save({ ...p(), night: !ctx.prefs.night });
+      else if (r.id === 'favIcons') save({ ...p(), favIcons: !ctx.prefs.favIcons });
       else if (r.kind === 'value') {
         if (r.id === 'city') openRegions();
         else if (r.id === 'method') {

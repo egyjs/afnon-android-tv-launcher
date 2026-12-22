@@ -51,6 +51,8 @@ Afnon started from [cleanyourtv](https://github.com/Gathin23/cleanyourtv):
 | **Friday.** Jumu'ah replaces Dhuhr, with a Surat al-Kahf reminder. | **Ramadan.** Iftar and suhoor take over the countdown. |
 | ![All apps](docs/screenshots/all-apps.png) | ![Settings, radio section](docs/screenshots/settings-radio.png) |
 | **All apps.** Every launchable app. Hold OK to put one in favourites or uninstall it. | **Settings on the TV.** Prayer times, reminders and adhan, radio, display and language. |
+| ![Six favourites](docs/screenshots/favourites-six.png) | ![Favourites as icons only](docs/screenshots/favourites-icons.png) |
+| **Six favourites.** Four to six, all in view; the tiles narrow to fit. | **Icons only.** Settings → Display; the focused app's name is in the hints. |
 
 ## Features
 
@@ -90,6 +92,8 @@ Afnon started from [cleanyourtv](https://github.com/Gathin23/cleanyourtv):
 - **Inputs.** A round button on Home, beside the night-mode button, opens the TV's input menu, as the Source button
   does, for remotes without one. Where the TV has no menu of its own, Afnon lists the sources itself:
   TV channels (the built-in receiver) first, then the HDMI ports.
+- **Favourites.** Four to six apps first on Home, all in view, the tiles narrowing to fit. Add, remove and
+  reorder them from All apps (hold OK), and show them as icons only in Settings → Display.
 - **Arabic and English.** RTL and LTR layouts. Language follows the TV or is set in Afnon. Digits
   are Arabic-Indic or Latin.
 - **Night mode.** Calmer, dimmer, warmer colours on every screen, from the moon button beside Home's Settings
@@ -139,7 +143,7 @@ on an Android phone (8 or later) on the same Wi-Fi as the TV, open it and follow
 3. **Install.** The latest `afnon.apk` from this repo's releases (skipped when the TV already has it), then the
    steps in [`tools/setup-steps.txt`](tools/setup-steps.txt) at that release's tag, the same file
    `tools/install.sh` runs.
-4. **Make it yours.** The city and prayer settings, the four favourites (with the TV's own app icons) and a
+4. **Make it yours.** The city and prayer settings, up to six favourites (with the TV's own app icons) and a
    cleanup: ads, tracking and preloaded apps, turned off (never uninstalled) from
    [`tools/clean-catalog.tsv`](tools/clean-catalog.tsv), with an undo.
 
@@ -201,7 +205,7 @@ in Developer options, revoke the USB debugging authorisations, reboot, and check
 
 | I want to… | Do this |
 |---|---|
-| Change favourites | All apps → hold **OK** on an app → *Put in favourites instead of…* |
+| Change favourites | All apps → hold **OK** on an app → *Add to favourites* (up to six) or *Put in favourites instead of…* |
 | Uninstall an app | All apps → hold **OK** on it → *Uninstall*, then confirm (apps you installed only) |
 | Change city, method, adhan voice, radio options | The remote's **Settings** button, or the gear on Home |
 | Point a remote button at another app | Edit the table at the top of `RemoteKeys.java`, then `bash tools/install.sh` |

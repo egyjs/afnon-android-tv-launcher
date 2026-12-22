@@ -461,6 +461,13 @@ public class SettingsActivity extends Screen {
                     boolean on() { return Prefs.night(c); }
                     // Every colour changes: rebuild this screen where it is, in the new palette.
                     void set(boolean on) { Prefs.setNight(c, on); relaunch(); }
+                },
+                new Row(TOGGLE) {
+                    String label() { return t.favIconsRow(); }
+                    String help() { return t.favIconsHelp(); }
+                    boolean on() { return Prefs.favIconsOnly(c); }
+                    // Home rebuilds with the new tiles when it comes back (Prefs.key).
+                    void set(boolean on) { Prefs.setFavIconsOnly(c, on); }
                 });
             case NETWORK: return Arrays.asList(
                 new Row(VALUE) {

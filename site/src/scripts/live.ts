@@ -47,6 +47,8 @@ export function live(model: (c: Ctx) => Model, onTick?: (c: Ctx) => void) {
     // The colour scheme (Settings → Display → Colours): tokens.css's block for it; lapis is the stage's own.
     if (prefs.theme && prefs.theme !== 'lapis') stage.setAttribute('data-theme', prefs.theme);
     else stage.removeAttribute('data-theme');
+    // Favourites as icons only (Prefs.favIconsOnly): Home's tiles show the icon alone.
+    stage.toggleAttribute('data-fav-icons', !!prefs.favIcons);
     // Arabic with Western digits: the big numbers in Marcellus (Screen.marcellusDigits).
     stage.toggleAttribute('data-latin-digits', c.t.ar && !c.t.eastern);
     bind(stage, model(c));

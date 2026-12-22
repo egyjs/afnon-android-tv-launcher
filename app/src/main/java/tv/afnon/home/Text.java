@@ -167,7 +167,7 @@ final class Text {
     /** "Asr in", followed by the countdown. */
     String chip(String prayer) { return ar ? prayer + " بعد" : prayer + " in"; }
     String favNote(int position) {
-        String[] ord = {"الأول", "الثاني", "الثالث", "الرابع"};
+        String[] ord = {"الأول", "الثاني", "الثالث", "الرابع", "الخامس", "السادس"};
         return ar ? "في المفضلة · " + ord[position - 1] : d("In favourites · position " + position);
     }
     String notFav() { return ar ? "اضغط مطولًا على OK لوضعه في المفضلة" : "Hold OK to put it in favourites"; }
@@ -176,6 +176,8 @@ final class Text {
     String moveEarlier() { return ar ? "تقديمه في المفضلة" : "Move earlier in favourites"; }
     String moveLater() { return ar ? "تأخيره في المفضلة" : "Move later in favourites"; }
     String putInPlaceOf(String app) { return ar ? "ضعه في المفضلة مكان " + app : "Put in favourites instead of " + app; }
+    String addFav() { return ar ? "أضفه إلى المفضلة" : "Add to favourites"; }
+    String removeFav() { return ar ? "أزله من المفضلة" : "Remove from favourites"; }
     String uninstall() { return ar ? "إلغاء تثبيت التطبيق" : "Uninstall"; }
     String cancel() { return ar ? "إلغاء" : "Cancel"; }
     String favourite() { return ar ? "مفضل" : "Favourite"; }
@@ -411,6 +413,8 @@ final class Text {
     String nightHelp() { return ar ? "ألوان أهدأ وأخفت للمشاهدة ليلًا" : "Calmer, dimmer colours for watching at night"; }
     String nightOn() { return ar ? "تشغيل الوضع الليلي" : "Night mode on"; }
     String nightOff() { return ar ? "إيقاف الوضع الليلي" : "Night mode off"; }
+    String favIconsRow() { return ar ? "المفضلة أيقونات فقط" : "Favourites as icons only"; }
+    String favIconsHelp() { return ar ? "اسم التطبيق في التلميح أسفل الشاشة" : "The app's name shows in the hints below"; }
     String networkRow() { return ar ? "إعدادات الشبكة في التلفاز" : "TV network settings"; }
     String networkHelp() { return ar ? "واي فاي وإيثرنت" : "Wi-Fi and Ethernet"; }
     String deviceRow() { return ar ? "إعدادات التلفاز" : "TV settings"; }
