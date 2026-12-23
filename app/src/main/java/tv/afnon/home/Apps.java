@@ -18,7 +18,6 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedHashSet;
 import java.util.List;
-import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 
@@ -118,7 +117,7 @@ final class Apps {
         List<String> favs = favourites(c);
         List<String> rest = new ArrayList<>();
         for (String p : all) if (!favs.contains(p)) rest.add(p);
-        Collator col = Collator.getInstance(t.ar ? new Locale("ar") : Locale.ENGLISH);
+        Collator col = Collator.getInstance(t.locale());
         Map<String, String> names = new HashMap<>();
         for (String p : rest) names.put(p, name(c, t, p));
         rest.sort((a, b) -> col.compare(names.get(a), names.get(b)));

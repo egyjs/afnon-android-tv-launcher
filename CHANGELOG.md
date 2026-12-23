@@ -36,6 +36,11 @@ All notable changes to Afnon. Versions match `versionName` in `app/build.gradle`
   name is in the key hints, and every favourite tile has the app's name for TalkBack.
 - Phone installer: **Your favourites** offers up to six on a TV with this release (four on older ones), and keeps
   the five or six already chosen on the TV.
+- **Bahasa Indonesia.** Settings → Display & language → Language now offers Indonesia, and "TV" picks it when the
+  TV's language is Indonesian. Every screen is translated (`TextId`), with Kemenag/KBBI spelling for the prayers
+  (Subuh, Zuhur, Asar, Magrib, Isya) and the Hijri months, Indonesian dates and weekdays, and Indonesian country
+  names in Location. Surah names follow Kemenag too. What's new, radio stations, adhan voices and the screensaver's
+  verse translation stay in English. The phone installer's `SetupProvider` accepts `locale=id` (API 2).
 
 ### Fixed
 - Today & Qibla: the next-prayer name and countdown in the arch, and the key hints, sit exactly where Home has

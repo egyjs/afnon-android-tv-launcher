@@ -97,9 +97,9 @@ abstract class Screen extends Activity {
     @Override
     public void onConfigurationChanged(Configuration c) {
         super.onConfigurationChanged(c);
-        boolean wasAr = t.ar;
+        String was = t.lang;
         loadSettings(null);
-        if (t.ar != wasAr) build();
+        if (!t.lang.equals(was)) build();
     }
 
     @Override
@@ -123,9 +123,10 @@ abstract class Screen extends Activity {
     // ---------------------------------------------------------------- settings
 
     /**
-     * Language and digits. "locale" is "system" (default: Arabic only when the TV's language is Arabic), "ar" or
-     * "en"; "digits" is empty (Eastern in Arabic, Western in English), "eastern" or "western". Set in Afnon
-     * Settings, or for testing: `adb shell am start -n tv.afnon.home/.MainActivity --es locale ar|en|system`.
+     * Language and digits. "locale" is "system" (default: Arabic when the TV's language is Arabic, Indonesian when
+     * it is Indonesian, else English), "ar", "en" or "id"; "digits" is empty (Eastern in Arabic, Western otherwise),
+     * "eastern" or "western". Set in Afnon Settings, or for testing:
+     * `adb shell am start -n tv.afnon.home/.MainActivity --es locale ar|en|id|system`.
      *
      * @return whether a setting changed since the screen was built: by the intent, or while it was away (Afnon
      *     Settings, or the phone installer through SetupProvider) and Home brought it back through onNewIntent
@@ -162,15 +163,19 @@ abstract class Screen extends Activity {
     static Text loadText(Context c) {
         SharedPreferences p = c.getSharedPreferences("afnon", MODE_PRIVATE);
         String locale = p.getString("locale", "system");
-        boolean ar = "system".equals(locale)
-            ? "ar".equals(c.getResources().getConfiguration().getLocales().get(0).getLanguage())
-            : "ar".equals(locale);
+        if ("system".equals(locale)) {
+            // Android reports Indonesian as the legacy code "in"; newer builds may say "id".
+            String tv = c.getResources().getConfiguration().getLocales().get(0).getLanguage();
+            locale = "ar".equals(tv) ? "ar" : "in".equals(tv) || "id".equals(tv) ? "id" : "en";
+        }
+        boolean ar = "ar".equals(locale);
         String digits = p.getString("digits", "");
         boolean eastern = digits.isEmpty() ? ar : "eastern".equals(digits);
         Prefs.City city = Prefs.city(c);
         // English is spelled the American way for a city in the US (Location), the British way elsewhere.
-        Text t = new Text(ar, eastern, !ar && "United States".equals(city.countryEn));
-        t.cityName = ar ? city.ar : city.en;
+        Text t = "id".equals(locale) ? new TextId(eastern)
+            : new Text(ar, eastern, !ar && "United States".equals(city.countryEn));
+        t.cityName = t.cityOf(city);
         return t;
     }
 
@@ -343,7 +348,7 @@ abstract class Screen extends Activity {
     }
 
     private static Locale dateLocale(Text t) {
-        return t.ar ? Locale.forLanguageTag("ar-EG-u-nu-latn") : Locale.UK;
+        return t.locale();
     }
 
     /**
