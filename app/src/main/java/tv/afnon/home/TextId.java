@@ -127,6 +127,16 @@ final class TextId extends Text {
 
     // Radio
     @Override String radio() { return "Radio"; }
+    @Override String stationWhere(Radio.Station s) {
+        if (s.reciter) return d("Tilawah 24 jam");
+        switch (s.id) {
+            case "cairo": return d("Kairo · 98.2 FM");
+            case "jordan": return "Yordania";
+            case "ksa_quran":
+            case "ksa_nida": return "Arab Saudi";
+            default: return super.stationWhere(s);
+        }
+    }
     @Override String stationRow() { return "Stasiun"; }
     @Override String[] stationGroups() { return new String[] {"Radio Al-Qur'an", "Qari"}; }
     @Override String radioStatus(int s) {
