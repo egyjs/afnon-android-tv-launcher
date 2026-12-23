@@ -43,6 +43,8 @@ All notable changes to Afnon. Versions match `versionName` in `app/build.gradle`
   verse translation stay in English. The phone installer's `SetupProvider` accepts `locale=id` (API 2).
 
 ### Fixed
+- Today & Qibla: with the room direction set, the big number is how far to turn from the TV, as the needle and the words
+  under it already were. It stayed the bearing from north, so 157° could stand beside «القبلة أمامك».
 - Today & Qibla: the next-prayer name and countdown in the arch, and the key hints, sit exactly where Home has
   them, so they no longer jump when you open the screen and go back.
 

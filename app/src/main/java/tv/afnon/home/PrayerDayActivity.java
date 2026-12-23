@@ -353,13 +353,13 @@ public class PrayerDayActivity extends Screen {
             paintRow(i);
         }
 
-        degrees.setText(t.d(Math.round(day.qibla) + "°"));
         int facing = facing();
         roomLabel.setText(t.roomButton(facing >= 0));
         if (facing < 0) {
             // Room direction unknown: north-up, as in the design.
             dial.setNorth(Double.NaN);
             dial.setBearing(day.qibla);
+            degrees.setText(t.d(Math.round(day.qibla) + "°"));
             northLabel.setText(t.north());
             direction.setText(t.qiblaDirection(day.qibla));
             qiblaHint.setText(t.qiblaHint());
@@ -368,6 +368,8 @@ public class PrayerDayActivity extends Screen {
             double relative = ((day.qibla - facing) % 360 + 360) % 360;
             dial.setNorth((360 - facing) % 360);
             dial.setBearing(relative);
+            // How far to turn from the TV, as the needle and the words say; not the compass bearing.
+            degrees.setText(t.d(Math.round(Math.min(relative, 360 - relative)) + "°"));
             northLabel.setText(t.tvMarker());
             direction.setText(t.qiblaRelative(relative));
             qiblaHint.setText(t.facingLine(facing));

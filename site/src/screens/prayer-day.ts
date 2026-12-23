@@ -87,6 +87,8 @@ export function prayerDayModel(c: Ctx): Model {
     // The top of the dial is the TV, so the needle points the way to turn from the sofa.
     const rel = relativeOf(qibla, facing);
     html.northLabel = t.s('tvMarker');
+    // How far to turn from the TV, as the needle and the words say.
+    html.deg = t.d(Math.round(Math.min(rel, 360 - rel)) + '°');
     html.direction = t.qiblaRelative(rel);
     html.qiblaHint = facingLine(t, facing);
     Object.assign(attr, dialAttrs(rel, (360 - facing) % 360));
