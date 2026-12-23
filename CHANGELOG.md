@@ -43,6 +43,8 @@ All notable changes to Afnon. Versions match `versionName` in `app/build.gradle`
   verse translation stay in English. The phone installer's `SetupProvider` accepts `locale=id` (API 2).
 
 ### Fixed
+- Settings → Calculation method names only the prayers a method adds minutes to. Most add one to Dhuhr alone, but the
+  line said Dhuhr, Asr and Maghrib. The times themselves were right.
 - Today & Qibla: the next-prayer name and countdown in the arch, and the key hints, sit exactly where Home has
   them, so they no longer jump when you open the screen and go back.
 

@@ -222,10 +222,13 @@ final class TextId extends Text {
         String isha = p.ishaInterval > 0
             ? "Isya " + p.ishaInterval + " mnt setelah Magrib" + (m == Method.UMM_AL_QURA ? " (120 saat Ramadan)" : "")
             : "Isya " + trim(p.ishaAngle) + "°";
-        int plus = m.dayAdjustment();
+        int[] add = m.dayAdjustments();
+        int plus = add[0];
+        String some = "";
+        for (int i = 0; i < 3; i++) if (add[i] != 0) some += " · " + prayerNames()[PrayerDay.DHUHR + i] + " +" + add[i] + " mnt";
         String extra = m == Method.MOROCCO_HABOUS
             ? " · Zuhur +5 mnt · ufuk tiap kota"
-            : plus == 0 ? "" : " · Zuhur, Asar dan Magrib +" + plus + " mnt";
+            : plus != add[1] || plus != add[2] || plus == 0 ? some : " · Zuhur, Asar dan Magrib +" + plus + " mnt";
         return d(fajr + " · " + isha + extra);
     }
 
