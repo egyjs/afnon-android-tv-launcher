@@ -43,6 +43,8 @@ All notable changes to Afnon. Versions match `versionName` in `app/build.gradle`
   verse translation stay in English. The phone installer's `SetupProvider` accepts `locale=id` (API 2).
 
 ### Fixed
+- Inputs in night mode: the focused row's words and dot take the focus colour (`focus.text`), not lapis, which is nearly
+  black on night mode's focus fill (1.5:1, now 6.5:1). By day nothing changes.
 - Today & Qibla: the next-prayer name and countdown in the arch, and the key hints, sit exactly where Home has
   them, so they no longer jump when you open the screen and go back.
 
