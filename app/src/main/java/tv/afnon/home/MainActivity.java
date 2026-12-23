@@ -577,7 +577,11 @@ public class MainActivity extends Screen {
         if (day.friday && day.nextIndex == PrayerDay.DHUHR) label = t.jumuahLabel();
         if (day.kahf) sub2 = t.kahf();
         if (day.ramadan) {
-            sub2 = t.suhoorEnds(time(day.suhoorEnd, 1f).toString());
+            // At night, tonight's suhoor; by day Friday keeps Al-Kahf, and the suhoor is tomorrow's: none on the last day.
+            boolean fasting = !now.before(day.times[PrayerDay.FAJR]) && now.before(day.times[PrayerDay.MAGHRIB]);
+            String until = time(day.suhoorEnd, 1f).toString();
+            if (!fasting) sub2 = t.suhoorEnds(until);
+            else if (!day.kahf) sub2 = day.ramadanTomorrow ? t.suhoorTomorrow(until) : "";
             if (day.nextIndex == PrayerDay.MAGHRIB) {
                 label = t.iftarIn();
                 name = t.iftar();
@@ -592,8 +596,10 @@ public class MainActivity extends Screen {
 
         for (int i = 0; i < 6; i++) {
             String tag = i == day.nowIndex ? t.nowTag() : (i == day.nextIndex ? t.nextTag() : "");
-            if (day.ramadan && i == PrayerDay.FAJR) tag = t.suhoorTag();
-            if (day.ramadan && i == PrayerDay.MAGHRIB) tag = t.iftarTag();
+            // After Isha the Fajr shown is tomorrow's; the Maghrib is always today's.
+            boolean tomorrows = i == PrayerDay.FAJR && day.times[i].after(day.times[PrayerDay.MAGHRIB]);
+            if (i == PrayerDay.FAJR && (tomorrows ? day.ramadanTomorrow : day.ramadanDay)) tag = t.suhoorTag();
+            if (day.ramadanDay && i == PrayerDay.MAGHRIB) tag = t.iftarTag();
             boolean past = i != day.nextIndex && !day.times[i].after(now);
             int bg, fg, ring = 0;
             boolean bold;

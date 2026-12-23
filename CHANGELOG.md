@@ -43,6 +43,9 @@ All notable changes to Afnon. Versions match `versionName` in `app/build.gradle`
   verse translation stay in English. The phone installer's `SetupProvider` accepts `locale=id` (API 2).
 
 ### Fixed
+- Ramadan on Home: by day the arch says the suhoor it shows is tomorrow's, and shows none on the last day (it named a
+  suhoor for Eid's morning). A Ramadan Friday keeps «سورة الكهف اليوم» until Maghrib. The Maghrib that begins the first
+  night is no longer tagged «الإفطار», and the last day's keeps its tag in the evening.
 - Today & Qibla: the next-prayer name and countdown in the arch, and the key hints, sit exactly where Home has
   them, so they no longer jump when you open the screen and go back.
 

@@ -96,6 +96,8 @@ class Text {
     String iftar() { return ar ? "الإفطار" : "Iftar"; }
     String iftarTag() { return ar ? "الإفطار" : "IFTAR"; }
     String suhoorTag() { return ar ? "الإمساك" : "SUHOOR"; }
+    /** A Ramadan day, after its Fajr: the suhoor meant is tomorrow's. */
+    String suhoorTomorrow(String time) { return d(ar ? "سحور الغد حتى " + time : "Tomorrow's suhoor ends " + time); }
     String suhoorEnds(String time) { return d(ar ? "السحور حتى " + time : "Suhoor ends " + time); }
     String comingSoon() { return ar ? "هذه الشاشة قادمة في التحديث التالي" : "This screen comes in the next update"; }
 

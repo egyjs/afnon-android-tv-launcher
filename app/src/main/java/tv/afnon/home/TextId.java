@@ -89,6 +89,7 @@ final class TextId extends Text {
     @Override String iftar() { return "Berbuka"; }
     @Override String iftarTag() { return "BERBUKA"; }
     @Override String suhoorTag() { return "IMSAK"; }
+    @Override String suhoorTomorrow(String time) { return d("Sahur besok hingga " + time); }
     @Override String suhoorEnds(String time) { return d("Sahur hingga " + time); }
     @Override String comingSoon() { return "Layar ini hadir di pembaruan berikutnya"; }
 
