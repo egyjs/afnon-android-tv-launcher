@@ -43,6 +43,8 @@ All notable changes to Afnon. Versions match `versionName` in `app/build.gradle`
   verse translation stay in English. The phone installer's `SetupProvider` accepts `locale=id` (API 2).
 
 ### Fixed
+- Arabic: the dots of a final «ي» and marks above a letter are no longer cut («الوضع الليلي» read «الليلى»). A single line's box
+  stopped at the font's own height, and Arabic draws past it. Nothing moves.
 - Today & Qibla: the next-prayer name and countdown in the arch, and the key hints, sit exactly where Home has
   them, so they no longer jump when you open the screen and go back.
 
