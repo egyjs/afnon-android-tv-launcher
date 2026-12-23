@@ -392,6 +392,8 @@ abstract class Screen extends Activity {
         for (int i = 0; i < h.size(); i++) {
             TextView v = text(ui400, 22, Tokens.MIST_400);
             v.setText(h.get(i));
+            // "OK  فتح" starts with Latin letters: the key still comes first, on the right.
+            v.setTextDirection(rtl ? View.TEXT_DIRECTION_RTL : View.TEXT_DIRECTION_LTR);
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-2, -2);
             if (i > 0) lp.setMarginStart(Ui.ipx(40));
             hints.addView(v, lp);

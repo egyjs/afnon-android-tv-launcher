@@ -43,6 +43,9 @@ All notable changes to Afnon. Versions match `versionName` in `app/build.gradle`
   verse translation stay in English. The phone installer's `SetupProvider` accepts `locale=id` (API 2).
 
 ### Fixed
+- Arabic key hints put «OK» before what it does, as «رجوع» already was: a hint starting with Latin letters was laid out
+  left to right. All apps' hold hint names OK, as in English. In Arabic lines the ° follows its number, and the room
+  direction's keys use the chosen digits.
 - Today & Qibla: the next-prayer name and countdown in the arch, and the key hints, sit exactly where Home has
   them, so they no longer jump when you open the screen and go back.
 

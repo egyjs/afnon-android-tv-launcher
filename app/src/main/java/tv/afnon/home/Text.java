@@ -215,7 +215,7 @@ class Text {
     }
     String notFav() { return ar ? "اضغط مطولًا على OK لوضعه في المفضلة" : us("Hold OK to put it in favourites"); }
     String hintOpen() { return ar ? "OK  فتح" : "OK  Open"; }
-    String hintHold() { return ar ? "اضغط مطولًا  ترتيب المفضلة أو الحذف" : "Hold OK  Arrange or uninstall"; }
+    String hintHold() { return ar ? "اضغط OK مطولًا  ترتيب المفضلة أو الحذف" : "Hold OK  Arrange or uninstall"; }
     String moveEarlier() { return ar ? "تقديمه في المفضلة" : us("Move earlier in favourites"); }
     String moveLater() { return ar ? "تأخيره في المفضلة" : us("Move later in favourites"); }
     String putInPlaceOf(String app) { return ar ? "ضعه في المفضلة مكان " + app : us("Put in favourites instead of " + app); }
@@ -559,8 +559,11 @@ class Text {
         return (ar ? "القبلة " : "Qibla is ") + where[sector(clockwise)];
     }
 
+    /** Kept left to right inside an Arabic line, where the ° would otherwise land before the number. */
+    private static String ltr(String s) { return "\u2066" + s + "\u2069"; }
+
     /** "North-west · 320°". */
-    String bearingLabel(int degrees) { return d(octant(degrees) + " · " + degrees + "°"); }
+    String bearingLabel(int degrees) { return d(octant(degrees) + " · " + ltr(degrees + "°")); }
 
     String facingLine(int facing) { return (ar ? "تجلس مواجهًا: " : "You face: ") + bearingLabel(facing); }
     String tvMarker() { return ar ? "التلفاز ▲" : "▲ TV"; }
@@ -570,7 +573,7 @@ class Text {
         return ar ? "قف مواجهًا للتلفاز، وافتح تطبيق البوصلة في هاتفك وأمسكه مستويًا أمامك، ثم اضبط الرقم هنا على ما تقرؤه. يكفي ذلك مرة واحدة ما دام التلفاز في مكانه."
                   : "Stand facing the TV, open the compass app on your phone and hold it flat in front of you, then set the number here to what it reads. Once is enough while the TV stays where it is.";
     }
-    String roomKeys() { return ar ? "◀ ▶  ٥°     ▲ ▼  ٤٥°     OK  حفظ     رجوع  إلغاء" : "◀ ▶  5°     ▲ ▼  45°     OK  Save     Back  Cancel"; }
+    String roomKeys() { return ar ? d("◀ ▶  \u20665°\u2069     ▲ ▼  \u206645°\u2069     OK  حفظ     رجوع  إلغاء") : "◀ ▶  5°     ▲ ▼  45°     OK  Save     Back  Cancel"; }
     String hintQibla() { return ar ? "◀  القبلة" : "▶  Qibla"; }
     String hintTimes() { return ar ? "▶  المواقيت" : "◀  Times"; }
 
