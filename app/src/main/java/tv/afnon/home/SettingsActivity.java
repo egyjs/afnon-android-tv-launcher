@@ -24,7 +24,6 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.Date;
 import java.util.List;
-import java.util.Locale;
 
 /**
  * Afnon Settings (design/Settings.dc.html): sections down the start side, the section's rows beside them, and a
@@ -292,7 +291,7 @@ public class SettingsActivity extends Screen {
                 new Row(VALUE) {
                     String label() { return t.location(); }
                     String help() { Prefs.City city = Prefs.city(c); return t.locationHelp(city.lat, city.lng); }
-                    String value() { Prefs.City city = Prefs.city(c); return t.ar ? t.place(city.ar, city.countryAr) : t.place(city.en, city.countryEn); }
+                    String value() { Prefs.City city = Prefs.city(c); return t.place(t.cityOf(city), t.countryOf(city)); }
                     void open() {
                         // The next list opens once this chooser has closed (closeChooser runs after the pick).
                         openChooser(t.region(), t.regions(), Prefs.region(Prefs.city(c)),
@@ -420,7 +419,7 @@ public class SettingsActivity extends Screen {
             case DISPLAY: {
                 List<Row> list = new ArrayList<>(Arrays.asList(
                 new Row(SEG) {
-                    final String[] values = {"system", "ar", "en"};
+                    final String[] values = {"system", "ar", "en", "id"};
                     String label() { return t.language(); }
                     String help() { return t.languageHelp(); }
                     String[] segs() { return t.languages(); }
@@ -876,13 +875,13 @@ public class SettingsActivity extends Screen {
         List<String> countries = new ArrayList<>();
         for (String en : Prefs.REGIONS[region]) {
             for (Prefs.City city : Prefs.CITIES) {
-                if (city.countryEn.equals(en)) { countries.add(t.ar ? city.countryAr : city.countryEn); break; }
+                if (city.countryEn.equals(en)) { countries.add(t.countryOf(city)); break; }
             }
         }
-        java.text.Collator order = java.text.Collator.getInstance(t.ar ? new Locale("ar") : Locale.ENGLISH);
+        java.text.Collator order = java.text.Collator.getInstance(t.locale());
         Collections.sort(countries, (a, b) -> order.compare(a.replaceFirst("^ال", ""), b.replaceFirst("^ال", "")));
         Prefs.City now = Prefs.city(this);
-        int sel = countries.indexOf(t.ar ? now.countryAr : now.countryEn);
+        int sel = countries.indexOf(t.countryOf(now));
         Runnable self = () -> openCountries(region, back);
         openChooser(t.regions()[region], countries.toArray(new String[0]), sel,
             i -> root.post(() -> openCities(countries.get(i), self)));
@@ -894,7 +893,7 @@ public class SettingsActivity extends Screen {
         List<Integer> found = new ArrayList<>();
         for (int i = 0; i < Prefs.CITIES.length; i++) {
             Prefs.City city = Prefs.CITIES[i];
-            if ((t.ar ? city.countryAr : city.countryEn).equals(country)) found.add(i);
+            if (t.countryOf(city).equals(country)) found.add(i);
         }
         if (found.size() == 1) {
             Prefs.setCity(this, found.get(0));
@@ -911,7 +910,7 @@ public class SettingsActivity extends Screen {
         int sel = -1;
         for (int k = 0; k < names.length; k++) {
             Prefs.City city = Prefs.CITIES[found.get(k)];
-            names[k] = t.ar ? city.ar : city.en;
+            names[k] = t.cityOf(city);
             if (found.get(k) == current) sel = k;
         }
         openChooser(country, names, sel, k -> { Prefs.setCity(this, found.get(k)); showSaved(); });

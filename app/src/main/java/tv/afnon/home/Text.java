@@ -4,22 +4,33 @@ import com.batoulapps.adhan.CalculationMethod;
 import com.batoulapps.adhan.CalculationParameters;
 import com.batoulapps.adhan.Madhab;
 
-/** Interface strings for both locales, taken from the `t` tables in design/Home.dc.html. */
-final class Text {
+/**
+ * Interface strings for both locales, taken from the `t` tables in design/Home.dc.html. Indonesian is
+ * {@link TextId}, which overrides each string here and is otherwise English (left to right, Latin fonts).
+ */
+class Text {
     final boolean ar;
     /** Eastern Arabic digits (٠١٢٣). Its own setting; defaults to on in Arabic. */
     final boolean eastern;
     /** American spelling in English (favorites, colors), when the city chosen in Location is in the United States. */
     final boolean us;
 
+    /** The language code: "ar", "en" or "id". */
+    final String lang;
+
     Text(boolean ar, boolean eastern) {
         this(ar, eastern, false);
     }
 
     Text(boolean ar, boolean eastern, boolean us) {
+        this(ar, eastern, us, ar ? "ar" : "en");
+    }
+
+    Text(boolean ar, boolean eastern, boolean us, String lang) {
         this.ar = ar;
         this.eastern = eastern;
         this.us = us;
+        this.lang = lang;
     }
 
     /**
@@ -30,6 +41,21 @@ final class Text {
         if (!us) return s;
         return s.replace("avourite", "avorite").replace("AVOURITE", "AVORITE")
             .replace("olour", "olor").replace("OLOUR", "OLOR");
+    }
+
+    /** Dates (month and weekday names) and A-to-Z order follow this. */
+    java.util.Locale locale() {
+        return ar ? java.util.Locale.forLanguageTag("ar-EG-u-nu-latn") : java.util.Locale.UK;
+    }
+
+    /** A city's name in this language. */
+    String cityOf(Prefs.City c) {
+        return ar ? c.ar : c.en;
+    }
+
+    /** A city's country in this language. */
+    String countryOf(Prefs.City c) {
+        return ar ? c.countryAr : c.countryEn;
     }
 
     String d(String s) {
@@ -413,7 +439,7 @@ final class Text {
     String adhanHelp() { return ar ? "يُشغَّل عند دخول الوقت · يمكن إيقافه لكل صلاة" : "Plays when the time begins · can be muted per prayer"; }
     String language() { return ar ? "اللغة" : "Language"; }
     String languageHelp() { return ar ? "«التلفاز» يتبع لغة التلفاز" : "“TV” follows the TV's language"; }
-    String[] languages() { return new String[] {ar ? "التلفاز" : "TV", "العربية", "English"}; }
+    String[] languages() { return new String[] {ar ? "التلفاز" : "TV", "العربية", "English", "Indonesia"}; }
     String digits() { return ar ? "الأرقام" : "Digits"; }
     String clockRow() { return ar ? "الساعة" : "Clock"; }
     String clockHelp() { return ar ? "«التلفاز» يتبع إعداد الوقت في التلفاز" : "“TV” follows the TV's time setting"; }

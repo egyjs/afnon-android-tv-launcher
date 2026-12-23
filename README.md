@@ -6,7 +6,7 @@
 
 <p dir="rtl"><b>أفنون: شاشة رئيسية لتلفاز أندرويد، تدور حول يوم الصلاة: المواقيت والقبلة والأذان وإذاعة القرآن الكريم.</b></p>
 
-Arabic first (RTL) and English · Offline prayer times for 245 cities · 16 adhan voices · Qibla · 19 Quran radio stations and reciters
+Arabic first (RTL), English and Indonesian · Offline prayer times for 245 cities · 16 adhan voices · Qibla · 19 Quran radio stations and reciters
 
 **[⬇ Download the APK](https://github.com/egyjs/afnon-android-tv-launcher/releases/latest/download/afnon.apk)** · [Releases](https://github.com/egyjs/afnon-android-tv-launcher/releases) · **[Try it in your browser](https://egyjs.github.io/afnon-android-tv-launcher/)**
 
@@ -99,7 +99,7 @@ and kiswa black, with the same gold and text; the last is burgundy in Arabic.
   TV channels (the built-in receiver) first, then the HDMI ports.
 - **Favourites.** Four to six apps first on Home, all in view, the tiles narrowing to fit. Add, remove and
   reorder them from All apps (hold OK), and show them as icons only in Settings → Display.
-- **Arabic and English.** RTL and LTR layouts. Language follows the TV or is set in Afnon. Digits
+- **Arabic, English and Indonesian.** RTL and LTR layouts. Language follows the TV or is set in Afnon. Digits
   are Arabic-Indic or Latin. English follows your city: American spelling and dates ("Favorites",
   "December 21, 2026") for a city in the US, British everywhere else.
 - **Night mode.** Calmer, dimmer, warmer colours on every screen, from the moon button beside Home's Settings
