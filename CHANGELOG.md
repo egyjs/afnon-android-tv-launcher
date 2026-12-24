@@ -45,8 +45,6 @@ All notable changes to Afnon. Versions match `versionName` in `app/build.gradle`
 ### Fixed
 - Today & Qibla: the next-prayer name and countdown in the arch, and the key hints, sit exactly where Home has
   them, so they no longer jump when you open the screen and go back.
-
-### Fixed
 - Home no longer crashes on D-pad Down when nothing has focus.
 - Arranging favourites (All apps or the phone installer) keeps the saved apps that aren't installed just now, so a
   reinstall brings them back.
