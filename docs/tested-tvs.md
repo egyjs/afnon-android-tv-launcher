@@ -74,9 +74,12 @@ One SHIELD Android TV (`darcy`, Android TV 11, 3 GB RAM). It draws apps at 1920Ã
   is running.
 - Works on the builds that led to 0.11: four to six favourites, All apps, Settings and Today & Qibla in English and
   Arabic, moved through with the D-pad; the screensaver with the Quran's verses; American English for US cities.
+  The call to prayer opened at its time (Isha).
+- Checked on 0.6 and not since: Afnon comes back after a reboot, the remote's Home, Back, â‰¡ and Netflix buttons work,
+  and a held button repeats.
 - The box has no inputs of its own, so Home shows no Inputs button.
-- Not checked yet: a reboot, holding Volume (the service filters keys here), the remote's special buttons, Audio Only,
-  and updating from Settings.
+- Not checked yet: holding Volume on a current version (the service filters keys here), Audio Only, and updating from
+  Settings.
 
 ## Toptech / HiSilicon
 
