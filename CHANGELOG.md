@@ -7,6 +7,8 @@ All notable changes to Afnon. Versions match `versionName` in `app/build.gradle`
 ### Fixed
 - Android 8: Home and Today & Qibla crashed as they opened. They called `TextView.setLineHeight`, which is Android 9's; now
   older versions get the same line spacing another way.
+- Settings → Calculation method names only the prayers a method adds minutes to. Most add one to Dhuhr alone, but the
+  line said Dhuhr, Asr and Maghrib. The times themselves were right.
 
 ## [0.11] - 2026-12-24
 

@@ -35,9 +35,12 @@ const METHOD: Record<string, () => ReturnType<typeof CalculationMethod.Egyptian>
     return p;
   },
 };
-/** Minutes a method adds to Dhuhr, Asr and Maghrib (Method.dayAdjustment). */
+/** Minutes a method adds to Dhuhr, Asr and Maghrib (Method.dayAdjustments). */
 export const methodParams = (m: string) => (METHOD[m] ?? METHOD.EGYPTIAN)();
-export const dayAdjustment = (m: string) => methodParams(m).methodAdjustments.dhuhr;
+export const dayAdjustments = (m: string): number[] => {
+  const a = methodParams(m).methodAdjustments;
+  return [a.dhuhr, a.asr, a.maghrib];
+};
 
 const minute = (d: Date) => new Date(Math.floor(d.getTime() / 60000) * 60000);
 const addDays = (d: Date, n: number) => { const c = new Date(d); c.setDate(c.getDate() + n); return c; };

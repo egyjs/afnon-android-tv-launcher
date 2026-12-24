@@ -262,10 +262,14 @@ class Text {
                 // PrayerDay makes Umm al-Qura's 120 in Ramadan.
                 + (m == Method.UMM_AL_QURA ? (ar ? " (120 في رمضان)" : " (120 in Ramadan)") : "")
             : (ar ? "العشاء " : "Isha ") + trim(p.ishaAngle) + "°";
-        int plus = m.dayAdjustment();
+        int[] add = m.dayAdjustments();
+        int plus = add[0];
+        String some = "";
+        for (int i = 0; i < 3; i++) if (add[i] != 0) some += " · " + prayerNames()[PrayerDay.DHUHR + i] + " \u2066+" + add[i] + (ar ? "\u2069 د" : "\u2069 min");
         String extra = m == Method.MOROCCO_HABOUS
             ? ar ? " · الظهر +5 دقائق · أفق كل مدينة" : " · Dhuhr +5 min · each city's horizon"
-            : plus == 0 ? ""
+            // Only the prayers it changes: the Egyptian method, for one, adds a minute to Dhuhr and nothing else.
+            : plus != add[1] || plus != add[2] || plus == 0 ? some
             : ar ? " · +" + plus + " دقائق للظهر والعصر والمغرب" : " · Dhuhr, Asr and Maghrib +" + plus + " min";
         return d(fajr + " · " + isha + extra);
     }

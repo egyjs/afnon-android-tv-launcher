@@ -4,7 +4,7 @@ import voicesJson from '../data/adhans.json';
 import newsJson from '../data/news.json';
 import type { Ctx } from '../lib/ctx';
 import { CITIES, METHODS, REGIONS, STATIONS, adjustOf, cityOf, methodOf, stationOf, themeOf, saverOf, type Prefs, type Station } from '../lib/data';
-import { ASR, clock, dayAdjustment, hijri, methodParams } from '../lib/prayer';
+import { ASR, clock, dayAdjustments, hijri, methodParams } from '../lib/prayer';
 import type { Text } from '../lib/text';
 import { loadFacing } from './prayer-day';
 
@@ -50,10 +50,11 @@ function methodAngles(t: Text, m: string) {
     ? (t.ar ? `العشاء بعد المغرب بـ ${p.ishaInterval} دقيقة` : `Isha ${p.ishaInterval} min after Maghrib`) +
       (m === 'UMM_AL_QURA' ? (t.ar ? ' (120 في رمضان)' : ' (120 in Ramadan)') : '')
     : (t.ar ? 'العشاء ' : 'Isha ') + trim(p.ishaAngle) + '°';
-  const plus = dayAdjustment(m);
+  const add = dayAdjustments(m), plus = add[0];
+  const some = add.map((n, i) => (n ? ` · ${t.list('prayerNames')[2 + i]} \u2066+${n}\u2069 ${t.ar ? 'د' : 'min'}` : '')).join('');
   const extra = m === 'MOROCCO_HABOUS'
     ? t.ar ? ' · الظهر +5 دقائق · أفق كل مدينة' : " · Dhuhr +5 min · each city's horizon"
-    : plus === 0 ? '' : t.ar ? ` · +${plus} دقائق للظهر والعصر والمغرب` : ` · Dhuhr, Asr and Maghrib +${plus} min`;
+    : plus !== add[1] || plus !== add[2] || plus === 0 ? some : t.ar ? ` · +${plus} دقائق للظهر والعصر والمغرب` : ` · Dhuhr, Asr and Maghrib +${plus} min`;
   return t.d(fajr + ' · ' + isha + extra);
 }
 
