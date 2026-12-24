@@ -4,6 +4,11 @@ All notable changes to Afnon. Versions match `versionName` in `app/build.gradle`
 
 ## [Unreleased]
 
+### Fixed
+- TCL remote buttons: when a button was let go and taken again within a second, two delayed writes ran in turn: the
+  first put the saved TCL entry back and deleted its copy, the second wrote Afnon's over it, and the saved entry was
+  lost. A newer write now replaces the one still waiting. Found in the review of #41.
+
 ## [0.11.2] - 2026-12-24
 
 ### Fixed
