@@ -4,6 +4,8 @@ All notable changes to Afnon. Versions match `versionName` in `app/build.gradle`
 
 ## [Unreleased]
 
+## [0.11.2] - 2026-12-24
+
 ### Fixed
 - TCL remote buttons: Afnon emptied every entry in TCL's key remapping that it didn't map itself, including
   TCL's own and other apps', so those buttons stopped working. It now changes only its own entries, saves a TCL
@@ -457,7 +459,8 @@ First public release.
 - Screensaver, on-TV settings and remote button mapping.
 - Arabic (RTL) first, with English.
 
-[Unreleased]: https://github.com/egyjs/afnon-android-tv-launcher/compare/v0.11.1...HEAD
+[Unreleased]: https://github.com/egyjs/afnon-android-tv-launcher/compare/v0.11.2...HEAD
+[0.11.2]: https://github.com/egyjs/afnon-android-tv-launcher/compare/v0.11.1...v0.11.2
 [0.11.1]: https://github.com/egyjs/afnon-android-tv-launcher/compare/v0.11...v0.11.1
 [0.11]: https://github.com/egyjs/afnon-android-tv-launcher/compare/v0.10...v0.11
 [0.10]: https://github.com/egyjs/afnon-android-tv-launcher/compare/v0.9...v0.10

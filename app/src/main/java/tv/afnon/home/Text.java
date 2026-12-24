@@ -311,6 +311,8 @@ class Text {
      */
     String[][] news() {
         if (ar) return new String[][] {
+            {"0.11.2",
+                "تلفاز TCL: لم يعد أفنون يمسح أزرار الريموت التي ضبطها التلفاز أو تطبيقات أخرى"},
             {"0.11.1",
                 "لم تعد نقاط الحروف والحركات تُقطع",
                 "رمضان: «سحور الغد» نهارًا، ووسما الإمساك والإفطار يصحّان في أول الشهر وآخره",
@@ -370,6 +372,8 @@ class Text {
                 "مرجع الآية «النساء 103» بالأرقام المختارة"},
         };
         return new String[][] {
+            {"0.11.2",
+                "TCL: Afnon no longer clears the remote buttons that the TV or other apps set up"},
             {"0.11.1",
                 "Arabic dots and vowel marks are no longer cut off",
                 "Ramadan: tomorrow's suhoor by day, and the right suhoor and iftar tags on the first and last days",

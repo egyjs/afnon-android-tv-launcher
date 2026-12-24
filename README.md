@@ -236,6 +236,7 @@ Some of this is TCL-specific. Each piece fails quietly on other brands:
 - TCL remotes send Settings as `KEYCODE_NOTIFICATION` and the browser key as code `4159`.
 - The remote buttons go through TCL's own button remapping (`TclKeys.java`), so the accessibility
   service doesn't filter keys and holding Volume keeps changing it. Elsewhere the service filters keys itself.
+  Afnon changes only its own entries there; TCL's and other apps' button mappings are left alone.
 - `install.sh` grants TCL's `APP_AUTO_START` so the remote buttons service survives a reboot.
 - Android's `screen_brightness` setting does nothing on this TV, because TCL drives the backlight
   itself.
