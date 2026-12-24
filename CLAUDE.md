@@ -24,12 +24,21 @@ real TV over ADB, never just in the build.
 - Colours/sizes/timings from `afnon-mihrab/tokens.json` (generated into `Tokens.java`, `colors.xml` and the site's
   `tokens.css` by `cd site && npm run tokens`; never edit those by hand). Night mode's colours are
   `tokens.night.json`, the other colour schemes' `tokens.themes.json`; colours are read when a view is built, so never copy one into a `static final`. Every string in Arabic and English in
-  `Text.java`. Arabic (RTL) is the
+  `Text.java`, Indonesian in `TextId.java`. Arabic (RTL) is the
   default; check RTL and LTR. No letter-spacing on Arabic. Quranic text uses Amiri and must be exact (surah:ayah).
 - D-pad focus is explicit per screen, with Left/Right swapped in RTL.
 - Never commit `state/`, `local.properties`, APKs, the Quran translation (`tools/fetch-translation.sh` downloads it;
   the Arabic in `assets/quran` is Tanzil's, never edited) or the adhan MP3s (no licence; `tools/fetch-adhans.sh` downloads
   them). No personal data in screenshots or logs (Wi-Fi names, IPs, serials).
+
+## Before a PR (mistakes made before)
+
+1. **Missing things:** nothing focused, an app uninstalled, a download cut short: no crash, no lost setting, no half
+   file. Saving a filtered list keeps what wasn't shown.
+2. **Everywhere:** a new setting or language also works in `installer/` and `site/`, with Indonesian in `TextId.java`.
+3. **Read the whole diff:** no unintended file-mode or generated-file change; `tools/clean-catalog.tsv` never offers a
+   package the TV needs (`NEVER` in `tools/gen-clean-catalog.py`).
+4. **Short docs:** each feature said once, no internals; one heading of each kind under Unreleased.
 
 ## Build, install, test
 
@@ -51,7 +60,8 @@ a button sends and who handled it.
 ## Architecture
 
 - `MainActivity` Home · `PrayerDayActivity` today's prayers + Qibla · `AllAppsActivity` · `SettingsActivity` ·
-  `NowActivity` the call · `AfnonDream` screensaver · `ScreenOffActivity` radio with the panel off (TCL Audio Only).
+  `NowActivity` the call · `AfnonDream` screensaver (next prayer, or `Mushaf`'s Quran verses) · `ScreenOffActivity`
+  radio with the panel off (TCL Audio Only).
 - `PrayerDay`, `Prefs` (cities and methods), `Reminders`, `Adhans`, `Radio`/`RadioBars`, `Apps` (launching).
 - `RemoteKeys` is the accessibility service. It is always on, so it also hosts `PrayerWatch` (reminders, banner,
   the call). Turning it off stops the call to prayer.
