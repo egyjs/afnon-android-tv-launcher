@@ -985,17 +985,17 @@ public class MainActivity extends Screen {
 
         b.addView(row, new FrameLayout.LayoutParams(-1, -1));
         b.setLook(f -> {
-            int fg = f ? Tokens.LAPIS_900 : rest;
+            int fg = f ? Tokens.FOCUS_TEXT : rest;
             name.setTextColor(fg);
             status.setTextColor(fg);
             badge.setTextColor(f ? Tokens.GOLD_400 : Tokens.PLASTER_100);
             badgeBg.setStroke(f ? 0 : Ui.ipx(1), Tokens.LINE_SOFT);
             if (on) {
-                dotBg.setColor(f ? Tokens.LAPIS_900 : Tokens.GOLD_400);
+                dotBg.setColor(f ? Tokens.FOCUS_TEXT : Tokens.GOLD_400);
                 dotBg.setStroke(0, 0);
             } else {
                 dotBg.setColor(0);
-                dotBg.setStroke(Ui.ipx(2), f ? Tokens.LAPIS_900 : Tokens.MIST_400);
+                dotBg.setStroke(Ui.ipx(2), f ? Tokens.FOCUS_TEXT : Tokens.MIST_400);
             }
         });
         b.setOnClickListener(v -> {

@@ -9,6 +9,8 @@ All notable changes to Afnon. Versions match `versionName` in `app/build.gradle`
   older versions get the same line spacing another way.
 - Settings → Calculation method names only the prayers a method adds minutes to. Most add one to Dhuhr alone, but the
   line said Dhuhr, Asr and Maghrib. The times themselves were right.
+- Inputs in night mode: the focused row's words and dot take the focus colour (`focus.text`), not lapis, which is nearly
+  black on night mode's focus fill (1.5:1, now 6.5:1). By day nothing changes.
 
 ## [0.11] - 2026-12-24
 
