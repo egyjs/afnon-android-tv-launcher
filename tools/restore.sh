@@ -22,17 +22,19 @@ keep=""
 for code in $(adb shell settings get global CustomKeyList | tr -d '\r[]"' | tr ',' ' '); do
   value=$(adb shell settings get global "CustomKey_$code" | tr -d '\r')
   saved=$(adb shell settings get global "AfnonSavedKey_$code" | tr -d '\r')
-  adb shell settings delete global "AfnonSavedKey_$code" >/dev/null
   case "$value" in
     ""|*tv.afnon.home.KEY_TARGET_MISSING*)
       if [ "$saved" != null ]; then
-        adb shell "settings put global CustomKey_$code '$saved'" >/dev/null
         keep="$keep,\"$code\""
+        # The TV's shell reads the value again, and an entry can hold a '. A failed write keeps the saved copy.
+        quoted=$(printf '%s' "$saved" | sed "s/'/'\\\\''/g")
+        adb shell "settings put global CustomKey_$code '$quoted'" >/dev/null || continue
       else
         adb shell settings delete global "CustomKey_$code" >/dev/null
       fi ;;
     *) keep="$keep,\"$code\"" ;;
   esac
+  adb shell settings delete global "AfnonSavedKey_$code" >/dev/null
 done
 if [ -n "$keep" ]; then
   adb shell "settings put global CustomKeyList '[${keep#,}]'" >/dev/null
