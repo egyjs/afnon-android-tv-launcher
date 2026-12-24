@@ -5,7 +5,7 @@ All notable changes to Afnon. Versions match `versionName` in `app/build.gradle`
 ## [Unreleased]
 
 ### Changed
-- Favourites as icons only: each icon fills its place, with no tile round it.
+- Favourites as icons only: larger icons with rounded corners. Six fill the row by themselves, with no tiles.
 
 ## [0.11.2] - 2026-12-24
 

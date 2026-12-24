@@ -445,15 +445,15 @@ public class MainActivity extends Screen {
     /**
      * The favourites row at the design's place (520): every favourite in view, four to six tiles sharing the
      * courtyard's width. Four are the design's 248 px tiles, exactly as before; five and six are narrower, with a
-     * little less padding and smaller names so they still read. Icons only (Settings → Display) has no tiles: each
-     * icon is a square of the tiles' height, spread evenly from edge to edge however many they are.
+     * little less padding and smaller names so they still read. Icons only (Settings → Display) puts a large
+     * icon in the middle of each; six leave little room round it, so there the icon, as tall as the row, is the tile.
      */
     private void buildFavourites() {
         boolean iconsOnly = Prefs.favIconsOnly(this);
         int count = Math.max(Apps.FAVOURITE_SLOTS, Math.min(favApps.size(), Apps.FAVOURITES_MAX));
         float gap = Tokens.LAYOUT_GAP_FAVOURITES, h = Tokens.LAYOUT_TILE_FAVOURITE_HEIGHT;
         float w = (Tokens.COURT_W - (count - 1) * gap) / count;
-        if (iconsOnly) {
+        if (iconsOnly && count == Apps.FAVOURITES_MAX) {
             w = h;
             gap = (Tokens.COURT_W - count * w) / (count - 1);
         }
@@ -483,17 +483,20 @@ public class MainActivity extends Screen {
         // TalkBack reads this in both modes; as icons only it is the tile's only name.
         b.setContentDescription(name);
         if (iconsOnly) {
-            // The name moves to the hints; the icon is the whole tile, with a tile's corners.
-            if (icon.getDrawable() != null) b.setRest(0, 0, 0);
+            // The name moves to the hints; the icon takes the tile, or with six is the tile, with its corners.
+            boolean whole = count == Apps.FAVOURITES_MAX;
+            float radius = Ui.px(whole ? Tokens.RADIUS_TILE : Tokens.RADIUS_CELL);
+            if (whole && icon.getDrawable() != null) b.setRest(0, 0, 0);
             icon.setScaleType(ImageView.ScaleType.FIT_CENTER);
             icon.setOutlineProvider(new ViewOutlineProvider() {
                 @Override
                 public void getOutline(View v, Outline o) {
-                    o.setRoundRect(0, 0, v.getWidth(), v.getHeight(), Ui.px(Tokens.RADIUS_TILE));
+                    o.setRoundRect(0, 0, v.getWidth(), v.getHeight(), radius);
                 }
             });
             icon.setClipToOutline(true);
-            b.addView(icon, new FrameLayout.LayoutParams(-1, -1));
+            int size = whole ? -1 : Ui.ipx(112);
+            b.addView(icon, new FrameLayout.LayoutParams(size, size, Gravity.CENTER));
         } else {
             // Four as in the design; five and six a step smaller each, so names keep most of their letters.
             int step = count - Apps.FAVOURITE_SLOTS, pad = 24 - 4 * step;
@@ -1233,10 +1236,9 @@ public class MainActivity extends Screen {
                 // The way back up from each header button lands on the tile it came down to.
                 else if (up) to = i == last ? SETTINGS : i == last - 1 ? WIFI : RADIO;
                 // Down to the More tile below: four skip the middle as before, five keep to their own side of
-                // it, six sit straight over the six below. Four as icons only reach both edges, so the last is
-                // over All apps.
-                else to = M0 + (n == 4 ? (Prefs.favIconsOnly(this) ? new int[] {0, 2, 3, 5} : new int[] {0, 1, 3, 4})
-                    : n == 5 ? new int[] {0, 1, 3, 4, 5} : new int[] {0, 1, 2, 3, 4, 5})[i];
+                // it, six sit straight over the six below.
+                else to = M0 + (n == 4 ? new int[] {0, 1, 3, 4} : n == 5 ? new int[] {0, 1, 3, 4, 5}
+                    : new int[] {0, 1, 2, 3, 4, 5})[i];
                 break;
             }
             default: {
