@@ -4,10 +4,13 @@ import android.content.ActivityNotFoundException;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.content.pm.ApplicationInfo;
 import android.content.pm.PackageManager;
 import android.content.pm.ResolveInfo;
+import android.content.res.Resources;
 import android.graphics.PorterDuff;
 import android.graphics.drawable.Drawable;
+import android.util.DisplayMetrics;
 import android.text.TextUtils;
 import android.widget.ImageView;
 
@@ -207,6 +210,19 @@ final class Apps {
         try {
             return c.getPackageManager().getApplicationIcon(pkg);
         } catch (PackageManager.NameNotFoundException e) {
+            return null;
+        }
+    }
+
+    /** The app's icon at its largest density, for Home's icons-only favourites; null if it has none of its own. */
+    static Drawable largeIcon(Context c, String pkg) {
+        if (pkg == null) return null;
+        try {
+            PackageManager pm = c.getPackageManager();
+            ApplicationInfo info = pm.getApplicationInfo(pkg, 0);
+            if (info.icon == 0) return null;
+            return pm.getResourcesForApplication(info).getDrawableForDensity(info.icon, DisplayMetrics.DENSITY_XXXHIGH, null);
+        } catch (PackageManager.NameNotFoundException | Resources.NotFoundException e) {
             return null;
         }
     }
