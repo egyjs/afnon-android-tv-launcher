@@ -116,8 +116,12 @@ final class Personalise {
 
         LinearLayout lang = Ui.card(a);
         lang.addView(Ui.label(a, a.getString(R.string.lang_label)));
-        lang.addView(segmented(new String[] {"ar", "en", "system"},
-                new int[] {R.string.lang_ar, R.string.lang_en, R.string.lang_tv}, locale, v -> locale = v), Ui.wide(a, 12));
+        // Afnon takes Indonesian from SetupProvider API 2, the same release as six favourites.
+        boolean indonesian = favMax > 4;
+        lang.addView(segmented(indonesian ? new String[] {"ar", "en", "id", "system"} : new String[] {"ar", "en", "system"},
+                indonesian ? new int[] {R.string.lang_ar, R.string.lang_en, R.string.lang_id, R.string.lang_tv}
+                        : new int[] {R.string.lang_ar, R.string.lang_en, R.string.lang_tv},
+                locale, v -> locale = v), Ui.wide(a, 12));
         a.add(lang, 10);
 
         LinearLayout toggles = Ui.card(a);

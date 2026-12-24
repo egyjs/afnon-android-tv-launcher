@@ -45,6 +45,12 @@ All notable changes to Afnon. Versions match `versionName` in `app/build.gradle`
 ### Fixed
 - Today & Qibla: the next-prayer name and countdown in the arch, and the key hints, sit exactly where Home has
   them, so they no longer jump when you open the screen and go back.
+- Home no longer crashes on D-pad Down when nothing has focus.
+- Arranging favourites (All apps or the phone installer) keeps the saved apps that aren't installed just now, so a
+  reinstall brings them back.
+- Phone installer: Indonesian can be chosen, on a TV whose Afnon has it.
+- The cleanup list no longer offers Android's VPN, certificate and hotel Wi-Fi sign-in packages.
+- `tools/fetch-translation.sh` leaves no half download in assets; `tools/install.sh` is executable again.
 
 ### Changed
 - `SetupProvider.API` 2: `apps` rows' `fav` is 0–5 and `favourites` takes up to six packages.

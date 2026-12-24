@@ -8,6 +8,8 @@ DEST="$ROOT/app/src/main/assets/quran/en.sahih.txt"
 [ -s "$DEST" ] && { echo "The translation is in $DEST"; exit 0; }
 mkdir -p "$(dirname "$DEST")"
 TMP="$DEST.part"
+# A download cut short must not stay in assets, where the build would pack it.
+trap 'rm -f "$TMP"' EXIT
 curl -fsSL -o "$TMP" "https://tanzil.net/trans/en.sahih"
 # Every ayah on its own line (surah|ayah|text), as quran-simple.txt has them, or it would show beside the wrong verse.
 if [ "$(grep -c '^[0-9]*|[0-9]*|' "$TMP")" != 6236 ] \

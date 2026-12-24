@@ -56,22 +56,17 @@ Afnon started from [cleanyourtv](https://github.com/Gathin23/cleanyourtv):
 
 ![Home in each colour scheme](docs/screenshots/colours.png)
 
-**Colours.** Settings → Display → Colours: lapis (the default), emerald, deep emerald, turquoise, burgundy, plum
-and kiswa black, with the same gold and text; the last is burgundy in Arabic.
+**Colours.** Settings → Display → Colours.
 
 ## Features
 
 - **Prayer times, fully offline.** Calculated on the TV with
-  [adhan-java](https://github.com/batoulapps/adhan-java). It ships with 245 cities in 45 countries across
-  the Arab world, Asia, Europe, the Americas, Africa and Oceania, picked by region, then country, then city. Each
-  city starts on the method and Asr school its mosques use; you can still choose the calculation method (Egyptian,
-  Umm al-Qura, MWL, Karachi, Oman's Ministry of Awqaf, Morocco's Ministry of Habous and more), the Asr school
-  (Shafi'i or Hanafi) and a Hijri date offset. Oman's cities start on the Ministry of Awqaf's method, fitted to its
-  [published timetable](https://www.mara.gov.om/arabic/calendar_page1.asp) so every prayer is within a minute or two
-  of it (see `Method.OMAN_AWQAF`). Morocco's start on the Ministry of Habous's rules, recovered from its
-  [timetables](https://habous.gov.ma) (see `Habous`); Morocco has kept GMT all year since 20 September 2026, so a TV
-  with older time-zone data needs a GMT+0 zone until its firmware updates. The Hijri date and Ramadan mode always
-  use the Umm al-Qura calendar, so where local moon sighting differs (the United States, for one) set the offset.
+  [adhan-java](https://github.com/batoulapps/adhan-java): 245 cities in 45 countries, each starting on the method
+  and Asr school its mosques use. You can change the method, the Asr school (Shafi'i or Hanafi) and a Hijri date
+  offset. Oman and Morocco follow their ministries' timetables
+  ([Oman](https://www.mara.gov.om/arabic/calendar_page1.asp), [Morocco](https://habous.gov.ma)); a TV with time-zone
+  data older than 20 September 2026 needs a GMT+0 zone in Morocco. The Hijri date and Ramadan mode use the Umm
+  al-Qura calendar, so where moon sighting differs, set the offset.
 - **Qibla and room direction.** The Qibla bearing from your city, and a one-time "which way does
   the TV face" setting, so the screen can say *"Qibla is behind you"*.
 - **The adhan.** 16 voices to choose from, plus a separate Fajr adhan. If the TV is muted or at
@@ -80,16 +75,10 @@ and kiswa black, with the same gold and text; the last is burgundy in Arabic.
   also say «اقترب موعد صلاة …», and when a prayer's adhan is off, «حان الآن موعد صلاة …» as its time begins
   (both lower whatever is playing for a moment instead of pausing it; see `tools/fetch-announce.sh` below).
 - **Friday and Ramadan.** Both modes switch themselves on from the date.
-- **Quran Radio.** إذاعة القرآن الكريم from Cairo (98.2 FM) by default, streamed live. Station, on Home's
-  radio card or in Settings → Radio, picks another:
-  - Quran radios: Nablus, Shabab FM Quran (Nablus), Qatar 1 and 2, Oman, Jordan, and from the Saudi Broadcasting
-    Authority (Saudi Radio+) its Holy Quran Radio and Nida Al-Islam Radio.
-  - Ten reciters' 24/7 channels from mp3quran.net (Alafasy, Abdul Basit, Al-Minshawi, Al-Husary, Al-Muaiqly,
-    Al-Ghamdi, Al-Sudais, Al-Dosari, Al-Qatami, Mohammad Rashad Al-Shareef).
-  - Live level bars, from the audio itself.
-  - It pauses for the adhan and resumes after.
-  - **Screen off while listening**, using TCL's own Audio Only mode: the panel goes dark and the
-    recitation keeps playing.
+- **Quran Radio.** إذاعة القرآن الكريم from Cairo (98.2 FM) by default, streamed live. Home's radio card or
+  Settings → Radio picks another: Quran radios from Nablus, Qatar, Oman, Jordan and Saudi Arabia, or ten reciters'
+  24/7 channels from mp3quran.net. It pauses for the adhan, and TCL's Audio Only mode can turn the screen off while
+  you listen.
 - **Remote buttons.** An accessibility service maps the remote's app buttons, and its Settings,
   Input and All apps buttons, to Afnon. The stock home's background service can then be disabled.
   The same service brings the call to prayer, so if a TV cleaner force-stops Afnon (which switches the
@@ -279,8 +268,6 @@ launcher off behind its safety switch). Notes:
 - The remote's Input button sends Source (`KEYCODE_TV_INPUT`, 178) and opens Afnon's Inputs panel, which
   starts with the TV channels.
 - Holding Volume and the Audio Only screen-off have not been checked there yet.
-- Free memory matters on this 1.8 GB set: a screen-mirroring app stuck at full CPU (AirScreen) had filled
-  RAM and swap and froze other apps before Afnon was installed.
 
 ## Project layout
 
@@ -331,7 +318,10 @@ docs/screenshots/     the images above, all from the real TV
 - **أزرار الريموت**: أزرار التطبيقات والإعدادات والمدخلات تعمل مع أفنون. والخدمة نفسها تأتي بالأذان، فإن
   أوقف أحد تطبيقات التنظيف أفنون أعادت الشاشة الرئيسية تشغيلها.
 - **مصادر الإدخال**: زر في الرئيسية بجانب زر الوضع الليلي يفتح قائمة المصادر في التلفاز كما يفعل زر المصدر، لأجهزة التحكم التي ليس فيها هذا الزر. وإن لم تكن للتلفاز قائمة خاصة، يعرض أفنون المصادر بنفسه: قنوات التلفاز (الريسيفر المدمج) أولًا ثم منافذ HDMI.
-- **العربية أولًا**: من اليمين إلى اليسار، مع الإنجليزية، والأرقام عربية أو لاتينية.
+- **المفضلة**: من أربعة إلى ستة تطبيقات على الرئيسية، ويمكن عرضها أيقونات فقط.
+- **الألوان**: سبعة أطقم ألوان من الإعدادات ← العرض واللغة.
+- **القرآن على شاشة التوقف**: الآيات واحدة بعد أخرى بترتيب المصحف أو النزول، أو آية لكل يوم.
+- **العربية أولًا**: من اليمين إلى اليسار، مع الإنجليزية والإندونيسية، والأرقام عربية أو لاتينية.
 - **بلا حسابات ولا إعلانات ولا تتبّع**. الإذاعة وحدها تستخدم الإنترنت.
 
 للتثبيت حمّل ملف [`afnon.apk`](https://github.com/egyjs/afnon-android-tv-launcher/releases/latest/download/afnon.apk) من صفحة الإصدارات، أو ابنِه من المصدر كما في قسم **Install** أعلاه. وللعودة إلى الشاشة الأصلية شغّل `tools/restore.sh` ثم أعد تشغيل

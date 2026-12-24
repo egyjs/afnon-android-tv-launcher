@@ -1228,7 +1228,9 @@ public class MainActivity extends Screen {
 
     private int currentNode() {
         View f = getCurrentFocus();
-        if (f != null && favTiles.contains(f)) return FAV;
+        // Nothing focused is no node: nodes[FAV] is never set, so the loop below would answer FAV for it.
+        if (f == null) return -1;
+        if (favTiles.contains(f)) return FAV;
         for (int i = 0; i < NODES; i++) if (nodes[i] == f) return i;
         return -1;
     }

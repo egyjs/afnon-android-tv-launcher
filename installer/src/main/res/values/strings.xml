@@ -108,6 +108,7 @@
     <string name="lang_label">Language on the TV</string>
     <string name="lang_ar">العربية</string>
     <string name="lang_en">English</string>
+    <string name="lang_id">Indonesia</string>
     <string name="lang_tv">Like the TV</string>
     <string name="adhan_label">Adhan at prayer time</string>
     <string name="remind_label">Spoken reminder before each prayer</string>
