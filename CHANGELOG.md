@@ -4,6 +4,10 @@ All notable changes to Afnon. Versions match `versionName` in `app/build.gradle`
 
 ## [Unreleased]
 
+### Fixed
+- The adhan while Afnon's screensaver shows: closing it could put the TV to sleep instead of opening the call, on TVs
+  that sleep once their idle time is over. Afnon now wakes the TV first.
+
 ## [0.11.2] - 2026-12-24
 
 ### Fixed
