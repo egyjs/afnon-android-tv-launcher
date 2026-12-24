@@ -17,6 +17,8 @@ All notable changes to Afnon. Versions match `versionName` in `app/build.gradle`
 - Arabic key hints put «OK» before what it does, as «رجوع» already was: a hint starting with Latin letters was laid out
   left to right. All apps' hold hint names OK, as in English. In Arabic lines the ° follows its number, and the room
   direction's keys use the chosen digits.
+- Today & Qibla: with the room direction set, the big number is how far to turn from the TV, as the needle and the words
+  under it already were. It stayed the bearing from north, so 157° could stand beside «القبلة أمامك».
 
 ## [0.11] - 2026-12-24
 
