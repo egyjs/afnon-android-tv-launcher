@@ -4,6 +4,8 @@ All notable changes to Afnon. Versions match `versionName` in `app/build.gradle`
 
 ## [Unreleased]
 
+## [0.11.1] - 2026-12-24
+
 ### Fixed
 - Android 8: Home and Today & Qibla crashed as they opened. They called `TextView.setLineHeight`, which is Android 9's; now
   older versions get the same line spacing another way.
@@ -449,7 +451,8 @@ First public release.
 - Screensaver, on-TV settings and remote button mapping.
 - Arabic (RTL) first, with English.
 
-[Unreleased]: https://github.com/egyjs/afnon-android-tv-launcher/compare/v0.11...HEAD
+[Unreleased]: https://github.com/egyjs/afnon-android-tv-launcher/compare/v0.11.1...HEAD
+[0.11.1]: https://github.com/egyjs/afnon-android-tv-launcher/compare/v0.11...v0.11.1
 [0.11]: https://github.com/egyjs/afnon-android-tv-launcher/compare/v0.10...v0.11
 [0.10]: https://github.com/egyjs/afnon-android-tv-launcher/compare/v0.9...v0.10
 [0.9]: https://github.com/egyjs/afnon-android-tv-launcher/compare/v0.8.2...v0.9

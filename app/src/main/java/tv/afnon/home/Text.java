@@ -311,6 +311,14 @@ class Text {
      */
     String[][] news() {
         if (ar) return new String[][] {
+            {"0.11.1",
+                "لم تعد نقاط الحروف والحركات تُقطع",
+                "رمضان: «سحور الغد» نهارًا، ووسما الإمساك والإفطار يصحّان في أول الشهر وآخره",
+                "القبلة: مع تحديد اتجاه الغرفة، الرقم هو مقدار الالتفاف من التلفاز",
+                "طريقة الحساب تذكر فقط الصلوات التي تزيد عليها دقائق",
+                "تلميحات الأزرار تبدأ بالزر، وعلامة الدرجة بعد الرقم",
+                "الوضع الليلي: الصف المحدد في مصادر الإدخال صار مقروءًا",
+                "أندرويد 8: لم تعد الرئيسية تُغلق عند فتحها"},
             {"0.11",
                 "سبعة أطقم ألوان من الإعدادات ← العرض واللغة",
                 "شاشة التوقف: آيات القرآن الكريم بترتيب المصحف أو النزول، أو آية لكل يوم",
@@ -362,6 +370,14 @@ class Text {
                 "مرجع الآية «النساء 103» بالأرقام المختارة"},
         };
         return new String[][] {
+            {"0.11.1",
+                "Arabic dots and vowel marks are no longer cut off",
+                "Ramadan: tomorrow's suhoor by day, and the right suhoor and iftar tags on the first and last days",
+                "Qibla: with the room direction set, the number is how far to turn from the TV",
+                "Calculation method names only the prayers it adds minutes to",
+                "Arabic key hints start with the key, and ° follows its number",
+                "Night mode: the focused row in Inputs can be read",
+                "Android 8: Home no longer closes as it opens"},
             {"0.11",
                 "Seven colour schemes, in Settings → Display & language",
                 "Screensaver: the Quran's verses, first to last or as revealed, or one verse a day",
