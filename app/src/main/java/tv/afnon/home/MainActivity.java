@@ -446,7 +446,7 @@ public class MainActivity extends Screen {
      * The favourites row at the design's place (520): every favourite in view, four to six tiles sharing the
      * courtyard's width. Four are the design's 248 px tiles, exactly as before; five and six are narrower, with a
      * little less padding and smaller names so they still read. Icons only (Settings → Display) has no tiles: each
-     * icon is a square of the tiles' height, spaced so that six fill the width; fewer keep that spacing.
+     * icon is a square of the tiles' height, spread evenly from edge to edge however many they are.
      */
     private void buildFavourites() {
         boolean iconsOnly = Prefs.favIconsOnly(this);
@@ -455,7 +455,7 @@ public class MainActivity extends Screen {
         float w = (Tokens.COURT_W - (count - 1) * gap) / count;
         if (iconsOnly) {
             w = h;
-            gap = (Tokens.COURT_W - Apps.FAVOURITES_MAX * w) / (Apps.FAVOURITES_MAX - 1);
+            gap = (Tokens.COURT_W - count * w) / (count - 1);
         }
         favTiles.clear();
         favNames.clear();
@@ -474,9 +474,11 @@ public class MainActivity extends Screen {
     private FocusTile favouriteTile(String pkg, boolean iconsOnly, int count) {
         FocusTile b = new FocusTile(this, Tokens.RADIUS_TILE);
         ImageView icon = new ImageView(this);
-        if (!icons.containsKey(pkg)) icons.put(pkg, Apps.icon(this, pkg));
-        Drawable drawable = iconsOnly ? Apps.largeIcon(this, pkg) : null;
-        Apps.showIcon(icon, drawable != null ? drawable : icons.get(pkg));
+        if (!icons.containsKey(pkg)) {
+            Drawable large = iconsOnly ? Apps.largeIcon(this, pkg) : null;
+            icons.put(pkg, large != null ? large : Apps.icon(this, pkg));
+        }
+        Apps.showIcon(icon, icons.get(pkg));
         String name = appName(pkg);
         // TalkBack reads this in both modes; as icons only it is the tile's only name.
         b.setContentDescription(name);
@@ -1231,9 +1233,10 @@ public class MainActivity extends Screen {
                 // The way back up from each header button lands on the tile it came down to.
                 else if (up) to = i == last ? SETTINGS : i == last - 1 ? WIFI : RADIO;
                 // Down to the More tile below: four skip the middle as before, five keep to their own side of
-                // it, six (and icons only, spaced as six) sit straight over the six below.
-                else if (n == 6 || Prefs.favIconsOnly(this)) to = M0 + i;
-                else to = M0 + (n == 4 ? new int[] {0, 1, 3, 4} : new int[] {0, 1, 3, 4, 5})[i];
+                // it, six sit straight over the six below. Four as icons only reach both edges, so the last is
+                // over All apps.
+                else to = M0 + (n == 4 ? (Prefs.favIconsOnly(this) ? new int[] {0, 2, 3, 5} : new int[] {0, 1, 3, 4})
+                    : n == 5 ? new int[] {0, 1, 3, 4, 5} : new int[] {0, 1, 2, 3, 4, 5})[i];
                 break;
             }
             default: {
