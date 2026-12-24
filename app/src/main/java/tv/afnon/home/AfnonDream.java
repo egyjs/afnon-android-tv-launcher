@@ -43,6 +43,8 @@ public class AfnonDream extends DreamService {
 
     /** True while the screensaver is showing; the reminders wait for it, and it steps aside for the call. */
     static boolean running;
+    /** Test only (`--es test saver`): when the screensaver acts as if a prayer's time has begun; 0 for never. */
+    static long testCallAt;
 
     private final Handler tick = new Handler(Looper.getMainLooper());
     private final Random random = new Random();
@@ -395,7 +397,13 @@ public class AfnonDream extends DreamService {
     private void render() {
         Date now = new Date();
         // The call to prayer: wake the TV out of the screensaver so the call screen can open over what was on.
-        if (day != null && Reminders.dueCall(this, day, now) >= 0) {
+        long sinceTest = now.getTime() - testCallAt;
+        boolean test = sinceTest >= 0 && sinceTest < Reminders.CALL_WINDOW_MS;
+        if (test) {
+            testCallAt = 0;
+            if (RemoteKeys.watch != null) RemoteKeys.watch.test("call", 8000);
+        }
+        if (test || day != null && Reminders.dueCall(this, day, now) >= 0) {
             running = false;
             // A screensaver that ends by itself doesn't count as use: past the TV's idle time, Android would go straight
             // to sleep (and turn the TV off over HDMI-CEC) instead of back to what was on.
