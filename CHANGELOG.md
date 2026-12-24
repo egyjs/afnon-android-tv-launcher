@@ -19,6 +19,8 @@ All notable changes to Afnon. Versions match `versionName` in `app/build.gradle`
   direction's keys use the chosen digits.
 - Today & Qibla: with the room direction set, the big number is how far to turn from the TV, as the needle and the words
   under it already were. It stayed the bearing from north, so 157° could stand beside «القبلة أمامك».
+- Arabic: the dots of a final «ي» and marks above a letter are no longer cut («الوضع الليلي» read «الليلى»). A single line's box
+  stopped at the font's own height, and Arabic draws past it. Nothing moves.
 
 ## [0.11] - 2026-12-24
 

@@ -310,7 +310,7 @@ abstract class Screen extends Activity {
             countHead = head;
             android.graphics.Paint p = archCount.getPaint();
             float w = p.measureText(head) + p.measureText(t.d("0123456789")) / 5;
-            archCount.setPadding(Math.max(0, Math.round((Ui.px(ARCH_INFO_W) - w) / 2)), 0, 0, 0);
+            archCount.setPadding(Math.max(0, Math.round((Ui.px(ARCH_INFO_W) - w) / 2)), archCount.getPaddingTop(), 0, archCount.getPaddingBottom());
         }
         boolean approaching = left <= Tokens.APPROACH_MIN * 60L;
         arch.setState(approaching ? ArchView.APPROACHING : (archFocused ? ArchView.FOCUSED : ArchView.REST));
@@ -478,11 +478,22 @@ abstract class Screen extends Activity {
         int half = Math.round((v.getTextSize() * lh - (fm.descent - fm.ascent)) / 2);
         ViewGroup.MarginLayoutParams lp = (ViewGroup.MarginLayoutParams) v.getLayoutParams();
         Object base = v.getTag();
-        int[] b = base instanceof int[] ? (int[]) base : new int[] {lp.topMargin, lp.bottomMargin};
+        int[] b = base instanceof int[] ? (int[]) base : new int[] {lp.topMargin, lp.bottomMargin, v.getPaddingBottom(), v.getPaddingTop()};
         v.setTag(b);
-        lp.topMargin = b[0] + half;
-        lp.bottomMargin = b[1] + half;
+        // A TextView clips at its own box. Arabic tails (the dots of a final ya) hang below the font's descent and marks
+        // (a damma on a shadda) stand above its ascent: room for both inside the box, taken back by the margins, so
+        // nothing moves.
+        int tail = tailRoom(v);
+        v.setPadding(v.getPaddingLeft(), b[3] + tail, v.getPaddingRight(), b[2] + tail);
+        lp.topMargin = b[0] + half - tail;
+        lp.bottomMargin = b[1] + half - tail;
         v.setLayoutParams(lp);
+    }
+
+    /** Only in a column: centred in a row, the negative margin would move the text. */
+    private static int tailRoom(TextView v) {
+        boolean column = v.getParent() instanceof LinearLayout && ((LinearLayout) v.getParent()).getOrientation() == LinearLayout.VERTICAL;
+        return column && v.getBackground() == null ? Math.round(v.getTextSize() * 0.3f) : 0;
     }
 
     /** English caps labels get 0.2em tracking; Arabic is never letter-spaced. */
