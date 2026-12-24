@@ -305,6 +305,13 @@ class Text {
      */
     String[][] news() {
         if (ar) return new String[][] {
+            {"0.11",
+                "سبعة أطقم ألوان من الإعدادات ← العرض واللغة",
+                "شاشة التوقف: آيات القرآن الكريم بترتيب المصحف أو النزول، أو آية لكل يوم",
+                "حتى ستة تطبيقات في المفضلة، ويمكن عرضها أيقونات فقط",
+                "اللغة الإندونيسية",
+                "الإنجليزية بالتهجئة الأمريكية لمدن الولايات المتحدة",
+                "تطبيقات المفضلة غير المثبتة مؤقتًا لم تعد تُنسى"},
             {"0.10",
                 "كل التطبيقات: اضغط مطولًا على تطبيق ثبّته واختر إلغاء التثبيت"},
             {"0.9",
@@ -349,6 +356,13 @@ class Text {
                 "مرجع الآية «النساء 103» بالأرقام المختارة"},
         };
         return new String[][] {
+            {"0.11",
+                "Seven colour schemes, in Settings → Display & language",
+                "Screensaver: the Quran's verses, first to last or as revealed, or one verse a day",
+                "Up to six favourite apps, which can show as icons only",
+                "Bahasa Indonesia",
+                "American English for cities in the United States",
+                "Favourite apps that are not installed for a while are no longer forgotten"},
             {"0.10",
                 "All apps: hold OK on an app you installed and choose Uninstall"},
             {"0.9",

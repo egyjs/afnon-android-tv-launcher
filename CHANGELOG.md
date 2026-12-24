@@ -4,6 +4,8 @@ All notable changes to Afnon. Versions match `versionName` in `app/build.gradle`
 
 ## [Unreleased]
 
+## [0.11] - 2026-12-24
+
 ### Added
 - Settings → Display → **Colours**: lapis (as before, the default), emerald, deep emerald, turquoise, burgundy,
   plum or kiswa black on every screen, each with a sample of its colours in the list. Only the ground, surfaces
@@ -429,7 +431,8 @@ First public release.
 - Screensaver, on-TV settings and remote button mapping.
 - Arabic (RTL) first, with English.
 
-[Unreleased]: https://github.com/egyjs/afnon-android-tv-launcher/compare/v0.10...HEAD
+[Unreleased]: https://github.com/egyjs/afnon-android-tv-launcher/compare/v0.11...HEAD
+[0.11]: https://github.com/egyjs/afnon-android-tv-launcher/compare/v0.10...v0.11
 [0.10]: https://github.com/egyjs/afnon-android-tv-launcher/compare/v0.9...v0.10
 [0.9]: https://github.com/egyjs/afnon-android-tv-launcher/compare/v0.8.2...v0.9
 [0.8.2]: https://github.com/egyjs/afnon-android-tv-launcher/compare/v0.8.1...v0.8.2
