@@ -107,7 +107,7 @@ export function makeText(lang: Lang, eastern = lang === 'ar') {
         ? ['أمامك', 'أمامك إلى اليمين', 'على يمينك', 'خلفك إلى اليمين', 'خلفك', 'خلفك إلى اليسار', 'على يسارك', 'أمامك إلى اليسار']
         : ['ahead of you', 'ahead, to your right', 'to your right', 'behind, to your right', 'behind you',
            'behind, to your left', 'to your left', 'ahead, to your left'])[sector(clockwise)],
-    bearingLabel: (deg: number) => d(octant(deg) + ' · ' + deg + '°'),
+    bearingLabel: (deg: number) => d(octant(deg) + ' · \u2066' + deg + '°\u2069'),
     /** A time's adjustment between its − and + buttons: "+2", "0", "-3"; LTR-embedded so the sign leads in Arabic. */
     minutesSigned: (n: number) => '‪' + d(n > 0 ? '+' + n : String(n)) + '‬',
     /** Under each time's name in Adjust the times: what it is with the adjustment (Fajr is tomorrow's after Isha). */

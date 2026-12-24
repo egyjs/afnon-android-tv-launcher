@@ -14,6 +14,9 @@ All notable changes to Afnon. Versions match `versionName` in `app/build.gradle`
 - Ramadan on Home: by day the arch says the suhoor it shows is tomorrow's, and shows none on the last day (it named a
   suhoor for Eid's morning). A Ramadan Friday keeps «سورة الكهف اليوم» until Maghrib. The Maghrib that begins the first
   night is no longer tagged «الإفطار», and the last day's keeps its tag in the evening.
+- Arabic key hints put «OK» before what it does, as «رجوع» already was: a hint starting with Latin letters was laid out
+  left to right. All apps' hold hint names OK, as in English. In Arabic lines the ° follows its number, and the room
+  direction's keys use the chosen digits.
 
 ## [0.11] - 2026-12-24
 

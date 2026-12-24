@@ -144,6 +144,7 @@ public class AllAppsActivity extends Screen {
         for (int i = 0; i < h.size(); i++) {
             TextView k = text(ui400, 22, Tokens.MIST_400);
             k.setText(h.get(i));
+            k.setTextDirection(rtl ? View.TEXT_DIRECTION_RTL : View.TEXT_DIRECTION_LTR);
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-2, -2);
             if (i > 0) lp.setMarginStart(Ui.ipx(36));
             keys.addView(k, lp);
