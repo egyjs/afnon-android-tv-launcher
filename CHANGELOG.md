@@ -11,6 +11,9 @@ All notable changes to Afnon. Versions match `versionName` in `app/build.gradle`
   line said Dhuhr, Asr and Maghrib. The times themselves were right.
 - Inputs in night mode: the focused row's words and dot take the focus colour (`focus.text`), not lapis, which is nearly
   black on night mode's focus fill (1.5:1, now 6.5:1). By day nothing changes.
+- Ramadan on Home: by day the arch says the suhoor it shows is tomorrow's, and shows none on the last day (it named a
+  suhoor for Eid's morning). A Ramadan Friday keeps «سورة الكهف اليوم» until Maghrib. The Maghrib that begins the first
+  night is no longer tagged «الإفطار», and the last day's keeps its tag in the evening.
 
 ## [0.11] - 2026-12-24
 
