@@ -49,6 +49,8 @@ function javaLine(t) {
       return `static final float ${constName(t)} = ${parseFloat(v)}f;`;
     case 'number':
       return `static final float ${constName(t)} = ${v}f;`;
+    case 'sizes':
+      return `static final float[] ${constName(t)} = {${v.map((n) => `${n}f`).join(', ')}};`;
     case 'duration': {
       const ms = durationMs(v);
       if (ext(t).unit === 'min') return `static final int ${constName(t)} = ${ms / 60000};`;

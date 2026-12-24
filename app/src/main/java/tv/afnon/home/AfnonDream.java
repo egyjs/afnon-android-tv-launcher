@@ -64,12 +64,6 @@ public class AfnonDream extends DreamService {
 
     /** The widest a verse gets, and the tallest: the safe area's height. Longer verses take smaller steps to fit. */
     private static final float VERSE_W = 1480, VERSE_H = 1080 - 2 * 56;
-    /** Arabic and translation sizes, largest first; the longest ayah (2:282) needs the last. */
-    private static final float[] ARABIC = {76, 68, 60, 54, 48, 43, 39, 35, 31}, ENGLISH = {34, 32, 30, 28, 26, 25, 24, 22, 20};
-    /** A verse stays for a reading time: this long to begin with, and this much for each word, within these ends. */
-    private static final long READ_START_MS = 6_000, READ_ARABIC_MS = 500, READ_ENGLISH_MS = 350, READ_MIN_MS = 20_000,
-        READ_MAX_MS = 120_000;
-
     /** The verse of the day moves about, so it leaves at least this much of the height free, if its text can. */
     private static final float DAILY_ROOM = 160;
 
@@ -193,13 +187,13 @@ public class AfnonDream extends DreamService {
         col.setOrientation(LinearLayout.VERTICAL);
         col.setGravity(Gravity.CENTER_HORIZONTAL);
         basmala = text(amiri, 40, dim);
-        arabic = text(amiri, ARABIC[0], gold);
+        arabic = text(amiri, Tokens.VERSE_ARABIC_SIZES[0], gold);
         for (TextView v : new TextView[] {basmala, arabic}) {
             v.setTextDirection(View.TEXT_DIRECTION_RTL);
             v.setTextLocale(new java.util.Locale("ar"));
             v.setIncludeFontPadding(false);   // quranSize leaves its own room
         }
-        translation = text(ui, ENGLISH[0], ink);
+        translation = text(ui, Tokens.VERSE_ENGLISH_SIZES[0], ink);
         // The width showVerse measures with, or the layout would wrap the text at the screen's.
         // Lines of even length, so no word is left alone on the last.
         for (TextView v : new TextView[] {basmala, arabic, translation}) {
@@ -279,10 +273,10 @@ public class AfnonDream extends DreamService {
 
         int w = View.MeasureSpec.makeMeasureSpec(Ui.ipx(VERSE_W), View.MeasureSpec.AT_MOST);
         int any = View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED);
-        for (int i = 0; i < ARABIC.length; i++) {
-            quranSize(arabic, ARABIC[i]);
-            quranSize(basmala, ARABIC[i] * 0.55f);
-            translation.setTextSize(TypedValue.COMPLEX_UNIT_PX, Ui.px(ENGLISH[i]));
+        for (int i = 0; i < Tokens.VERSE_ARABIC_SIZES.length; i++) {
+            quranSize(arabic, Tokens.VERSE_ARABIC_SIZES[i]);
+            quranSize(basmala, Tokens.VERSE_ARABIC_SIZES[i] * 0.55f);
+            translation.setTextSize(TypedValue.COMPLEX_UNIT_PX, Ui.px(Tokens.VERSE_ENGLISH_SIZES[i]));
             group.measure(w, any);
             if (group.getMeasuredHeight() <= Ui.ipx(daily ? VERSE_H - DAILY_ROOM : VERSE_H)) break;
         }
@@ -290,9 +284,12 @@ public class AfnonDream extends DreamService {
         float vw = group.getMeasuredWidth() / Ui.scale, vh = group.getMeasuredHeight() / Ui.scale;
         place(96 + random.nextFloat() * Math.max(0, 1920 - 2 * 96 - vw), 56 + random.nextFloat() * Math.max(0, 1080 - 2 * 56 - vh));
 
-        long read = READ_START_MS + READ_ARABIC_MS * words(v.arabic) + READ_ENGLISH_MS * words(v.translation);
+        // A verse stays for a reading time: this long to begin with, and this much for each word, within these ends
+        // (tokens.json, verse).
+        long read = Tokens.VERSE_READ_START_MS + Tokens.VERSE_READ_ARABIC_WORD_MS * words(v.arabic)
+            + Tokens.VERSE_READ_ENGLISH_WORD_MS * words(v.translation);
         // The verse of the day comes up again at another spot, as often as the prayer's arch moves.
-        verseFor = daily ? DRIFT_MS : Math.max(READ_MIN_MS, Math.min(READ_MAX_MS, read));
+        verseFor = daily ? DRIFT_MS : Math.max(Tokens.VERSE_READ_MIN_MS, Math.min(Tokens.VERSE_READ_MAX_MS, read));
         verseAt = SystemClock.elapsedRealtime();
     }
 

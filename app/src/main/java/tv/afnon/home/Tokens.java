@@ -268,6 +268,20 @@ final class Tokens {
     static final long MOTION_CALL_AUTO_DISMISS_MS = 600000;
     /** motion.call-silent-dismiss: The call screen set to close when the adhan ends, with no adhan playing */
     static final long MOTION_CALL_SILENT_DISMISS_MS = 60000;
+    /** verse.arabic-sizes: px, largest first; the longest ayah (2:282) needs the last */
+    static final float[] VERSE_ARABIC_SIZES = {76f, 68f, 60f, 54f, 48f, 43f, 39f, 35f, 31f};
+    /** verse.english-sizes: px, the translation's, in step with arabic-sizes */
+    static final float[] VERSE_ENGLISH_SIZES = {34f, 32f, 30f, 28f, 26f, 25f, 24f, 22f, 20f};
+    /** verse.read-start: A verse stays for a reading time: this long to begin with */
+    static final long VERSE_READ_START_MS = 6000;
+    /** verse.read-arabic-word */
+    static final long VERSE_READ_ARABIC_WORD_MS = 500;
+    /** verse.read-english-word */
+    static final long VERSE_READ_ENGLISH_WORD_MS = 350;
+    /** verse.read-min */
+    static final long VERSE_READ_MIN_MS = 20000;
+    /** verse.read-max */
+    static final long VERSE_READ_MAX_MS = 120000;
     /** timing.approach: Before a prayer, the arch switches to its approaching outline */
     static final int APPROACH_MIN = 15;
 

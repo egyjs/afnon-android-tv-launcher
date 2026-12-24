@@ -147,7 +147,10 @@ final class Apps {
         return c.getSharedPreferences("afnon", Context.MODE_PRIVATE);
     }
 
-    /** At most {@link #FAVOURITES_MAX}, in Home order. Uninstalled ones are kept, so a reinstall brings them back. */
+    /**
+     * The saved favourites, in Home order. Uninstalled ones are kept, so a reinstall brings them back; with those
+     * there may be more than the {@link #FAVOURITES_MAX} Home shows.
+     */
     static List<String> favourites(Context c) {
         String s = prefs(c).getString("favourites", null);
         if (s == null) return new ArrayList<>(Arrays.asList(DEFAULT_FAVOURITES));
@@ -169,8 +172,21 @@ final class Apps {
         return out;
     }
 
-    static void saveFavourites(Context c, List<String> favs) {
-        prefs(c).edit().putString("favourites", TextUtils.join(",", favs)).apply();
+    /**
+     * Saves Home's row as someone arranged it. A saved app that isn't installed just now was never on the row for
+     * them to remove, so it keeps its place and comes back with a reinstall.
+     */
+    static void saveFavourites(Context c, List<String> shown) {
+        List<String> out = new ArrayList<>(shown);
+        // The defaults are not anyone's choice: only what was saved is kept.
+        if (prefs(c).contains("favourites")) {
+            List<String> installed = installed(c), saved = favourites(c);
+            for (int i = 0; i < saved.size(); i++) {
+                String p = saved.get(i);
+                if (!installed.contains(p) && !out.contains(p)) out.add(Math.min(i, out.size()), p);
+            }
+        }
+        prefs(c).edit().putString("favourites", TextUtils.join(",", out)).apply();
     }
 
     // ---------------------------------------------------------------- one app

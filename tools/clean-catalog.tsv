@@ -1108,9 +1108,7 @@ com.aml.dial	1	0	apps	YouTube DIAL (cast) server
 com.analiti.fastest.android	1	0	background	analiti speed test
 com.android.calendar	1	1	apps	AOSP calendar
 com.android.calllogbackup	1	0	background	
-com.android.captiveportallogin	1	0	background	hotel/captive-portal Wi-Fi sign-in; keep it on if you use one
 com.android.carrierconfig	1	0	background	
-com.android.certinstaller	1	0	background	installs user certificates for Wi-Fi/VPN; unused here
 com.android.contacts	1	1	apps	AOSP contacts
 com.android.core.process	1	0	background	
 com.android.hotwordenrollment.okgoogle	1	0	apps	
@@ -1123,7 +1121,6 @@ com.android.nfc	1	0	background
 com.android.protips	1	0	background	
 com.android.safetyregulatoryinfo	1	0	background	
 com.android.virtualmachine.res	1	0	background	
-com.android.vpndialogs	1	0	background	
 com.android.wallpaperpicker	1	0	background	AOSP wallpaper picker
 com.android.ytb	1	0	background	
 com.antena3.atresplayer.tv	1	0	apps	

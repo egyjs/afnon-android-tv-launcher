@@ -43,7 +43,7 @@ const m = screensaverModel(ctx);
   import { saverOf } from '../lib/data';
   import { makeText, type Lang } from '../lib/text';
   import mushaf from '../data/mushaf.json';
-  import { DRIFT_MS, screensaverModel } from './screensaver';
+  import { DRIFT_MS, VERSE, screensaverModel } from './screensaver';
 
   const stage = document.querySelector<HTMLElement>('.tv')!;
   if (stage.dataset.screen === 'screensaver') {
@@ -95,17 +95,16 @@ const m = screensaverModel(ctx);
         quran(arabic, v.arabic);
         set(english, lang === 'en' ? v.translation : null);
         ref.textContent = t.verseRef(v.surah, v.ayah);
-        const [AR, EN] = [[76, 68, 60, 54, 48, 43, 39, 35, 31], [34, 32, 30, 28, 26, 25, 24, 22, 20]];
-        for (let i = 0; i < AR.length; i++) {
-          box.style.setProperty('--ar', `${AR[i]}px`);
-          box.style.setProperty('--en', `${EN[i]}px`);
+        for (let i = 0; i < VERSE.arabic.length; i++) {
+          box.style.setProperty('--ar', `${VERSE.arabic[i]}px`);
+          box.style.setProperty('--en', `${VERSE.english[i]}px`);
           if (box.offsetHeight <= (daily ? 968 - 160 : 968)) break;
         }
         const x = 96 + Math.random() * Math.max(0, 1728 - box.offsetWidth), y = 56 + Math.random() * Math.max(0, 968 - box.offsetHeight);
         box.style.transform = `translate(${x}px, ${y}px)`;
         if (daily) return DRIFT_MS;
-        const read = 6000 + 500 * words(v.arabic) + 350 * (lang === 'en' ? words(v.translation) : 0);
-        return Math.max(20_000, Math.min(120_000, read));
+        const read = VERSE.start + VERSE.arabicWord * words(v.arabic) + VERSE.englishWord * (lang === 'en' ? words(v.translation) : 0);
+        return Math.max(VERSE.min, Math.min(VERSE.max, read));
       };
       let i = 0;
       const next = (first = false) => {

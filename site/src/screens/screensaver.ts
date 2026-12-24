@@ -10,6 +10,14 @@ const ms = (v: string) => { const m = /^([\d.]+)(ms|s|min)$/.exec(v)!; return Nu
 /** motion.screensaver-drift-interval: the group moves this often. */
 export const DRIFT_MS = ms(tokens.motion['screensaver-drift-interval'].$value);
 
+/** tokens.json's verse: the sizes a verse steps down through, and its reading time (AfnonDream). */
+const v = tokens.verse;
+export const VERSE = {
+  arabic: v['arabic-sizes'].$value, english: v['english-sizes'].$value,
+  start: ms(v['read-start'].$value), arabicWord: ms(v['read-arabic-word'].$value),
+  englishWord: ms(v['read-english-word'].$value), min: ms(v['read-min'].$value), max: ms(v['read-max'].$value),
+};
+
 export function screensaverModel(c: Ctx): Model {
   const { t, day, now, h24 } = c;
   const secs = secondsUntil(day.nextTime, now);
