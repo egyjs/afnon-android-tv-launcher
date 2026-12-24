@@ -33,18 +33,19 @@ import java.util.List;
  * content query --uri content://tv.afnon.home.setup/info     {"version","api","city","locale","adhan",...}
  * content query --uri content://tv.afnon.home.setup/cities   [{"id","ar","en","countryAr","countryEn","region"}]
  * content query --uri content://tv.afnon.home.setup/regions  [{"ar","en"}]
- * content query --uri content://tv.afnon.home.setup/apps     [{"p","ar","en","fav"}]   fav: slot 0-3, or -1
+ * content query --uri content://tv.afnon.home.setup/apps     [{"p","ar","en","fav"}]   fav: slot 0-5 (0-3 before API 2), or -1
  * content query --uri content://tv.afnon.home.setup/keys     [{"key","p"}]
  * content read  --uri content://tv.afnon.home.setup/icon/&lt;package&gt;   a 96 px PNG
  * content insert --uri content://tv.afnon.home.setup/settings --bind name:s:&lt;name&gt; --bind value:s:&lt;value&gt;
- *     city (an id from cities) · locale (ar|en|system) · favourites (packages, comma-separated, at most 4) ·
+ *     city (an id from cities) · locale (ar|en|id|system; id since API 2) ·
+ *     favourites (packages, comma-separated, at most 6; at most 4 before API 2) ·
  *     keys (KEY=package pairs, comma-separated; KEY is a keycode name or number) · adhan · remind_voice ·
  *     announce (on|off)
  * </pre>
  * Each query is one row with one column, "json". Bump {@link #API} when the contract changes; never break it.
  */
 public final class SetupProvider extends ContentProvider {
-    static final int API = 1;
+    static final int API = 2;
     private static final int ICON_PX = 96;
 
     @Override
@@ -136,11 +137,11 @@ public final class SetupProvider extends ContentProvider {
                 for (int i = 0; i < Prefs.CITIES.length; i++) if (Prefs.CITIES[i].id.equals(value)) Prefs.setCity(c, i);
                 break;
             case "locale":
-                if (Arrays.asList("ar", "en", "system").contains(value)) Prefs.of(c).edit().putString("locale", value).apply();
+                if (Arrays.asList("ar", "en", "id", "system").contains(value)) Prefs.of(c).edit().putString("locale", value).apply();
                 break;
             case "favourites": {
                 List<String> favs = new ArrayList<>();
-                for (String p : value.split(",")) if (!p.trim().isEmpty() && favs.size() < Apps.FAVOURITE_SLOTS) favs.add(p.trim());
+                for (String p : value.split(",")) if (!p.trim().isEmpty() && favs.size() < Apps.FAVOURITES_MAX) favs.add(p.trim());
                 Apps.saveFavourites(c, favs);
                 break;
             }

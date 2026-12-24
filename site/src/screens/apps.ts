@@ -24,10 +24,12 @@ export const APPS: { ar: string; en: string; icon: AppIcon }[] = [
   { ar: 'البودكاست', en: 'Podcasts', icon: 'radio' },
 ];
 export const FAVS = 4;
+/** Apps.FAVOURITE_SLOTS and Apps.FAVOURITES_MAX: Home's row is never shorter, and can hold this many. */
+export const FAV_SLOTS = 4, FAV_MAX = 6;
 
 /** Text.favNote: "In favourites · position 2". */
 export function favNote(t: Text, position: number) {
-  const ord = ['الأول', 'الثاني', 'الثالث', 'الرابع'];
+  const ord = ['الأول', 'الثاني', 'الثالث', 'الرابع', 'الخامس', 'السادس'];
   return t.ar ? 'في المفضلة · ' + ord[position - 1] : t.d('In favourites · position ' + position);
 }
 

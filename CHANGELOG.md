@@ -4,6 +4,100 @@ All notable changes to Afnon. Versions match `versionName` in `app/build.gradle`
 
 ## [Unreleased]
 
+## [0.11.1] - 2026-12-24
+
+### Fixed
+- Android 8: Home and Today & Qibla crashed as they opened. They called `TextView.setLineHeight`, which is Android 9's; now
+  older versions get the same line spacing another way.
+- Settings → Calculation method names only the prayers a method adds minutes to. Most add one to Dhuhr alone, but the
+  line said Dhuhr, Asr and Maghrib. The times themselves were right.
+- Inputs in night mode: the focused row's words and dot take the focus colour (`focus.text`), not lapis, which is nearly
+  black on night mode's focus fill (1.5:1, now 6.5:1). By day nothing changes.
+- Ramadan on Home: by day the arch says the suhoor it shows is tomorrow's, and shows none on the last day (it named a
+  suhoor for Eid's morning). A Ramadan Friday keeps «سورة الكهف اليوم» until Maghrib. The Maghrib that begins the first
+  night is no longer tagged «الإفطار», and the last day's keeps its tag in the evening.
+- Arabic key hints put «OK» before what it does, as «رجوع» already was: a hint starting with Latin letters was laid out
+  left to right. All apps' hold hint names OK, as in English. In Arabic lines the ° follows its number, and the room
+  direction's keys use the chosen digits.
+- Today & Qibla: with the room direction set, the big number is how far to turn from the TV, as the needle and the words
+  under it already were. It stayed the bearing from north, so 157° could stand beside «القبلة أمامك».
+- Arabic: the dots of a final «ي» and marks above a letter are no longer cut («الوضع الليلي» read «الليلى»). A single line's box
+  stopped at the font's own height, and Arabic draws past it. Nothing moves.
+
+## [0.11] - 2026-12-24
+
+### Added
+- Settings → Display → **Colours**: lapis (as before, the default), emerald, deep emerald, turquoise, burgundy,
+  plum or kiswa black on every screen, each with a sample of its colours in the list. Only the ground, surfaces
+  and grey-blue text change; gold, plaster text and the calligraphy stay. Each keeps the lightness of the lapis
+  colour it replaces, so text keeps its contrast, and the star lattice is a little stronger where gold shows less
+  on the ground, so it stands out as on lapis. Night mode keeps its own palette over any of them. The web preview
+  has the same row.
+- `afnon-mihrab/tokens.themes.json`: the schemes, as overrides of `tokens.json` like `tokens.night.json`.
+  `npm run tokens` puts each into `Tokens.java` (`Tokens.use(theme, night)`, `Tokens.THEMES`) and the site's
+  CSS (`.tv[data-theme]`).
+- American English when the city in Location is in the United States: favorites and colors, and dates as
+  "December 21, 2026". Elsewhere English stays British, as before. Settings switches as soon as the city changes.
+- Settings → Display → **Screensaver**: the Quran's verses instead of the next prayer (which stays the default),
+  one after another from the first surah to the last or in the order of revelation, round to the start at the end.
+  Each order carries on from the last verse it showed, or starts from a surah picked from a list. Each verse is in
+  Amiri as large as fits, with its reference and, in English, the Saheeh International translation, stays as long as
+  it takes to read (20 s to 2 min) and has a spot of its own, so nothing burns in. **Time and next prayer under the
+  verse** can be turned off.
+- **Verse of the day** in the same list: one verse all day, the next one tomorrow, by the TV's date alone. It moves to
+  a new spot every minute.
+- The Quran text is Tanzil's (`assets/quran/quran-simple.txt`, CC BY 3.0, never edited), with its surah names and
+  order of revelation in `Mushaf`. The translation isn't in the source (Tanzil: non-commercial use only):
+  `tools/fetch-translation.sh` downloads it, from `install.sh` and the release steps in `gh.md`. Without it the
+  verses show in Arabic only.
+- Up to six favourites, all on Home at once. All apps' hold-OK menu has **Add to favourites** (while there are
+  fewer than six) and, on a favourite when there are more than four, **Remove from favourites**. Home's row fits
+  the number chosen: four look exactly as before, five or six share the same width with narrower tiles, and the
+  header's buttons go down to (and come back up from) the row's second, next-to-last and last tile.
+- Settings → Display: **Favourites as icons only**. Each favourite shows its icon alone, larger; the focused app's
+  name is in the key hints, and every favourite tile has the app's name for TalkBack.
+- Phone installer: **Your favourites** offers up to six on a TV with this release (four on older ones), and keeps
+  the five or six already chosen on the TV.
+- **Bahasa Indonesia.** Settings → Display & language → Language now offers Indonesia, and "TV" picks it when the
+  TV's language is Indonesian. Every screen is translated (`TextId`), with Kemenag/KBBI spelling for the prayers
+  (Subuh, Zuhur, Asar, Magrib, Isya) and the Hijri months, Indonesian dates and weekdays, and Indonesian country
+  names in Location. Surah names follow Kemenag too. What's new, radio stations, adhan voices and the screensaver's
+  verse translation stay in English. The phone installer's `SetupProvider` accepts `locale=id` (API 2).
+
+### Fixed
+- Today & Qibla: the next-prayer name and countdown in the arch, and the key hints, sit exactly where Home has
+  them, so they no longer jump when you open the screen and go back.
+- Home no longer crashes on D-pad Down when nothing has focus.
+- Arranging favourites (All apps or the phone installer) keeps the saved apps that aren't installed just now, so a
+  reinstall brings them back.
+- Phone installer: Indonesian can be chosen, on a TV whose Afnon has it.
+- The cleanup list no longer offers Android's VPN, certificate and hotel Wi-Fi sign-in packages.
+- `tools/fetch-translation.sh` leaves no half download in assets; `tools/install.sh` is executable again.
+
+### Changed
+- `SetupProvider.API` 2: `apps` rows' `fav` is 0–5 and `favourites` takes up to six packages.
+
+## [0.10] - 2026-12-11
+
+### Added
+- All apps: hold OK on an app you installed and choose **Uninstall**; Android asks to confirm. System apps
+  are not offered (for an updated one it removes the updates), nor is Afnon itself.
+
+## [0.9] - 2026-11-15
+
+### Added
+- Settings → Device → **Afnon updates**: OK checks GitHub for the latest release, and OK again downloads and
+  installs it, with the progress on the row. Android 12+ installs it without a dialog; Android 10/11 show
+  Android's confirm. Afnon contacts GitHub only when that row is pressed, never on its own (README, Privacy).
+- Setup step "Afnon can install its updates" (`appops set tv.afnon.home REQUEST_INSTALL_PACKAGES allow`), in
+  `tools/setup-steps.txt` and the phone installer's fallback. Until it has run, the row says to run setup again.
+- `docs/tested-tvs.md`: the TVs Afnon has run on (TCL, Super General, Xiaomi, a Toptech/HiSilicon set from #35,
+  and the ones a fork reported), and what works on each. README's Xiaomi note on the Input button is brought up to date.
+
+### Changed
+- Settings → Device: OK on the section now goes into its rows (TV settings, Afnon updates) instead of opening the
+  TV's settings at once.
+
 ### Fixed
 - No blue screen before Settings, Prayer day and All apps. Android showed a starting window in Theme.Afnon's ground
   (day lapis, also in night mode) while the screen drew: on the TCL 55P7K a `Splash Screen tv.afnon.home` layer
@@ -361,7 +455,11 @@ First public release.
 - Screensaver, on-TV settings and remote button mapping.
 - Arabic (RTL) first, with English.
 
-[Unreleased]: https://github.com/egyjs/afnon-android-tv-launcher/compare/v0.8.2...HEAD
+[Unreleased]: https://github.com/egyjs/afnon-android-tv-launcher/compare/v0.11.1...HEAD
+[0.11.1]: https://github.com/egyjs/afnon-android-tv-launcher/compare/v0.11...v0.11.1
+[0.11]: https://github.com/egyjs/afnon-android-tv-launcher/compare/v0.10...v0.11
+[0.10]: https://github.com/egyjs/afnon-android-tv-launcher/compare/v0.9...v0.10
+[0.9]: https://github.com/egyjs/afnon-android-tv-launcher/compare/v0.8.2...v0.9
 [0.8.2]: https://github.com/egyjs/afnon-android-tv-launcher/compare/v0.8.1...v0.8.2
 [0.8.1]: https://github.com/egyjs/afnon-android-tv-launcher/compare/v0.8...v0.8.1
 [0.8]: https://github.com/egyjs/afnon-android-tv-launcher/compare/v0.7...v0.8

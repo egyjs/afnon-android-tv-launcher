@@ -24,7 +24,11 @@ export function archModel(c: Ctx) {
   if (day.friday && day.nextIndex === DHUHR) label = t.s('jumuahLabel');
   if (day.kahf) sub2 = t.s('kahf');
   if (day.ramadan) {
-    sub2 = t.d((t.ar ? 'السحور حتى ' : 'Suhoor ends ') + clock(t, day.suhoorEnd, h24));
+    // At night, tonight's suhoor; by day Friday keeps Al-Kahf, and the suhoor is tomorrow's: none on the last day.
+    const fasting = now >= day.times[FAJR] && now < day.times[MAGHRIB];
+    const until = clock(t, day.suhoorEnd, h24);
+    if (!fasting) sub2 = t.d((t.ar ? 'السحور حتى ' : 'Suhoor ends ') + until);
+    else if (!day.kahf) sub2 = day.ramadanTomorrow ? t.d((t.ar ? 'سحور الغد حتى ' : "Tomorrow's suhoor ends ") + until) : '';
     if (day.nextIndex === MAGHRIB) {
       label = t.s('iftarIn');
       name = t.s('iftar');
@@ -45,8 +49,9 @@ export function cellsHtml(c: Ctx) {
   const names = prayerNames(c);
   return day.times.map((time, i) => {
     let tag = i === day.nowIndex ? t.s('nowTag') : i === day.nextIndex ? t.s('nextTag') : '';
-    if (day.ramadan && i === FAJR) tag = t.s('suhoorTag');
-    if (day.ramadan && i === MAGHRIB) tag = t.s('iftarTag');
+    // After Isha the Fajr shown is tomorrow's.
+    if (i === FAJR && (time > day.times[MAGHRIB] ? day.ramadanTomorrow : day.ramadanDay)) tag = t.s('suhoorTag');
+    if (day.ramadanDay && i === MAGHRIB) tag = t.s('iftarTag');
     const state = i === day.nowIndex ? 'now' : i === day.nextIndex ? 'next' : time <= now ? 'past' : 'up';
     return `<div class="cell" data-state="${state}"><span class="tag caps">${tag}</span><span class="name">${names[i]}</span><span class="time num">${clock(t, time, h24, 0.55)}</span></div>`;
   }).join('');

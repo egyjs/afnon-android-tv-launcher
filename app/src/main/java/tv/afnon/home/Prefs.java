@@ -537,7 +537,80 @@ final class Prefs {
     /** Saves night mode and switches {@link Tokens} to it; screens built from then on take the new colours. */
     static void setNight(Context c, boolean on) {
         of(c).edit().putBoolean("night", on).apply();
-        Tokens.use(on);
+        Tokens.use(theme(c), on);
+    }
+
+    /**
+     * Settings → Display → Colours: an index into {@link Tokens#THEMES} (afnon-mihrab/tokens.themes.json), saved by
+     * id so that a new scheme in the list moves none. Lapis (0) by default, and for an id no longer there.
+     */
+    static int theme(Context c) {
+        return Math.max(0, java.util.Arrays.asList(Tokens.THEMES).indexOf(of(c).getString("theme", Tokens.THEMES[0])));
+    }
+
+    /** Saves the colour scheme and switches {@link Tokens} to it, as {@link #setNight}. */
+    static void setTheme(Context c, int theme) {
+        of(c).edit().putString("theme", Tokens.THEMES[theme]).apply();
+        Tokens.use(theme, night(c));
+    }
+
+    /** The saved colour scheme and night mode, into {@link Tokens}: before anything is built in their colours. */
+    static void usePalette(Context c) {
+        Tokens.use(theme(c), night(c));
+    }
+
+    /** Settings → Display → Screensaver: the next prayer (the default), the Quran's verses in either order, or one a day. */
+    static final int SAVER_PRAYER = 0, SAVER_MUSHAF = 1, SAVER_REVELATION = 2, SAVER_DAY = 3;
+    private static final String[] SAVERS = {"prayer", "mushaf", "revelation", "day"};
+
+    static int saver(Context c) {
+        return Math.max(0, java.util.Arrays.asList(SAVERS).indexOf(of(c).getString("saver", SAVERS[0])));
+    }
+
+    static void setSaver(Context c, int saver) {
+        of(c).edit().putString("saver", SAVERS[saver]).apply();
+    }
+
+    /** With verses: a line with the time and the next prayer under them. On by default. */
+    static boolean saverTime(Context c) {
+        return of(c).getBoolean("saver_time", true);
+    }
+
+    static void setSaverTime(Context c, boolean on) {
+        of(c).edit().putBoolean("saver_time", on).apply();
+    }
+
+    /**
+     * The verse the screensaver showed last in this order (SAVER_MUSHAF or SAVER_REVELATION), {surah, ayah}: it
+     * carries on from there. Each order has its own place, and starts at its own first surah.
+     */
+    static int[] saverVerse(Context c, int saver) {
+        int first = saver == SAVER_REVELATION ? Mushaf.REVELATION[0] : 1;
+        try {
+            String[] v = of(c).getString(saverVerseKey(saver), "").split(":");
+            int surah = Integer.parseInt(v[0]), ayah = Integer.parseInt(v[1]);
+            if (surah >= 1 && surah <= Mushaf.SURAH_EN.length && ayah >= 1) return new int[] {surah, ayah};
+        } catch (RuntimeException e) {
+            // Nothing saved yet, or not a verse.
+        }
+        return new int[] {first, 1};
+    }
+
+    static void setSaverVerse(Context c, int saver, int surah, int ayah) {
+        of(c).edit().putString(saverVerseKey(saver), surah + ":" + ayah).apply();
+    }
+
+    private static String saverVerseKey(int saver) {
+        return saver == SAVER_REVELATION ? "saver_verse_revelation" : "saver_verse";
+    }
+
+    /** Home's favourites as icons only: each tile shows the icon alone, the name in the hints. Off by default. */
+    static boolean favIconsOnly(Context c) {
+        return of(c).getBoolean("fav_icons", false);
+    }
+
+    static void setFavIconsOnly(Context c, boolean on) {
+        of(c).edit().putBoolean("fav_icons", on).apply();
     }
 
     /** Everything a built screen depends on; a screen whose key changed while it was away rebuilds. */
@@ -545,6 +618,6 @@ final class Prefs {
         SharedPreferences p = of(c);
         return p.getString("locale", "") + "|" + p.getString("digits", "") + "|" + clock24(c) + "|" + cityIndex(c)
             + "|" + method(c) + "|" + madhab(c) + "|" + java.util.Arrays.toString(adjustments(c)) + "|" + hijriOffset(c)
-            + "|" + p.getInt("facing", -1) + "|" + night(c);
+            + "|" + p.getInt("facing", -1) + "|" + night(c) + "|" + theme(c) + "|" + favIconsOnly(c);
     }
 }

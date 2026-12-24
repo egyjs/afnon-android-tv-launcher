@@ -58,7 +58,8 @@ public class PrayerDayActivity extends Screen {
     @Override
     void build() {
         newRoot();
-        buildArch(500, 24, 16, Tokens.MIST_400, 0);
+        // Info column and hint line sit where Home has them, so nothing shifts when this screen opens over it.
+        buildArch(488, 24, 16, Tokens.MIST_400, 0);
 
         LinearLayout head = new LinearLayout(this);
         head.setOrientation(LinearLayout.VERTICAL);
@@ -80,7 +81,7 @@ public class PrayerDayActivity extends Screen {
 
         hints = new LinearLayout(this);
         hints.setOrientation(LinearLayout.HORIZONTAL);
-        place(hints, Tokens.COURT_X, 976, ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        place(hints, Tokens.COURT_X, 962, ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
 
         setContentView(root);
         lastMinute = -1;
@@ -199,7 +200,7 @@ public class PrayerDayActivity extends Screen {
         lineHeight(degrees, 1f);
         lineHeight(direction, 1.3f);
         qiblaHint.setIncludeFontPadding(false);
-        qiblaHint.setLineHeight(Ui.ipx(20 * 1.4f));
+        lineHeightPx(qiblaHint, Ui.ipx(20 * 1.4f));
         panel.setClipChildren(false);
         place(panel, 1424, 236, 400, 698);
 
@@ -243,7 +244,7 @@ public class PrayerDayActivity extends Screen {
         title.setText(t.roomTitle());
         TextView tip = text(ui400, 26, Tokens.PLASTER_100);
         tip.setText(t.roomTip());
-        tip.setLineHeight(Ui.ipx(26 * 1.6f));
+        lineHeightPx(tip, Ui.ipx(26 * 1.6f));
 
         LinearLayout body = new LinearLayout(this);
         body.setGravity(Gravity.CENTER_VERTICAL);
@@ -352,13 +353,13 @@ public class PrayerDayActivity extends Screen {
             paintRow(i);
         }
 
-        degrees.setText(t.d(Math.round(day.qibla) + "°"));
         int facing = facing();
         roomLabel.setText(t.roomButton(facing >= 0));
         if (facing < 0) {
             // Room direction unknown: north-up, as in the design.
             dial.setNorth(Double.NaN);
             dial.setBearing(day.qibla);
+            degrees.setText(t.d(Math.round(day.qibla) + "°"));
             northLabel.setText(t.north());
             direction.setText(t.qiblaDirection(day.qibla));
             qiblaHint.setText(t.qiblaHint());
@@ -367,6 +368,8 @@ public class PrayerDayActivity extends Screen {
             double relative = ((day.qibla - facing) % 360 + 360) % 360;
             dial.setNorth((360 - facing) % 360);
             dial.setBearing(relative);
+            // How far to turn from the TV, as the needle and the words say; not the compass bearing.
+            degrees.setText(t.d(Math.round(Math.min(relative, 360 - relative)) + "°"));
             northLabel.setText(t.tvMarker());
             direction.setText(t.qiblaRelative(relative));
             qiblaHint.setText(t.facingLine(facing));

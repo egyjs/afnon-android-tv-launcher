@@ -34,7 +34,7 @@ const dial = (needle: string, north: string, a: Record<string, Record<string, st
     <circle cx="180" cy="180" r="10" fill="var(--color-plaster-100)"/>
   </svg>`;
 ---
-<Arch ctx={ctx} infoTop={500} subSize={24} subGap={16} sub2Color="var(--color-mist-400)" sub2Gap={0} model={archM} />
+<Arch ctx={ctx} infoTop={488} subSize={24} subGap={16} sub2Color="var(--color-mist-400)" sub2Gap={0} model={archM} />
 
 <div class="head">
   <h2 class="title display-bold">{t.s('dayTitle')}</h2>
@@ -68,7 +68,7 @@ const dial = (needle: string, north: string, a: Record<string, Record<string, st
   <span data-k="roomLabel" set:html={m.html.roomLabel} />
 </button>
 
-<div class="hints" style="top:976px" data-hints-out></div>
+<div class="hints" data-hints-out></div>
 
 <!-- Room direction picker: ◀▶ 5°, ▲▼ 45°, OK saves, Back cancels. -->
 <div class="picker" data-picker hidden tabindex="-1" role="dialog" aria-label={t.s('roomTitle')}>

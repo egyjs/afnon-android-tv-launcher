@@ -6,7 +6,7 @@
 
 <p dir="rtl"><b>أفنون: شاشة رئيسية لتلفاز أندرويد، تدور حول يوم الصلاة: المواقيت والقبلة والأذان وإذاعة القرآن الكريم.</b></p>
 
-Arabic first (RTL) and English · Offline prayer times for 245 cities · 16 adhan voices · Qibla · 19 Quran radio stations and reciters
+Arabic first (RTL), English and Indonesian · Offline prayer times for 245 cities · 16 adhan voices · Qibla · 19 Quran radio stations and reciters
 
 **[⬇ Download the APK](https://github.com/egyjs/afnon-android-tv-launcher/releases/latest/download/afnon.apk)** · [Releases](https://github.com/egyjs/afnon-android-tv-launcher/releases) · **[Try it in your browser](https://egyjs.github.io/afnon-android-tv-launcher/)**
 
@@ -22,7 +22,7 @@ Afnon replaces the stock launcher on an Android TV with one quiet screen. The ne
 countdown sit inside a mihrab arch. The day's six times run across the top, your favourite apps sit
 below, and the call to prayer comes to the TV by itself. Built and tested on a **TCL 55P7K (Google
 TV, Android 12)**, driven only by the remote's D-pad, and also run on a Super General (CVTE) and a Xiaomi
-Mi TV (see the notes below).
+Mi TV (see the notes below, and [Tested TVs](docs/tested-tvs.md) for every TV so far).
 
 ### How it started
 
@@ -50,21 +50,23 @@ Afnon started from [cleanyourtv](https://github.com/Gathin23/cleanyourtv):
 | ![Friday](docs/screenshots/friday.png) | ![Ramadan](docs/screenshots/ramadan.png) |
 | **Friday.** Jumu'ah replaces Dhuhr, with a Surat al-Kahf reminder. | **Ramadan.** Iftar and suhoor take over the countdown. |
 | ![All apps](docs/screenshots/all-apps.png) | ![Settings, radio section](docs/screenshots/settings-radio.png) |
-| **All apps.** Every launchable app. Hold OK to put one in favourites. | **Settings on the TV.** Prayer times, reminders and adhan, radio, display and language. |
+| **All apps.** Every launchable app. Hold OK to put one in favourites or uninstall it. | **Settings on the TV.** Prayer times, reminders and adhan, radio, display and language. |
+| ![Six favourites](docs/screenshots/favourites-six.png) | ![Favourites as icons only](docs/screenshots/favourites-icons.png) |
+| **Six favourites.** Four to six, all in view; the tiles narrow to fit. | **Icons only.** Settings → Display; the focused app's name is in the hints. |
+
+![Home in each colour scheme](docs/screenshots/colours.png)
+
+**Colours.** Settings → Display → Colours.
 
 ## Features
 
 - **Prayer times, fully offline.** Calculated on the TV with
-  [adhan-java](https://github.com/batoulapps/adhan-java). It ships with 245 cities in 45 countries across
-  the Arab world, Asia, Europe, the Americas, Africa and Oceania, picked by region, then country, then city. Each
-  city starts on the method and Asr school its mosques use; you can still choose the calculation method (Egyptian,
-  Umm al-Qura, MWL, Karachi, Oman's Ministry of Awqaf, Morocco's Ministry of Habous and more), the Asr school
-  (Shafi'i or Hanafi) and a Hijri date offset. Oman's cities start on the Ministry of Awqaf's method, fitted to its
-  [published timetable](https://www.mara.gov.om/arabic/calendar_page1.asp) so every prayer is within a minute or two
-  of it (see `Method.OMAN_AWQAF`). Morocco's start on the Ministry of Habous's rules, recovered from its
-  [timetables](https://habous.gov.ma) (see `Habous`); Morocco has kept GMT all year since 20 September 2026, so a TV
-  with older time-zone data needs a GMT+0 zone until its firmware updates. The Hijri date and Ramadan mode always
-  use the Umm al-Qura calendar, so where local moon sighting differs (the United States, for one) set the offset.
+  [adhan-java](https://github.com/batoulapps/adhan-java): 245 cities in 45 countries, each starting on the method
+  and Asr school its mosques use. You can change the method, the Asr school (Shafi'i or Hanafi) and a Hijri date
+  offset. Oman and Morocco follow their ministries' timetables
+  ([Oman](https://www.mara.gov.om/arabic/calendar_page1.asp), [Morocco](https://habous.gov.ma)); a TV with time-zone
+  data older than 20 September 2026 needs a GMT+0 zone in Morocco. The Hijri date and Ramadan mode use the Umm
+  al-Qura calendar, so where moon sighting differs, set the offset.
 - **Qibla and room direction.** The Qibla bearing from your city, and a one-time "which way does
   the TV face" setting, so the screen can say *"Qibla is behind you"*.
 - **The adhan.** 16 voices to choose from, plus a separate Fajr adhan. If the TV is muted or at
@@ -73,16 +75,10 @@ Afnon started from [cleanyourtv](https://github.com/Gathin23/cleanyourtv):
   also say «اقترب موعد صلاة …», and when a prayer's adhan is off, «حان الآن موعد صلاة …» as its time begins
   (both lower whatever is playing for a moment instead of pausing it; see `tools/fetch-announce.sh` below).
 - **Friday and Ramadan.** Both modes switch themselves on from the date.
-- **Quran Radio.** إذاعة القرآن الكريم from Cairo (98.2 FM) by default, streamed live. Station, on Home's
-  radio card or in Settings → Radio, picks another:
-  - Quran radios: Nablus, Shabab FM Quran (Nablus), Qatar 1 and 2, Oman, Jordan, and from the Saudi Broadcasting
-    Authority (Saudi Radio+) its Holy Quran Radio and Nida Al-Islam Radio.
-  - Ten reciters' 24/7 channels from mp3quran.net (Alafasy, Abdul Basit, Al-Minshawi, Al-Husary, Al-Muaiqly,
-    Al-Ghamdi, Al-Sudais, Al-Dosari, Al-Qatami, Mohammad Rashad Al-Shareef).
-  - Live level bars, from the audio itself.
-  - It pauses for the adhan and resumes after.
-  - **Screen off while listening**, using TCL's own Audio Only mode: the panel goes dark and the
-    recitation keeps playing.
+- **Quran Radio.** إذاعة القرآن الكريم from Cairo (98.2 FM) by default, streamed live. Home's radio card or
+  Settings → Radio picks another: Quran radios from Nablus, Qatar, Oman, Jordan and Saudi Arabia, or ten reciters'
+  24/7 channels from mp3quran.net. It pauses for the adhan, and TCL's Audio Only mode can turn the screen off while
+  you listen.
 - **Remote buttons.** An accessibility service maps the remote's app buttons, and its Settings,
   Input and All apps buttons, to Afnon. The stock home's background service can then be disabled.
   The same service brings the call to prayer, so if a TV cleaner force-stops Afnon (which switches the
@@ -90,10 +86,19 @@ Afnon started from [cleanyourtv](https://github.com/Gathin23/cleanyourtv):
 - **Inputs.** A round button on Home, beside the night-mode button, opens the TV's input menu, as the Source button
   does, for remotes without one. Where the TV has no menu of its own, Afnon lists the sources itself:
   TV channels (the built-in receiver) first, then the HDMI ports.
-- **Arabic and English.** RTL and LTR layouts. Language follows the TV or is set in Afnon. Digits
-  are Arabic-Indic or Latin.
+- **Favourites.** Four to six apps first on Home, all in view, the tiles narrowing to fit. Add, remove and
+  reorder them from All apps (hold OK), and show them as icons only in Settings → Display.
+- **Arabic, English and Indonesian.** RTL and LTR layouts. Language follows the TV or is set in Afnon. Digits
+  are Arabic-Indic or Latin. English follows your city: American spelling and dates ("Favorites",
+  "December 21, 2026") for a city in the US, British everywhere else.
 - **Night mode.** Calmer, dimmer, warmer colours on every screen, from the moon button beside Home's Settings
   gear or Settings → Display.
+- **Colours.** Settings → Display → Colours: lapis (the default), emerald, deep emerald, turquoise, burgundy,
+  plum or kiswa black on every screen, with the same gold and text. Night mode keeps its own colours.
+- **Quran on the screensaver.** Settings → Display → Screensaver shows the Quran's verses one after another instead
+  of the next prayer, first surah to last or in the order of revelation, carrying on from where it stopped or from a
+  surah you pick, or one verse a day. With the Saheeh International translation in English, and a line with the time
+  and the next prayer (which can be turned off).
 - **Light on the TV.** Plain Java and Views, with no AndroidX, Kotlin or Compose. No blur, no
   video, no shadows. It runs smoothly on a 1.8 GB TV.
 
@@ -103,7 +108,10 @@ Afnon has **no accounts, no analytics and no ads**. The radio is the only featur
 internet, and it connects only to the chosen station's stream, one at a time: `stream.radiojar.com` (Cairo),
 `quran-radio.org` (Nablus), `streaming.zaytonatube.com` (Shabab FM), `live.kwikmotion.com` (Qatar and the Saudi
 Quran stations), `jrtv-live.ercdn.net` (Jordan), `partwota.cdn.mgmlcdn.com` (Oman) or `backup.qurango.net` (the
-reciters). The list is in `Radio.STATIONS`. Afnon makes no other network requests, and its
+reciters). The list is in `Radio.STATIONS`. The only other connection is **Settings → Device → Afnon updates**:
+when you press OK there, Afnon asks `github.com` for the latest release and, if you then choose to update,
+downloads its `afnon.apk` from GitHub (`github.com`, which hands the file over from `*.githubusercontent.com`). It
+never checks on its own and sends nothing about you or the TV. Afnon makes no other network requests, and its
 [network security config](app/src/main/res/xml/network_security.xml) allows plain HTTP for the Cairo stream only.
 Your city and settings stay on the TV.
 
@@ -115,6 +123,8 @@ nothing from other sites except the station's stream when you press Play, and ke
 | `INTERNET`, `WAKE_LOCK` | The radio stream, kept playing with the screen off |
 | `RECORD_AUDIO` | Required by Android's Visualizer, to read Afnon's **own** player for the level bars. It does not use the microphone. |
 | `WRITE_SECURE_SETTINGS` | Turns the TV's sleep timer off while the radio plays, and puts it back after. Turns Afnon's own remote buttons service back on after a force-stop. On TCL, also writes the remote button mappings (see TCL notes) |
+| `REQUEST_DELETE_PACKAGES` | All apps → hold OK → Uninstall opens Android's uninstall dialog; nothing is removed without confirming there |
+| `REQUEST_INSTALL_PACKAGES`, `UPDATE_PACKAGES_WITHOUT_USER_ACTION` | Settings → Device → Afnon updates installs the new release you asked for (on Android 12+ without a confirm dialog). Allowed at setup (`appops`); Android only accepts an update signed with the same key |
 | `ACCESS_FINE_LOCATION` | Android 9+ hides the Wi-Fi name without it; Home shows the name. Afnon never reads the TV's location |
 | Accessibility service | Remote button mapping (see `RemoteKeys.java`) |
 
@@ -132,7 +142,7 @@ on an Android phone (8 or later) on the same Wi-Fi as the TV, open it and follow
 3. **Install.** The latest `afnon.apk` from this repo's releases (skipped when the TV already has it), then the
    steps in [`tools/setup-steps.txt`](tools/setup-steps.txt) at that release's tag, the same file
    `tools/install.sh` runs.
-4. **Make it yours.** The city and prayer settings, the four favourites (with the TV's own app icons) and a
+4. **Make it yours.** The city and prayer settings, up to six favourites (with the TV's own app icons) and a
    cleanup: ads, tracking and preloaded apps, turned off (never uninstalled) from
    [`tools/clean-catalog.tsv`](tools/clean-catalog.tsv), with an undo.
 
@@ -194,10 +204,11 @@ in Developer options, revoke the USB debugging authorisations, reboot, and check
 
 | I want to… | Do this |
 |---|---|
-| Change favourites | All apps → hold **OK** on an app → *Put in favourites instead of…* |
+| Change favourites | All apps → hold **OK** on an app → *Add to favourites* (up to six) or *Put in favourites instead of…* |
+| Uninstall an app | All apps → hold **OK** on it → *Uninstall*, then confirm (apps you installed only) |
 | Change city, method, adhan voice, radio options | The remote's **Settings** button, or the gear on Home |
 | Point a remote button at another app | Edit the table at the top of `RemoteKeys.java`, then `bash tools/install.sh` |
-| Change colours or the star pattern | `afnon-mihrab/tokens.json` (and `tokens.night.json` for night mode), then `npm run tokens` in `site/`; `Ui.starLattice` |
+| Change colours or the star pattern | `afnon-mihrab/tokens.json` (and `tokens.night.json` for night mode, `tokens.themes.json` for the other colour schemes), then `npm run tokens` in `site/`; `Ui.starLattice` |
 | Disable a stock app | `bash tools/disable.sh <package>` (reversible; logged to `state/disabled.log`) |
 | Re-enable an app | `bash tools/enable.sh <package>`, or on the TV: Settings → Apps → See all apps → Show system apps → the app → Enable |
 | Go back to stock | `bash tools/restore.sh`, then reboot. Re-enables everything in the log, restores home, screensaver and sleep timer, and uninstalls Afnon. |
@@ -254,11 +265,9 @@ launcher off behind its safety switch). Notes:
   it back on.
 - The firmware gives a few built-in apps a phone-style entry only (Clock, MediaTek's Netflix watcher, a
   disclaimer screen). Afnon leaves those out of its app list.
-- The remote's Input button sends `KEYCODE_MEDIA_RECORD` (130). Afnon doesn't map it yet; open Live TV from
-  the favourites for HDMI.
+- The remote's Input button sends Source (`KEYCODE_TV_INPUT`, 178) and opens Afnon's Inputs panel, which
+  starts with the TV channels.
 - Holding Volume and the Audio Only screen-off have not been checked there yet.
-- Free memory matters on this 1.8 GB set: a screen-mirroring app stuck at full CPU (AirScreen) had filled
-  RAM and swap and froze other apps before Afnon was installed.
 
 ## Project layout
 
@@ -267,10 +276,11 @@ app/src/main/java/tv/afnon/home/
   MainActivity        Home: clock, prayer row, favourites, radio pill and card, Inputs panel, focus map
   Inputs              The TV's sources for the Inputs panel, and its own inputs screen
   PrayerDayActivity   Today's prayers, Qibla dial, room direction
-  AllAppsActivity     Every app; hold OK to arrange favourites
+  AllAppsActivity     Every app; hold OK to arrange favourites or uninstall
   SettingsActivity    On-TV settings (prayer, reminders, radio, display, network, device)
   NowActivity         The call to prayer
   AfnonDream          Screensaver
+  Mushaf              The Quran's verses for it (Tanzil's text, in assets/quran)
   PrayerWatch         Reminders, banner and the call, run inside the accessibility service
   RemoteKeys          Remote button mapping
   TclKeys             The same buttons through TCL's own remapping, so held keys still repeat
@@ -308,7 +318,10 @@ docs/screenshots/     the images above, all from the real TV
 - **أزرار الريموت**: أزرار التطبيقات والإعدادات والمدخلات تعمل مع أفنون. والخدمة نفسها تأتي بالأذان، فإن
   أوقف أحد تطبيقات التنظيف أفنون أعادت الشاشة الرئيسية تشغيلها.
 - **مصادر الإدخال**: زر في الرئيسية بجانب زر الوضع الليلي يفتح قائمة المصادر في التلفاز كما يفعل زر المصدر، لأجهزة التحكم التي ليس فيها هذا الزر. وإن لم تكن للتلفاز قائمة خاصة، يعرض أفنون المصادر بنفسه: قنوات التلفاز (الريسيفر المدمج) أولًا ثم منافذ HDMI.
-- **العربية أولًا**: من اليمين إلى اليسار، مع الإنجليزية، والأرقام عربية أو لاتينية.
+- **المفضلة**: من أربعة إلى ستة تطبيقات على الرئيسية، ويمكن عرضها أيقونات فقط.
+- **الألوان**: سبعة أطقم ألوان من الإعدادات ← العرض واللغة.
+- **القرآن على شاشة التوقف**: الآيات واحدة بعد أخرى بترتيب المصحف أو النزول، أو آية لكل يوم.
+- **العربية أولًا**: من اليمين إلى اليسار، مع الإنجليزية والإندونيسية، والأرقام عربية أو لاتينية.
 - **بلا حسابات ولا إعلانات ولا تتبّع**. الإذاعة وحدها تستخدم الإنترنت.
 
 للتثبيت حمّل ملف [`afnon.apk`](https://github.com/egyjs/afnon-android-tv-launcher/releases/latest/download/afnon.apk) من صفحة الإصدارات، أو ابنِه من المصدر كما في قسم **Install** أعلاه. وللعودة إلى الشاشة الأصلية شغّل `tools/restore.sh` ثم أعد تشغيل
@@ -328,6 +341,9 @@ docs/screenshots/     the images above, all from the real TV
   the Saudi Broadcasting Authority's Holy Quran Radio and Nida Al-Islam Radio; and
   [mp3quran.net](https://mp3quran.net)'s reciter channels, each via its own public stream. Afnon is not
   affiliated with any of them.
+- The screensaver's verses: [Tanzil](https://tanzil.net) Quran text (CC BY 3.0), unchanged, and Saheeh International's
+  English translation, which `tools/fetch-translation.sh` downloads from Tanzil (non-commercial use only, so it isn't in
+  the source) and the release APK includes with this credit.
 - Fonts: [Amiri](https://github.com/aliftype/amiri), [Alexandria](https://fonts.google.com/specimen/Alexandria)
   and [Marcellus](https://fonts.google.com/specimen/Marcellus), all under the SIL Open Font Licence.
   See [THIRD_PARTY.md](THIRD_PARTY.md).

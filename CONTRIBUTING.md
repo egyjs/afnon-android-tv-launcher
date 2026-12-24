@@ -42,13 +42,14 @@ Kotlin, no Compose. It has to stay smooth on a TV with under 2 GB of RAM, so:
 - **No blur, video backgrounds or shadows.** Animate with transform and opacity only.
 - **No new timers or background services.** Prayer checks share one 15-second timer in the
   accessibility service.
-- **No new network access.** The radio stream is the only connection. No analytics, no ads, no
-  feeds, no "recommended" rows.
-- **Design tokens.** Colours, sizes and timings live in `afnon-mihrab/tokens.json`, and night mode's colours
-  in `tokens.night.json` (a colour added to one may need a night value in the other). `Tokens.java`,
+- **No new network access.** The radio stream is the only connection, plus GitHub when someone presses
+  Settings → Device → Afnon updates (never on its own). No analytics, no ads, no feeds, no "recommended" rows.
+- **Design tokens.** Colours, sizes and timings live in `afnon-mihrab/tokens.json`, night mode's colours
+  in `tokens.night.json` and the other colour schemes' in `tokens.themes.json` (a colour added to one may need
+  a value in the others). `Tokens.java`,
   `colors.xml` and the preview site's CSS are generated from it: edit the JSON, then run `npm run tokens`
   in `site/` (Node 24). Never edit the generated files; CI checks they match. Text comes from `Text.java`,
-  in both languages.
+  in both languages, with Indonesian in `TextId.java`.
 - **Arabic and English together.** Every string has both. Check the layout in RTL and in LTR.
   Arabic gets no letter-spacing. Quranic text uses Amiri.
 - **D-pad focus is explicit.** Each screen has a focus map, with Left and Right swapped in RTL. Test
@@ -88,5 +89,16 @@ can't be committed, add them to `tools/fetch-adhans.sh`.
   addresses, serial numbers, your home city or room direction if you'd rather keep them private,
   and other apps' content playing behind Afnon. Never commit `state/` or `local.properties`.
 - Be kind in reviews.
+
+**Before you push** (mistakes we have made):
+
+1. **Missing things.** Nothing focused, an app uninstalled, a download cut short: no crash, no lost setting, no half
+   file. Saving a list you showed filtered must keep what you didn't show.
+2. **Everywhere.** A new setting or language also works in the phone installer (`installer/`) and the web preview
+   (`site/`), with its Indonesian in `TextId.java`.
+3. **Read the whole diff.** No file-mode or generated-file change you didn't mean (`tools/*.sh` stay executable).
+   `tools/clean-catalog.tsv` never offers a package the TV needs; add it to `NEVER` in `tools/gen-clean-catalog.py`.
+4. **Short docs.** Each feature said once, with no internals. One heading of each kind under Unreleased in
+   `CHANGELOG.md`.
 
 By contributing you agree that your work is released under the repo's MIT licence.

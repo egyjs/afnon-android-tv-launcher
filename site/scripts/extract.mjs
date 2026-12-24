@@ -5,6 +5,7 @@
 //   Radio.STATIONS  -> src/data/stations.json
 //   res/font/*.ttf  -> src/assets/fonts/
 //   docs/screenshots -> public/screenshots/   (social preview images)
+//   Mushaf, assets/quran -> src/data/mushaf.json (surah names, order of revelation, and a few verses as examples)
 // Templates use {param} for the Java method's parameters; "d": true means the app passes it through d()
 // (Eastern Arabic digits when that setting is on). Methods with other logic are listed as skipped and are
 // written by hand in src/lib/text.ts.
@@ -32,6 +33,9 @@ function template(expr, params) {
   let d = false;
   const m = /^d\((.*)\)$/s.exec(e);
   if (m) { d = true; e = m[1].trim(); }
+  // us(...): American spelling when chosen (Text.us); the preview shows the English as written.
+  const u = /^us\((.*)\)$/s.exec(e);
+  if (u) e = u[1].trim();
   const parts = [];
   const re = new RegExp(String.raw`\s*(?:${STR}|(\w+))\s*(\+|$)`, 'y');
   let pos = 0;
@@ -188,6 +192,44 @@ const shotsOut = resolve(root, 'site/public/screenshots');
 mkdirSync(shotsOut, { recursive: true });
 for (const f of readdirSync(shotsIn)) copyFileSync(resolve(shotsIn, f), resolve(shotsOut, f));
 console.log('copied docs/screenshots to site/public/screenshots');
+
+// ---------------------------------------------------------------- The screensaver's verses (Mushaf)
+// Surah names and the order of revelation, and a few short surahs as examples: the Arabic from the app's own file
+// (Tanzil), the English only where tools/fetch-translation.sh has put it (not on the site's build server).
+{
+  const java = src('Mushaf.java');
+  const names = (id) => {
+    const block = new RegExp(String.raw`String\[\] ${id} = \{([\s\S]*?)\};`).exec(java)[1];
+    return [...block.matchAll(new RegExp(STR, 'g'))].map((m) => unescape(m[1]));
+  };
+  const surahAr = names('SURAH_AR'), surahEn = names('SURAH_EN');
+  const revelation = /int\[\] REVELATION = \{([\s\S]*?)\};/.exec(java)[1].split(',').map(Number);
+  if (surahAr.length !== 114 || surahEn.length !== 114 || new Set(revelation).size !== 114) throw new Error('Mushaf tables not found');
+  const verses = (file) => {
+    const by = new Map();
+    for (const l of readFileSync(resolve(root, 'app/src/main/assets/quran', file), 'utf8').split('\n')) {
+      const m = /^(\d+)\|(\d+)\|(.*)$/.exec(l);
+      if (m) by.set(`${m[1]}:${m[2]}`, m[3]);
+    }
+    return by;
+  };
+  const arabic = verses('quran-simple.txt');
+  let english = new Map();
+  try { english = verses('en.sahih.txt'); } catch { console.log('no translation here: the site shows the verses in Arabic only'); }
+  const examples = [1, 96, 103, 108, 112, 113, 114].flatMap((s) => [...arabic.keys()].filter((k) => k.startsWith(s + ':')));
+  examples.splice(7, 0, '2:255');
+  write('mushaf.json', { surahAr, surahEn, revelation, verses: examples.map((k) => {
+    const [surah, ayah] = k.split(':').map(Number);
+    let text = arabic.get(k), basmala = null;
+    // As Mushaf.get: Tanzil writes the basmala before each surah's first ayah, except Al-Fatihah's and At-Tawbah's.
+    if (ayah === 1 && surah !== 1 && surah !== 9) {
+      const words = text.split(' ');
+      basmala = words.slice(0, 4).join(' ');
+      text = words.slice(4).join(' ');
+    }
+    return { surah, ayah, basmala, arabic: text, translation: english.get(k) ?? null };
+  }) });
+}
 
 // ---------------------------------------------------------------- Adhans.VOICES (Settings: adhan voice lists)
 

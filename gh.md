@@ -6,11 +6,11 @@ release key below.
 
 ## How it is published today
 
-- No CI: there are no GitHub Actions workflows. The APK is built on the maintainer's machine and uploaded with `gh`.
-- One release so far, **v0.1** (2026-10-21): tag `v0.1` on the first commit `89b4d02`, created by
-  `gh release create` against `main`. Commits after it (README, design handoff) are unreleased.
-- One asset, `afnon.apk` (19.5 MB): `assembleDebug` output, debuggable, debug-signed, with the 14 adhan MP3s inside.
-  Its SHA-256 is printed in the release notes. It already has downloads, so the signing key below is binding.
+- Releases are built on the maintainer's machine and uploaded with `gh`. GitHub Actions only check builds (`app.yml`,
+  `installer.yml`), deploy the web preview (`site.yml`) and refresh the cleanup list weekly (`clean-catalog.yml`).
+- Two assets, `afnon.apk` and `afnon-installer.apk`: `assembleDebug` output, debuggable, debug-signed; the app has
+  the adhans, spoken lines and translation inside. Their SHA-256 sums are in the release notes. Installed TVs depend
+  on the signing key below.
 - The repo's homepage link points to `releases/latest`; the README links `releases/latest/download/afnon.apk`.
   Both always follow the newest non-draft, non-prerelease release.
 
@@ -39,13 +39,16 @@ would have to uninstall and lose their settings. Keep a backup of that keystore 
 3. **Update the docs** for whatever changed (list below), and in `CHANGELOG.md` rename `[Unreleased]` to
    `[X.Y] - YYYY-MM-DD`, add a fresh empty `[Unreleased]`, and update the compare links at the bottom.
    Settings → What's new is `Text.news()`: put a group for X.Y on top (its version, then a few short lines, the
-   same in Arabic and English), or rename the top group if it was written ahead under another number.
-4. **Build with the adhans and spoken lines in.** The APK must include the recordings:
+   same in Arabic and English, British spelling: `Text.us()` converts it), or rename the top group if it was written
+   ahead under another number.
+4. **Build with the adhans, spoken lines and translation in.** The APK must include them:
    ```bash
    bash tools/fetch-adhans.sh          # no-op if they are already there
    bash tools/fetch-announce.sh        # the 12 spoken lines (pip install edge-tts); no-op if there
+   bash tools/fetch-translation.sh     # the screensaver verses' English translation; no-op if there
    ls app/src/main/assets/adhan/*.mp3 | wc -l   # expect 16
    ls app/src/main/assets/announce/*.mp3 | wc -l   # expect 12
+   test -s app/src/main/assets/quran/en.sahih.txt && echo "translation ok" || echo "NO TRANSLATION: do not release"
    ./gradlew clean :app:assembleDebug
    cp app/build/outputs/apk/debug/app-debug.apk afnon.apk
    ```
@@ -54,6 +57,7 @@ would have to uninstall and lose their settings. Keep a backup of that keystore 
    BT=~/AppData/Local/Android/Sdk/build-tools/35.0.0     # Linux: ~/Android/Sdk/build-tools/35.0.0, no .exe/.bat
    $BT/aapt.exe dump badging afnon.apk | head -1          # versionCode and versionName are the new ones
    $BT/apksigner.bat verify --print-certs afnon.apk | grep SHA-256   # b061307c0c67a15b…
+   $BT/aapt.exe list -v afnon.apk | grep quran/           # quran-simple.txt and en.sahih.txt, neither empty
    sha256sum afnon.apk                                     # for the release notes
    ```
 6. **Test the upgrade on the TV**, installing over the previous release (that is what users do):

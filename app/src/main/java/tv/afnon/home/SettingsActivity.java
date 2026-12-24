@@ -24,7 +24,6 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.Date;
 import java.util.List;
-import java.util.Locale;
 
 /**
  * Afnon Settings (design/Settings.dc.html): sections down the start side, the section's rows beside them, and a
@@ -34,8 +33,9 @@ import java.util.Locale;
  * <p>Keys: the arrows only ever move. Up/Down go through the sections or the rows, toward the end side (or OK)
  * goes into the rows, toward the start side goes back to the sections. OK is the only key that changes anything:
  * it opens a list, flips a switch, or starts editing a choice or a stepper. While editing, ◀▶ move the choice,
- * OK saves it and Back cancels. Back on a row returns to the sections, Back again goes Home. Network and Device
- * settings open the TV's own screens. Every save shows ✓ Saved at the end of the hint line for a moment.
+ * OK saves it and Back cancels. Back on a row returns to the sections, Back again goes Home. Network settings
+ * opens the TV's own screen; Device has the TV's settings and Afnon updates (Updates), the only row that goes
+ * online. Every save shows ✓ Saved at the end of the hint line for a moment.
  */
 public class SettingsActivity extends Screen {
 
@@ -247,7 +247,7 @@ public class SettingsActivity extends Screen {
             list.addView(head, hlp);
             for (int i = 1; i < group.length; i++) {
                 TextView line = text(ui400, 24, Tokens.PLASTER_100);
-                line.setText("•  " + t.d(group[i]));
+                line.setText("•  " + t.d(t.us(group[i])));
                 LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, -2);
                 lp.topMargin = Ui.ipx(10);
                 list.addView(line, lp);
@@ -291,7 +291,7 @@ public class SettingsActivity extends Screen {
                 new Row(VALUE) {
                     String label() { return t.location(); }
                     String help() { Prefs.City city = Prefs.city(c); return t.locationHelp(city.lat, city.lng); }
-                    String value() { Prefs.City city = Prefs.city(c); return t.ar ? t.place(city.ar, city.countryAr) : t.place(city.en, city.countryEn); }
+                    String value() { Prefs.City city = Prefs.city(c); return t.place(t.cityOf(city), t.countryOf(city)); }
                     void open() {
                         // The next list opens once this chooser has closed (closeChooser runs after the pick).
                         openChooser(t.region(), t.regions(), Prefs.region(Prefs.city(c)),
@@ -416,9 +416,10 @@ public class SettingsActivity extends Screen {
                     }
                     void select(int i) { Prefs.setRadioScreenOff(c, minutes[i]); }
                 });
-            case DISPLAY: return Arrays.asList(
+            case DISPLAY: {
+                List<Row> list = new ArrayList<>(Arrays.asList(
                 new Row(SEG) {
-                    final String[] values = {"system", "ar", "en"};
+                    final String[] values = {"system", "ar", "en", "id"};
                     String label() { return t.language(); }
                     String help() { return t.languageHelp(); }
                     String[] segs() { return t.languages(); }
@@ -439,13 +440,64 @@ public class SettingsActivity extends Screen {
                     int selected() { return Math.max(0, Arrays.asList(values).indexOf(Prefs.clock(c))); }
                     void select(int i) { prefs().edit().putString("clock", values[i]).apply(); readClockFormat(); }
                 },
+                new Row(VALUE) {
+                    String label() { return t.themeRow(); }
+                    String help() { return t.themeHelp(); }
+                    String value() { return t.themes()[Prefs.theme(c)]; }
+                    // Every colour changes, as for night mode: rebuild this screen where it is, in the new scheme.
+                    void open() {
+                        // Each scheme's sample: its ground, with its raised colour in the middle.
+                        int[][] samples = new int[Tokens.THEMES.length][];
+                        for (int i = 0; i < samples.length; i++) {
+                            samples[i] = new int[] {Tokens.Schemes.LAPIS_900[i], Tokens.Schemes.LAPIS_700[i]};
+                        }
+                        openChooser(t.themeRow(), t.themes(), samples, Prefs.theme(c),
+                            i -> { Prefs.setTheme(c, i); relaunch(); }, null);
+                    }
+                },
                 new Row(TOGGLE) {
                     String label() { return t.nightRow(); }
                     String help() { return t.nightHelp(); }
                     boolean on() { return Prefs.night(c); }
                     // Every colour changes: rebuild this screen where it is, in the new palette.
                     void set(boolean on) { Prefs.setNight(c, on); relaunch(); }
+                },
+                new Row(VALUE) {
+                    String label() { return t.saverRow(); }
+                    String help() {
+                        int saver = Prefs.saver(c);
+                        if (saver == Prefs.SAVER_PRAYER) return t.saverPrayerHelp();
+                        if (saver == Prefs.SAVER_DAY) return t.saverDayHelp();
+                        int[] v = Prefs.saverVerse(c, saver);
+                        return t.saverVerseHelp(v[0], v[1]);
+                    }
+                    String value() { return t.savers()[Prefs.saver(c)]; }
+                    void open() {
+                        openChooser(t.saverRow(), t.savers(), Prefs.saver(c), i -> {
+                            Prefs.setSaver(c, i);
+                            // The row under this one is only there with verses.
+                            showSection();
+                            showSaved();
+                            // An order's next list opens once this chooser has closed, as Location's do.
+                            if (i == Prefs.SAVER_MUSHAF || i == Prefs.SAVER_REVELATION) root.post(() -> openVerseStart(i));
+                        });
+                    }
+                }));
+                if (Prefs.saver(c) != Prefs.SAVER_PRAYER) list.add(new Row(TOGGLE) {
+                    String label() { return t.saverTimeRow(); }
+                    String help() { return t.saverTimeHelp(); }
+                    boolean on() { return Prefs.saverTime(c); }
+                    void set(boolean on) { Prefs.setSaverTime(c, on); }
                 });
+                list.add(new Row(TOGGLE) {
+                    String label() { return t.favIconsRow(); }
+                    String help() { return t.favIconsHelp(); }
+                    boolean on() { return Prefs.favIconsOnly(c); }
+                    // Home rebuilds with the new tiles when it comes back (Prefs.key).
+                    void set(boolean on) { Prefs.setFavIconsOnly(c, on); }
+                });
+                return list;
+            }
             case NETWORK: return Arrays.asList(
                 new Row(VALUE) {
                     String label() { return t.networkRow(); }
@@ -458,6 +510,12 @@ public class SettingsActivity extends Screen {
                     String label() { return t.deviceRow(); }
                     String help() { return t.deviceHelp(); }
                     void open() { startSafely(new Intent(Settings.ACTION_SETTINGS)); }
+                },
+                new Row(VALUE) {
+                    String label() { return t.updateRow(); }
+                    String help() { return t.updateHelp(Updates.state(), Updates.failure(), Updates.current(c), Updates.latest()); }
+                    String value() { return t.updateValue(Updates.state(), Updates.percent(), Updates.latest()); }
+                    void open() { Updates.press(c); refresh(); }
                 });
         }
     }
@@ -509,7 +567,16 @@ public class SettingsActivity extends Screen {
     }
 
     @Override
+    protected void onResume() {
+        super.onResume();
+        // A check or download shows its progress while Device is open.
+        Updates.listen(() -> { if (section == DEVICE) refresh(); });
+        if (section == DEVICE && day != null) refresh();
+    }
+
+    @Override
     protected void onPause() {
+        Updates.listen(null);
         stopPreview();
         super.onPause();
     }
@@ -537,6 +604,9 @@ public class SettingsActivity extends Screen {
         line.setPadding(Ui.ipx(28), 0, Ui.ipx(28), 0);
         LinearLayout words = new LinearLayout(this);
         words.setOrientation(LinearLayout.VERTICAL);
+        // The lines' tails reach just past this box, and the row's.
+        words.setClipChildren(false);
+        line.setClipChildren(false);
         r.label = text(ui500, 26, Tokens.PLASTER_100);
         r.help = text(ui400, 20, Tokens.PLASTER_100);
         r.help.setSingleLine(true);
@@ -747,7 +817,6 @@ public class SettingsActivity extends Screen {
         if (onNav) {
             if (vertical) navTo(section + up);
             else if (ok && section == NETWORK) startSafely(new Intent(Settings.ACTION_WIFI_SETTINGS));
-            else if (ok && section == DEVICE) startSafely(new Intent(Settings.ACTION_SETTINGS));
             else if ((ok || toEnd) && newsPage != null) focusNews();
             else if ((ok || toEnd) && !rows.isEmpty()) focusRow(0);
             return true;
@@ -809,13 +878,13 @@ public class SettingsActivity extends Screen {
         List<String> countries = new ArrayList<>();
         for (String en : Prefs.REGIONS[region]) {
             for (Prefs.City city : Prefs.CITIES) {
-                if (city.countryEn.equals(en)) { countries.add(t.ar ? city.countryAr : city.countryEn); break; }
+                if (city.countryEn.equals(en)) { countries.add(t.countryOf(city)); break; }
             }
         }
-        java.text.Collator order = java.text.Collator.getInstance(t.ar ? new Locale("ar") : Locale.ENGLISH);
+        java.text.Collator order = java.text.Collator.getInstance(t.locale());
         Collections.sort(countries, (a, b) -> order.compare(a.replaceFirst("^ال", ""), b.replaceFirst("^ال", "")));
         Prefs.City now = Prefs.city(this);
-        int sel = countries.indexOf(t.ar ? now.countryAr : now.countryEn);
+        int sel = countries.indexOf(t.countryOf(now));
         Runnable self = () -> openCountries(region, back);
         openChooser(t.regions()[region], countries.toArray(new String[0]), sel,
             i -> root.post(() -> openCities(countries.get(i), self)));
@@ -827,12 +896,14 @@ public class SettingsActivity extends Screen {
         List<Integer> found = new ArrayList<>();
         for (int i = 0; i < Prefs.CITIES.length; i++) {
             Prefs.City city = Prefs.CITIES[i];
-            if ((t.ar ? city.countryAr : city.countryEn).equals(country)) found.add(i);
+            if (t.countryOf(city).equals(country)) found.add(i);
         }
         if (found.size() == 1) {
             Prefs.setCity(this, found.get(0));
-            refresh();
-            focusRow(rowIndex);
+            if (!respelled()) {
+                refresh();
+                focusRow(rowIndex);
+            }
             showSaved();
             return;
         }
@@ -842,11 +913,31 @@ public class SettingsActivity extends Screen {
         int sel = -1;
         for (int k = 0; k < names.length; k++) {
             Prefs.City city = Prefs.CITIES[found.get(k)];
-            names[k] = t.ar ? city.ar : city.en;
+            names[k] = t.cityOf(city);
             if (found.get(k) == current) sel = k;
         }
         openChooser(country, names, sel, k -> { Prefs.setCity(this, found.get(k)); showSaved(); });
         chooserBack = back;
+    }
+
+    /**
+     * Screensaver's second step, for the verses in an order: carry on from the last verse shown (Back does too), or
+     * start from a surah, listed in that order; its first is the beginning.
+     */
+    private void openVerseStart(int saver) {
+        int n = Mushaf.SURAH_EN.length;
+        int[] surahs = new int[n];
+        String[] names = new String[n + 1];
+        int[] v = Prefs.saverVerse(this, saver);
+        names[0] = t.saverResume(v[0], v[1]);
+        for (int i = 0; i < n; i++) {
+            surahs[i] = saver == Prefs.SAVER_REVELATION ? Mushaf.REVELATION[i] : i + 1;
+            names[i + 1] = t.surahChoice(surahs[i]);
+        }
+        openChooser(t.saverStart(), names, 0, i -> {
+            if (i > 0) Prefs.setSaverVerse(this, saver, surahs[i - 1], 1);
+            showSaved();
+        });
     }
 
     // The list chooser itself (and Station's two steps) is Screen's, shared with Home's radio card.
@@ -862,8 +953,20 @@ public class SettingsActivity extends Screen {
         setRowsFocusable(!open);
         if (open) return;
         stopPreview();
+        if (respelled()) return;
         refresh();
         focusRow(rowIndex);
+    }
+
+    /**
+     * A new city in or out of the US changes how English is spelled (Text.us): rebuilds the screen in the new
+     * spelling, as for a new language, and shows Saved on it. Arabic and the same country: nothing to do.
+     */
+    private boolean respelled() {
+        if (Screen.loadText(this).us == t.us) return false;
+        relaunch();
+        showSaved();
+        return true;
     }
 
     private void setRowsFocusable(boolean on) {

@@ -1,6 +1,9 @@
 ---
 // Screensaver (AfnonDream): on black, a dim arch outline holding the clock, the Hijri date, the next prayer and the
 // time left. It drifts every motion.screensaver-drift-interval with a fade. Any key or click wakes it (Home).
+// Settings → Display → Screensaver: the Quran's verses instead, one after another, each in a spot of its own and as
+// large as fits, with the translation in English and a line with the time (here from a few example surahs); or one
+// verse all day, moving every drift interval.
 import type { Ctx } from '../lib/ctx';
 import { href } from '../lib/site';
 import { DRIFT_MS, screensaverModel } from './screensaver';
@@ -24,10 +27,23 @@ const m = screensaverModel(ctx);
     <div class="left" data-k="left" set:html={m.html.left} />
   </div>
 </div>
+<div class="verse" data-verse hidden aria-live="off">
+  <div class="basmala quran" lang="ar" dir="rtl" data-basmala></div>
+  <div class="arabic quran" lang="ar" dir="rtl" data-arabic></div>
+  <div class="english" lang="en" dir="ltr" data-english></div>
+  <div class="ref" data-ref></div>
+  <div class="under" data-under>
+    <div class="rule" aria-hidden="true"></div>
+    <div class="footer" data-k="footer" set:html={m.html.footer} />
+  </div>
+</div>
 
 <script>
-  import { live } from '../scripts/live';
-  import { screensaverModel } from './screensaver';
+  import { live, loadPrefs } from '../scripts/live';
+  import { saverOf } from '../lib/data';
+  import { makeText, type Lang } from '../lib/text';
+  import mushaf from '../data/mushaf.json';
+  import { DRIFT_MS, VERSE, screensaverModel } from './screensaver';
 
   const stage = document.querySelector<HTMLElement>('.tv')!;
   if (stage.dataset.screen === 'screensaver') {
@@ -43,9 +59,67 @@ const m = screensaverModel(ctx);
     });
     // AfnonDream.drift: fade out, move somewhere new inside the safe margins, fade back in.
     const place = (x: number, y: number) => group.style.setProperty('transform', `translate(${x}px, ${y}px)`);
-    const fadeMs = () => parseFloat(getComputedStyle(group).transitionDuration) * 1000 || 0;
+    const fadeMs = (el: HTMLElement = group) => parseFloat(getComputedStyle(el).transitionDuration) * 1000 || 0;
     place(1140, 250);
-    window.setInterval(() => {
+
+    // The Quran's verses (AfnonDream.showVerse, nextVerse), from the start each time: here a few example surahs.
+    const prefs = loadPrefs();
+    const saver = saverOf(prefs);
+    if (saver) {
+      const lang = document.documentElement.lang as Lang;
+      const t = makeText(lang, prefs.digits === 'auto' ? lang === 'ar' : prefs.digits === 'eastern');
+      const box = stage.querySelector<HTMLElement>('[data-verse]')!;
+      const part = (k: string) => box.querySelector<HTMLElement>(`[data-${k}]`)!;
+      const [basmala, arabic, english, ref, under] = ['basmala', 'arabic', 'english', 'ref', 'under'].map(part);
+      group.hidden = true;
+      box.hidden = false;
+      under.hidden = prefs.saverTime === false;
+      const daily = saver === 3;
+      const order = saver === 2
+        ? mushaf.revelation.flatMap((s) => mushaf.verses.filter((v) => v.surah === s))
+        : mushaf.verses;
+      // The verse of the day (Mushaf.ofDay): by the local date alone, here one of the examples.
+      const ofDay = () => { const d = new Date(); return Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86_400_000) % order.length; };
+      const words = (s: string | null) => (s ? s.trim().split(/\s+/).length : 0);
+      const set = (el: HTMLElement, s: string | null) => { el.textContent = s ?? ''; el.hidden = !s; };
+      // Pause marks (AfnonDream.quran): Tanzil writes them after a space, where Amiri hangs them far above the line.
+      // Lowered to the letters' height, and never at the start of a line. Only how they are set, not the text.
+      const quran = (el: HTMLElement, s: string | null) => {
+        el.hidden = !s;
+        el.replaceChildren(...(s ?? '').split(/( [\u06d6-\u06dc\u06e9])/).map((bit, k) => k % 2
+          ? Object.assign(document.createElement('span'), { className: bit[1] === '\u06e9' ? 'sign' : 'sign pause', textContent: '\u00a0' + bit[1] })
+          : bit));
+      };
+      const show = (v: (typeof order)[number]) => {
+        quran(basmala, v.basmala);
+        quran(arabic, v.arabic);
+        set(english, lang === 'en' ? v.translation : null);
+        ref.textContent = t.verseRef(v.surah, v.ayah);
+        for (let i = 0; i < VERSE.arabic.length; i++) {
+          box.style.setProperty('--ar', `${VERSE.arabic[i]}px`);
+          box.style.setProperty('--en', `${VERSE.english[i]}px`);
+          if (box.offsetHeight <= (daily ? 968 - 160 : 968)) break;
+        }
+        const x = 96 + Math.random() * Math.max(0, 1728 - box.offsetWidth), y = 56 + Math.random() * Math.max(0, 968 - box.offsetHeight);
+        box.style.transform = `translate(${x}px, ${y}px)`;
+        if (daily) return DRIFT_MS;
+        const read = VERSE.start + VERSE.arabicWord * words(v.arabic) + VERSE.englishWord * (lang === 'en' ? words(v.translation) : 0);
+        return Math.max(VERSE.min, Math.min(VERSE.max, read));
+      };
+      let i = 0;
+      const next = (first = false) => {
+        box.style.opacity = '0';
+        window.setTimeout(() => {
+          if (daily) i = ofDay();
+          const stay = show(order[i]);
+          i = (i + 1) % order.length;
+          box.style.opacity = '1';
+          window.setTimeout(() => next(), stay);
+        }, first ? 0 : fadeMs(box));
+      };
+      // Sizes are measured, so the fonts come first.
+      Promise.all([document.fonts.load('60px Amiri', 'ب'), document.fonts.load('30px Alexandria')]).then(() => next(true));
+    } else window.setInterval(() => {
       group.style.opacity = '0';
       window.setTimeout(() => {
         place(96 + Math.random() * (1920 - 192 - 440), 56 + Math.random() * (1080 - 112 - 640));
@@ -66,5 +140,18 @@ const m = screensaverModel(ctx);
   .rule { width: 80px; height: 1px; margin: 28px 0 18px; background: var(--color-screensaver-arch-line); }
   .next { margin-top: 10px; font-size: 28px; color: var(--color-screensaver-next); }
   .left { margin-top: 10px; font-size: 24px; color: var(--color-screensaver-text-dim); }
-  @media (prefers-reduced-motion: reduce) { .group { transition: none; } }
+  .verse { position: absolute; left: 0; top: 0; width: max-content; max-width: 1480px; display: flex; flex-direction: column; align-items: center; text-align: center; opacity: 0; transition: opacity var(--motion-screensaver-fade) linear; }
+  .verse[hidden], .verse [hidden] { display: none; }
+  .quran { font-family: var(--font-family-sacred); line-height: 1.75; }
+  .quran :global(.sign) { white-space: nowrap; }
+  .quran :global(.pause) { position: relative; top: 0.62em; font-size: 0.85em; }
+  .basmala { font-size: calc(var(--ar) * 0.55); color: var(--color-screensaver-text-dim); }
+  .arabic, .english { text-wrap: balance; }
+  .arabic { font-size: var(--ar); color: var(--color-screensaver-next); }
+  .english { margin-top: 20px; font-size: var(--en); line-height: 1.5; color: var(--color-screensaver-text); }
+  .ref { margin-top: 18px; font-size: 24px; color: var(--color-screensaver-text-dim); }
+  .under { display: flex; flex-direction: column; align-items: center; }
+  .under .rule { margin: 24px 0 20px; }
+  .footer { font-size: 24px; color: var(--color-screensaver-text-dim); }
+  @media (prefers-reduced-motion: reduce) { .group, .verse { transition: none; } }
 </style>

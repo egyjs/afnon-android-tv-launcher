@@ -18,7 +18,6 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedHashSet;
 import java.util.List;
-import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 
@@ -26,7 +25,10 @@ import java.util.Set;
 final class Apps {
     private Apps() {}
 
+    /** Home's favourites row is never shorter than this: when fewer are saved, other apps fill it. */
     static final int FAVOURITE_SLOTS = 4;
+    /** How many favourites can be saved: Home shows them all at once, the tiles narrowing to fit five or six. */
+    static final int FAVOURITES_MAX = 6;
 
     private static final String[] DEFAULT_FAVOURITES = {
         "com.google.android.youtube.tv", "net.mbc.shahidTV", "dev.ctv.tv", "com.tcl.browser"};
@@ -59,6 +61,9 @@ final class Apps {
 
     private static List<String> cached;
     private static long cachedAt;
+
+    /** Drops the cached app list, after an install or uninstall. */
+    static void forget() { cached = null; }
 
     /**
      * Every app that has a TV or a phone-style launcher entry, one per package, not hidden. Cached for two
@@ -112,7 +117,7 @@ final class Apps {
         List<String> favs = favourites(c);
         List<String> rest = new ArrayList<>();
         for (String p : all) if (!favs.contains(p)) rest.add(p);
-        Collator col = Collator.getInstance(t.ar ? new Locale("ar") : Locale.ENGLISH);
+        Collator col = Collator.getInstance(t.locale());
         Map<String, String> names = new HashMap<>();
         for (String p : rest) names.put(p, name(c, t, p));
         rest.sort((a, b) -> col.compare(names.get(a), names.get(b)));
@@ -142,7 +147,10 @@ final class Apps {
         return c.getSharedPreferences("afnon", Context.MODE_PRIVATE);
     }
 
-    /** At most {@link #FAVOURITE_SLOTS}, in Home order. Uninstalled ones are kept, so a reinstall brings them back. */
+    /**
+     * The saved favourites, in Home order. Uninstalled ones are kept, so a reinstall brings them back; with those
+     * there may be more than the {@link #FAVOURITES_MAX} Home shows.
+     */
     static List<String> favourites(Context c) {
         String s = prefs(c).getString("favourites", null);
         if (s == null) return new ArrayList<>(Arrays.asList(DEFAULT_FAVOURITES));
@@ -152,19 +160,33 @@ final class Apps {
     }
 
     /**
-     * Four for Home: the saved favourites that are installed, topped up from the rest if some went away. Fewer on
-     * a TV with fewer apps; Home shows the missing ones as empty tiles.
+     * Home's favourites row: the saved favourites that are installed, up to {@link #FAVOURITES_MAX}, topped up to
+     * {@link #FAVOURITE_SLOTS} from the rest if fewer are saved or some went away. Fewer on a TV with fewer apps;
+     * Home shows the missing ones as empty tiles.
      */
     static List<String> slots(Context c, Text t) {
         List<String> installed = installed(c);
         List<String> out = new ArrayList<>();
-        for (String p : favourites(c)) if (installed.contains(p) && out.size() < FAVOURITE_SLOTS) out.add(p);
+        for (String p : favourites(c)) if (installed.contains(p) && out.size() < FAVOURITES_MAX) out.add(p);
         for (String p : sorted(c, t)) if (out.size() < FAVOURITE_SLOTS && !out.contains(p)) out.add(p);
         return out;
     }
 
-    static void saveFavourites(Context c, List<String> favs) {
-        prefs(c).edit().putString("favourites", TextUtils.join(",", favs)).apply();
+    /**
+     * Saves Home's row as someone arranged it. A saved app that isn't installed just now was never on the row for
+     * them to remove, so it keeps its place and comes back with a reinstall.
+     */
+    static void saveFavourites(Context c, List<String> shown) {
+        List<String> out = new ArrayList<>(shown);
+        // The defaults are not anyone's choice: only what was saved is kept.
+        if (prefs(c).contains("favourites")) {
+            List<String> installed = installed(c), saved = favourites(c);
+            for (int i = 0; i < saved.size(); i++) {
+                String p = saved.get(i);
+                if (!installed.contains(p) && !out.contains(p)) out.add(Math.min(i, out.size()), p);
+            }
+        }
+        prefs(c).edit().putString("favourites", TextUtils.join(",", out)).apply();
     }
 
     // ---------------------------------------------------------------- one app
