@@ -116,6 +116,12 @@ public class MainActivity extends Screen {
     @Override
     protected void onNewIntent(Intent intent) {
         super.onNewIntent(intent);
+        // What was opened over Home goes with the Home key. A prayer's reminder came by itself and waits for its answer, and
+        // the Input button brings a panel of its own (runTest).
+        if (!intent.getBooleanExtra(Inputs.EXTRA_PANEL, false)) {
+            closeRadioCard(false);
+            closeInputsPanel(false);
+        }
         boolean changed = loadSettings(intent);
         if (changed) build();
         // Home key from anywhere: back to Home with focus on the arch (FocusMap: Home key). Posted, because the
