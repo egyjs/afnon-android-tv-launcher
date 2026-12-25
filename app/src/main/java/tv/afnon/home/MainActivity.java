@@ -221,6 +221,7 @@ public class MainActivity extends Screen {
     void build() {
         newRoot();
         card = null;   // a reminder card went with the old root
+        tick.removeCallbacks(cardKeys);
         radioCard = null;
         // The package manager is slow on this TV; a palette switch keeps the apps (and icons) it already has.
         if (!sameApps || favApps == null) {
@@ -1045,7 +1046,18 @@ public class MainActivity extends Screen {
 
     // ---------------------------------------------------------------- reminder card
 
-    /** "Asr in 13 minutes" at the bottom end, over the apps; it takes focus until Got it, Today's prayers or Back. */
+    /** The reminder's pause is over: its buttons can be focused, and Got it is. */
+    private final Runnable cardKeys = () -> {
+        ready = true;
+        cardOk.setFocusable(true);
+        cardDay.setFocusable(true);
+        cardOk.requestFocus();
+    };
+
+    /**
+     * "Asr in 13 minutes" at the bottom end, over the apps; after a short pause ({@link #stray}) it takes focus until Got
+     * it, Today's prayers or Back.
+     */
     private void showReminder() {
         if (card != null) dismissReminder();
         closeRadioCard(false);
@@ -1102,9 +1114,13 @@ public class MainActivity extends Screen {
         FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(Ui.ipx(680), -2, Gravity.BOTTOM | Gravity.END);
         lp.setMarginEnd(Ui.ipx(96));
         lp.bottomMargin = Ui.ipx(56);
+        // Its buttons are off before the tiles are, or the focus would go to the first of them.
+        ready = false;
+        cardOk.setFocusable(false);
+        cardDay.setFocusable(false);
+        tick.postDelayed(cardKeys, Tokens.MOTION_KEY_PAUSE_MS);
         root.addView(card, lp);
         setNodesFocusable(false);
-        cardOk.requestFocus();
         List<String> h = new ArrayList<>();
         h.add(t.hintOk(t.apOk()));
         h.add(t.hintBackHome().replace(t.home(), t.dismiss()));
@@ -1126,6 +1142,7 @@ public class MainActivity extends Screen {
 
     private void dismissReminder() {
         if (card == null) return;
+        tick.removeCallbacks(cardKeys);
         root.removeView(card);
         card = null;
         setNodesFocusable(true);
@@ -1184,6 +1201,7 @@ public class MainActivity extends Screen {
             return super.dispatchKeyEvent(e);
         }
         if (card != null) {
+            if (stray(e)) return true;
             if (k == KeyEvent.KEYCODE_BACK) {
                 if (e.getAction() == KeyEvent.ACTION_UP) dismissReminder();
                 return true;

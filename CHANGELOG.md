@@ -7,6 +7,9 @@ All notable changes to Afnon. Versions match `versionName` in `app/build.gradle`
 ### Fixed
 - The adhan while Afnon's screensaver shows: closing it could put the TV to sleep instead of opening the call, on TVs
   that sleep once their idle time is over. Afnon now wakes the TV first.
+- The call to prayer and Home's reminder: as either comes up, OK and Back do nothing for two and a half seconds and no
+  button is lit. They were meant for what was on: an OK pressed just then stopped the adhan as it began, a Back closed
+  its screen, and on Home the reminder closed unread.
 
 ### Added
 - Website pages for mosques, Ramadan 1448, and TCL / Xiaomi / Sony / Hisense TVs (Arabic and English).
