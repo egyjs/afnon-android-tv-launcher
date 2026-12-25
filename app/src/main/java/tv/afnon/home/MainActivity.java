@@ -156,6 +156,7 @@ public class MainActivity extends Screen {
             List<Inputs.Source> sources = Inputs.list(this);
             if (!sources.isEmpty()) showInputsPanel(sources);
         });
+        else if ("saver".equals(kind)) AfnonDream.testCallAt = System.currentTimeMillis() + 40_000;
         else if (RemoteKeys.watch != null) RemoteKeys.watch.test(kind, 8000);
     }
 
@@ -446,7 +447,8 @@ public class MainActivity extends Screen {
      * The favourites row at the design's place (520): every favourite in view, four to six tiles sharing the
      * courtyard's width. Four are the design's 248 px tiles, exactly as before; five and six are narrower, with a
      * little less padding and smaller names so they still read. Icons only (Settings → Display) puts a large
-     * icon in the middle of each; six leave little room round it, so there the icon, as tall as the row, is the tile.
+     * icon in the middle of each; six leave little room round it, so there an icon
+     * that fills its square is the tile, as tall as the row.
      */
     private void buildFavourites() {
         boolean iconsOnly = Prefs.favIconsOnly(this);
@@ -483,10 +485,11 @@ public class MainActivity extends Screen {
         // TalkBack reads this in both modes; as icons only it is the tile's only name.
         b.setContentDescription(name);
         if (iconsOnly) {
-            // The name moves to the hints; the icon takes the tile, or with six is the tile, with its corners.
-            boolean whole = count == Apps.FAVOURITES_MAX;
+            // The name moves to the hints; the icon takes the tile, or with six is the tile, with its corners. A round
+            // or see-through icon keeps the tile behind it.
+            boolean whole = count == Apps.FAVOURITES_MAX && Apps.fillsSquare(icons.get(pkg));
             float radius = Ui.px(whole ? Tokens.RADIUS_TILE : Tokens.RADIUS_CELL);
-            if (whole && icon.getDrawable() != null) b.setRest(0, 0, 0);
+            if (whole) b.setRest(0, 0, 0);
             icon.setScaleType(ImageView.ScaleType.FIT_CENTER);
             icon.setOutlineProvider(new ViewOutlineProvider() {
                 @Override

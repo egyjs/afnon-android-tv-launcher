@@ -8,10 +8,14 @@ import android.content.pm.ApplicationInfo;
 import android.content.pm.PackageManager;
 import android.content.pm.ResolveInfo;
 import android.content.res.Resources;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Color;
 import android.graphics.PorterDuff;
+import android.graphics.Rect;
 import android.graphics.drawable.Drawable;
-import android.util.DisplayMetrics;
 import android.text.TextUtils;
+import android.util.DisplayMetrics;
 import android.widget.ImageView;
 
 import java.text.Collator;
@@ -225,6 +229,27 @@ final class Apps {
         } catch (PackageManager.NameNotFoundException | Resources.NotFoundException e) {
             return null;
         }
+    }
+
+    /**
+     * Whether an icon fills its square, so it can be a tile by itself. A round one, one with a clear background or
+     * margins, or one that isn't square doesn't: it is drawn small and looked at near its corners and sides. Corners
+     * as round as a tile's still count as filled.
+     */
+    static boolean fillsSquare(Drawable d) {
+        if (d == null || d.getIntrinsicWidth() != d.getIntrinsicHeight()) return false;
+        int size = 48, last = size - 1, side = 2, corner = 5, mid = size / 2;
+        Bitmap b = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888);
+        Rect was = d.copyBounds();
+        d.setBounds(0, 0, size, size);
+        d.draw(new Canvas(b));
+        d.setBounds(was);
+        int[][] at = {{corner, corner}, {last - corner, corner}, {corner, last - corner}, {last - corner, last - corner},
+            {side, mid}, {last - side, mid}, {mid, side}, {mid, last - side}};
+        boolean fills = true;
+        for (int[] p : at) fills &= Color.alpha(b.getPixel(p[0], p[1])) > 200;
+        b.recycle();
+        return fills;
     }
 
     /**

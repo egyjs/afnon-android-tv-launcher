@@ -347,7 +347,8 @@ const W = { site: ar ? 'على التلفاز يفتح هذا' : 'On the TV this
   .more-label { top: 722px; }
   .fav { --fav-w: var(--layout-tile-favourite-width); top: 520px; inset-inline-start: calc(var(--layout-courtyard-inset-inline-start) + var(--i) * (var(--fav-w) + var(--layout-gap-favourites))); width: var(--fav-w); height: var(--layout-tile-favourite-height); padding: 22px 24px; flex-direction: column; justify-content: space-between; align-items: flex-start; font-size: var(--font-size-body-l); font-weight: 500; text-align: start; }
   /* Favourites as icons only (MainActivity.favouriteTile): the same tiles with the icon alone, larger, in the
-     middle; the name is in the hints. These examples are four; on the TV six are icons with no tiles. */
+     middle; the name is in the hints. These examples are four; on the TV, with six, an icon that
+     fills its square has no tile. */
   :global([data-fav-icons]) .fav { padding: 0; justify-content: center; align-items: center; }
   :global([data-fav-icons]) .fav span { display: none; }
   :global([data-fav-icons]) .fav :global(svg) { width: 112px; height: 112px; }
