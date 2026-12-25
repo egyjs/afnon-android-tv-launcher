@@ -4,6 +4,11 @@ All notable changes to Afnon. Versions match `versionName` in `app/build.gradle`
 
 ## [Unreleased]
 
+### Fixed
+- Today & Qibla: OK on a prayer opens its adhan's two choices, on the one it has now, so an extra OK changes nothing. One
+  OK used to turn it off, and the screen opens on the next prayer: a double press on Home's button silenced that adhan
+  until someone turned it on again. Sunrise, which has no adhan, no longer shows a bell.
+
 ## [0.11.2] - 2026-12-24
 
 ### Fixed
