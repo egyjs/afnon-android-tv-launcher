@@ -8,7 +8,7 @@
 
 Arabic first (RTL), English and Indonesian · Offline prayer times for 245 cities · 16 adhan voices · Qibla · 19 Quran radio stations and reciters
 
-**[⬇ Download the APK](https://github.com/egyjs/afnon-android-tv-launcher/releases/latest/download/afnon.apk)** · [Releases](https://github.com/egyjs/afnon-android-tv-launcher/releases) · **[Try it in your browser](https://egyjs.github.io/afnon-android-tv-launcher/)**
+**[📱 Install from your phone — no computer needed](https://github.com/egyjs/afnon-android-tv-launcher/releases/latest/download/afnon-installer.apk)** · [Try it in your browser](https://egyjs.github.io/afnon-android-tv-launcher/) · [APK for developers (adb)](https://github.com/egyjs/afnon-android-tv-launcher/releases/latest/download/afnon.apk)
 
 ![Afnon home screen in Arabic](docs/screenshots/home-ar.png)
 
@@ -325,7 +325,7 @@ docs/screenshots/     the images above, all from the real TV
 - **العربية أولًا**: من اليمين إلى اليسار، مع الإنجليزية والإندونيسية، والأرقام عربية أو لاتينية.
 - **بلا حسابات ولا إعلانات ولا تتبّع**. الإذاعة وحدها تستخدم الإنترنت.
 
-للتثبيت حمّل ملف [`afnon.apk`](https://github.com/egyjs/afnon-android-tv-launcher/releases/latest/download/afnon.apk) من صفحة الإصدارات، أو ابنِه من المصدر كما في قسم **Install** أعلاه. وللعودة إلى الشاشة الأصلية شغّل `tools/restore.sh` ثم أعد تشغيل
+للتثبيت من غير كمبيوتر: حمّل تطبيق التثبيت [afnon-installer.apk](https://github.com/egyjs/afnon-android-tv-launcher/releases/latest/download/afnon-installer.apk) على تلفون أندرويد على نفس شبكة الواي فاي بتاعة التلفاز، وافتحه واتبع الخطوات. أو حمّل ملف [afnon.apk](https://github.com/egyjs/afnon-android-tv-launcher/releases/latest/download/afnon.apk) من صفحة الإصدارات وثبّته بـ adb كما في قسم Install أعلاه. وللعودة إلى الشاشة الأصلية شغّل `tools/restore.sh` ثم أعد تشغيل
 التلفاز. وبعد الانتهاء أغلق «تصحيح الأخطاء عبر الشبكة» في خيارات المطوّرين.
 
 </div>
