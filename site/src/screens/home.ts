@@ -14,26 +14,43 @@ export function prayerNames(c: Ctx) {
   return names;
 }
 
+/** Text.ramadanIn: one and two in words, 3-10 أيام, 11 and up يومًا. */
+function ramadanIn(t: Ctx['t'], days: number) {
+  if (!t.ar) return days === 1 ? 'Ramadan tomorrow' : t.d(`Ramadan in ${days} days`);
+  if (days === 1) return 'رمضان غدًا';
+  if (days === 2) return 'رمضان بعد يومين';
+  return t.d(`رمضان بعد ${days}${days <= 10 ? ' أيام' : ' يومًا'}`);
+}
+
+/** The arch's second line, all that the day brings side by side (MainActivity.dayNote). */
+function dayNote(c: Ctx) {
+  const { t, day, now, h24 } = c;
+  const notes: string[] = [];
+  if (day.daysToRamadan > 0) notes.push(ramadanIn(t, day.daysToRamadan));
+  if (day.ramadan) {
+    // At night, tonight's suhoor; by day tomorrow's, and none on the last day.
+    const fasting = now >= day.times[FAJR] && now < day.times[MAGHRIB];
+    const until = clock(t, day.suhoorEnd, h24);
+    if (!fasting) notes.push(t.d((t.ar ? 'السحور حتى ' : 'Suhoor ends ') + until));
+    else if (day.ramadanTomorrow) notes.push(t.d((t.ar ? 'سحور الغد حتى ' : "Tomorrow's suhoor ends ") + until));
+  }
+  if (day.kahf) notes.unshift(t.s(notes.length ? 'kahfShort' : 'kahf'));
+  return notes.join(t.sep());
+}
+
 /** Arch label, name, countdown and sub lines (Home), with the approaching state. */
 export function archModel(c: Ctx) {
   const { t, day, now, h24 } = c;
   const names = prayerNames(c);
   const nextTime = clock(t, day.nextTime, h24);
   let label = t.s('nextPrayer'), name = names[day.nextIndex];
-  let sub = t.s('adhanAt') + ' ' + nextTime + t.sep() + day.city[t.lang], sub2 = '';
+  let sub = t.s('adhanAt') + ' ' + nextTime + t.sep() + day.city[t.lang];
+  const sub2 = dayNote(c);
   if (day.friday && day.nextIndex === DHUHR) label = t.s('jumuahLabel');
-  if (day.kahf) sub2 = t.s('kahf');
-  if (day.ramadan) {
-    // At night, tonight's suhoor; by day Friday keeps Al-Kahf, and the suhoor is tomorrow's: none on the last day.
-    const fasting = now >= day.times[FAJR] && now < day.times[MAGHRIB];
-    const until = clock(t, day.suhoorEnd, h24);
-    if (!fasting) sub2 = t.d((t.ar ? 'السحور حتى ' : 'Suhoor ends ') + until);
-    else if (!day.kahf) sub2 = day.ramadanTomorrow ? t.d((t.ar ? 'سحور الغد حتى ' : "Tomorrow's suhoor ends ") + until) : '';
-    if (day.nextIndex === MAGHRIB) {
-      label = t.s('iftarIn');
-      name = t.s('iftar');
-      sub = t.list('prayerNames')[MAGHRIB] + ' ' + nextTime + t.sep() + day.city[t.lang];
-    }
+  if (day.ramadan && day.nextIndex === MAGHRIB) {
+    label = t.s('iftarIn');
+    name = t.s('iftar');
+    sub = t.list('prayerNames')[MAGHRIB] + ' ' + nextTime + t.sep() + day.city[t.lang];
   }
   const left = secondsUntil(day.nextTime, now);
   return {

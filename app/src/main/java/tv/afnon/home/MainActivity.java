@@ -603,20 +603,12 @@ public class MainActivity extends Screen {
         if (day.friday) names[PrayerDay.DHUHR] = t.jumuah();
         String nextTime = time(day.nextTime, 1f).toString();
         String label = t.nextPrayer(), name = names[day.nextIndex];
-        String sub = t.adhanAt() + " " + nextTime + t.sep() + t.city(), sub2 = "";
+        String sub = t.adhanAt() + " " + nextTime + t.sep() + t.city(), sub2 = dayNote(now);
         if (day.friday && day.nextIndex == PrayerDay.DHUHR) label = t.jumuahLabel();
-        if (day.kahf) sub2 = t.kahf();
-        if (day.ramadan) {
-            // At night, tonight's suhoor; by day Friday keeps Al-Kahf, and the suhoor is tomorrow's: none on the last day.
-            boolean fasting = !now.before(day.times[PrayerDay.FAJR]) && now.before(day.times[PrayerDay.MAGHRIB]);
-            String until = time(day.suhoorEnd, 1f).toString();
-            if (!fasting) sub2 = t.suhoorEnds(until);
-            else if (!day.kahf) sub2 = day.ramadanTomorrow ? t.suhoorTomorrow(until) : "";
-            if (day.nextIndex == PrayerDay.MAGHRIB) {
-                label = t.iftarIn();
-                name = t.iftar();
-                sub = t.prayerNames()[PrayerDay.MAGHRIB] + " " + nextTime + t.sep() + t.city();
-            }
+        if (day.ramadan && day.nextIndex == PrayerDay.MAGHRIB) {
+            label = t.iftarIn();
+            name = t.iftar();
+            sub = t.prayerNames()[PrayerDay.MAGHRIB] + " " + nextTime + t.sep() + t.city();
         }
         archLabel.setText(label);
         archName.setText(name);
@@ -658,6 +650,23 @@ public class MainActivity extends Screen {
             cellTime[i].setTypeface(tf);
             if (!t.ar) cellTag[i].setLetterSpacing(0.2f);
         }
+    }
+
+    /**
+     * The arch's second line: all that the day brings, side by side. Al-Kahf on a Friday; the days to Ramadan, from 1 Rajab;
+     * in Ramadan the suhoor, tonight's at night, by day tomorrow's, and none on the last day. Empty when there is nothing.
+     */
+    private String dayNote(Date now) {
+        List<String> notes = new ArrayList<>();
+        if (day.daysToRamadan > 0) notes.add(t.ramadanIn(day.daysToRamadan));
+        if (day.ramadan) {
+            boolean fasting = !now.before(day.times[PrayerDay.FAJR]) && now.before(day.times[PrayerDay.MAGHRIB]);
+            String until = time(day.suhoorEnd, 1f).toString();
+            if (!fasting) notes.add(t.suhoorEnds(until));
+            else if (day.ramadanTomorrow) notes.add(t.suhoorTomorrow(until));
+        }
+        if (day.kahf) notes.add(0, notes.isEmpty() ? t.kahf() : t.kahfShort());
+        return String.join(t.sep(), notes);
     }
 
     private void updateWifi() {

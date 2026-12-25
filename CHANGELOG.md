@@ -31,6 +31,9 @@ All notable changes to Afnon. Versions match `versionName` in `app/build.gradle`
   lost. A newer write now replaces the one still waiting. Found in the review of #41.
 
 ### Added
+- Home: from 1 Rajab the second line of the arch counts the days to Ramadan («رمضان بعد 45 يومًا»), by the Hijri date above
+  it with its adjustment. On a Friday it stands beside «سورة الكهف اليوم», and so does the suhoor on a Ramadan Friday, which
+  Al-Kahf used to hide by day.
 - Website pages for mosques, Ramadan 1448, and TCL / Xiaomi / Sony / Hisense TVs (Arabic and English).
 - The phone installer now speaks Indonesian, like the launcher (it was Arabic and English only).
 
