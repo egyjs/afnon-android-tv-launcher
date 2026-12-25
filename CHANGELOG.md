@@ -9,6 +9,16 @@ All notable changes to Afnon. Versions match `versionName` in `app/build.gradle`
   first put the saved TCL entry back and deleted its copy, the second wrote Afnon's over it, and the saved entry was
   lost. A newer write now replaces the one still waiting. Found in the review of #41.
 
+### Added
+- Website pages for mosques, Ramadan 1448, and TCL / Xiaomi / Sony / Hisense TVs (Arabic and English).
+
+- The phone installer now speaks Indonesian, like the launcher (it was Arabic and English only).
+
+### Changed
+- Website and listings now lead with installing from your phone (the phone installer), with the APK as the
+  developers' link, and say the current numbers: 245 cities in 45 countries, 16 adhan voices, 19 Quran radio
+  stations and reciters, Arabic, English and Indonesian.
+
 ## [0.11.2] - 2026-12-24
 
 ### Fixed
