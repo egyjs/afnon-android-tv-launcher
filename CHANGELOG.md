@@ -12,6 +12,8 @@ All notable changes to Afnon. Versions match `versionName` in `app/build.gradle`
 - Settings → Radio, in English and Indonesian: the help under Screen off while listening fits its line. It stopped in the
   middle of a word, before saying that any key brings the screen back. In Indonesian the row's long choices also wrapped
   its name and pushed the help out of the row; two of them are shorter.
+- Screensaver: the widest times stay on one line, a little smaller. 10:00 م or 10:00 PM broke into two (13 minutes a day in
+  Arabic with Western digits, 32 in English and Indonesian) and pushed the last line out of the arch.
 - The adhan while Afnon's screensaver shows: closing it could put the TV to sleep instead of opening the call, on TVs
   that sleep once their idle time is over. Afnon now wakes the TV first.
 - The call to prayer and Home's reminder: as either comes up, OK and Back do nothing for two and a half seconds and no
