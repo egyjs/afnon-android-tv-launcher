@@ -4,6 +4,10 @@ All notable changes to Afnon. Versions match `versionName` in `app/build.gradle`
 
 ## [Unreleased]
 
+### Fixed
+- The adhan voices: the list opens in silence, and a voice plays when you move to it. It used to play the current adhan
+  aloud as it opened, at any hour.
+
 ## [0.11.2] - 2026-12-24
 
 ### Fixed
