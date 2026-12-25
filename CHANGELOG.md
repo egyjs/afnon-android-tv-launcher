@@ -4,6 +4,12 @@ All notable changes to Afnon. Versions match `versionName` in `app/build.gradle`
 
 ## [Unreleased]
 
+### Fixed
+- The Home key closes what is open over Home: the radio's card, its station list and the inputs. It did nothing while one
+  of them was open.
+- Settings: a list, or a choice being changed, closes when you leave with the Home key. It was still there when you came
+  back, even hours later, and the next OK saved it: another calculation method, for one.
+
 ## [0.11.2] - 2026-12-24
 
 ### Fixed
