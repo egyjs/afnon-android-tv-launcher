@@ -18,10 +18,10 @@ const heading = page.title[lang].split(' · ').find((p) => p !== name) ?? page.t
 const L = ar
   ? { download: 'التثبيت من تلفونك (من غير كمبيوتر)', dev: 'تنزيل APK للمطوّرين', source: 'الكود المصدري على GitHub', screens: 'الشاشات', lang: 'English', skip: 'انتقل إلى الشاشة',
       tvLabel: 'معاينة شاشة التلفاز', keys: 'الأسهم للتنقل · Enter موافق · Esc رجوع',
-      foot: 'مجاني ومفتوح المصدر (MIT). المعاينة لا ترسل أي بيانات؛ إعداداتك تُحفظ في هذا المتصفح فقط.' }
+      qr: 'امسح الرمز بتلفونك الأندرويد (على نفس شبكة الواي فاي بتاعة التلفاز) عشان تنزّل تطبيق التثبيت', qrAlt: 'رمز QR لتطبيق تثبيت أفنون', foot: 'مجاني ومفتوح المصدر (MIT). المعاينة لا ترسل أي بيانات؛ إعداداتك تُحفظ في هذا المتصفح فقط.' }
   : { download: 'Install from your phone (no computer)', dev: 'Download the APK (developers)', source: 'Source on GitHub', screens: 'Screens', lang: 'العربية', skip: 'Skip to the screen',
       tvLabel: 'TV screen preview', keys: 'Arrows move · Enter is OK · Esc is Back',
-      foot: 'Free and open source (MIT). This preview sends no data; your settings stay in this browser.' };
+      qr: 'Scan with your Android phone (same Wi-Fi as the TV) to get the installer', qrAlt: 'QR code for the Afnon phone installer', foot: 'Free and open source (MIT). This preview sends no data; your settings stay in this browser.' };
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'SoftwareApplication',
@@ -101,6 +101,11 @@ const jsonLd = {
       <p class="lede">{page.description[lang]}</p>
       {page.body[lang].map((para) => <p>{para}</p>)}
     </article>
+
+    <figure class="install-qr">
+      <a href={INSTALLER}><img src={import.meta.env.BASE_URL.replace(/\/?$/, '/') + 'installer-qr.png'} alt={L.qrAlt} width="180" height="180" loading="lazy" /></a>
+      <figcaption>{L.qr}</figcaption>
+    </figure>
   </main>
 
   <footer class="foot">
@@ -137,6 +142,9 @@ const jsonLd = {
   .about { max-width: 760px; margin: var(--space-6) 0; font-size: 18px; }
   .about .lede { font-size: 21px; color: var(--color-plaster-100); }
   .about p { color: var(--color-mist-400); }
+  .install-qr { text-align: center; margin: var(--space-6) 0; }
+  .install-qr img { background: #fff; padding: 10px; border-radius: var(--radius-tile); }
+  .install-qr figcaption { color: var(--color-mist-400); font-size: 16px; margin-top: var(--space-2); }
   .foot { border-top: 1px solid var(--color-line-soft); padding: var(--space-5) var(--gutter); text-align: center; color: var(--color-mist-400); font-size: 15px; }
   .foot .sacred { font-size: 24px; }
 </style>

@@ -10,6 +10,10 @@ Arabic first (RTL), English and Indonesian · Offline prayer times for 245 citie
 
 **[📱 Install from your phone — no computer needed](https://github.com/egyjs/afnon-android-tv-launcher/releases/latest/download/afnon-installer.apk)** · [Try it in your browser](https://egyjs.github.io/afnon-android-tv-launcher/) · [APK for developers (adb)](https://github.com/egyjs/afnon-android-tv-launcher/releases/latest/download/afnon.apk)
 
+<a href="https://github.com/egyjs/afnon-android-tv-launcher/releases/latest/download/afnon-installer.apk"><img src="site/public/installer-qr.png" alt="QR code for the Afnon phone installer" width="180" /></a>
+
+**Scan with your Android phone** (same Wi-Fi as the TV) to get the installer.
+
 ![Afnon home screen in Arabic](docs/screenshots/home-ar.png)
 
 </div>
@@ -330,6 +334,8 @@ docs/screenshots/     the images above, all from the real TV
 
 للتثبيت من غير كمبيوتر: حمّل تطبيق التثبيت [afnon-installer.apk](https://github.com/egyjs/afnon-android-tv-launcher/releases/latest/download/afnon-installer.apk) على تلفون أندرويد على نفس شبكة الواي فاي بتاعة التلفاز، وافتحه واتبع الخطوات. أو حمّل ملف [afnon.apk](https://github.com/egyjs/afnon-android-tv-launcher/releases/latest/download/afnon.apk) من صفحة الإصدارات وثبّته بـ adb كما في قسم Install أعلاه. وللعودة إلى الشاشة الأصلية شغّل `tools/restore.sh` ثم أعد تشغيل
 التلفاز. وبعد الانتهاء أغلق «تصحيح الأخطاء عبر الشبكة» في خيارات المطوّرين.
+
+<p align="center"><a href="https://github.com/egyjs/afnon-android-tv-launcher/releases/latest/download/afnon-installer.apk"><img src="site/public/installer-qr.png" alt="رمز QR لتطبيق تثبيت أفنون" width="180" /></a><br /><b>امسح الرمز بتلفونك الأندرويد</b> (على نفس شبكة الواي فاي بتاعة التلفاز) عشان تنزّل تطبيق التثبيت.</p>
 
 </div>
 
