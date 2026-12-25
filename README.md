@@ -154,6 +154,9 @@ installer. Source in `installer/` (plain Java, an ADB client library and Conscry
 
 Download [`afnon.apk`](https://github.com/egyjs/afnon-android-tv-launcher/releases/latest/download/afnon.apk) from the latest release, then:
 
+No Android phone? On the TV, open the **Downloader** app and enter code **9878833**
+([aftv.news/9878833](https://aftv.news/9878833)) — it fetches the same latest `afnon.apk`.
+
 ```bash
 export TV=192.168.1.50:5555
 adb connect $TV
