@@ -10,6 +10,9 @@ All notable changes to Afnon. Versions match `versionName` in `app/build.gradle`
 - The call to prayer and Home's reminder: as either comes up, OK and Back do nothing for two and a half seconds and no
   button is lit. They were meant for what was on: an OK pressed just then stopped the adhan as it began, a Back closed
   its screen, and on Home the reminder closed unread.
+- Today & Qibla: OK on a prayer opens its adhan's two choices, on the one it has now, so an extra OK changes nothing. One
+  OK used to turn it off, and the screen opens on the next prayer: a double press on Home's button silenced that adhan
+  until someone turned it on again. Sunrise, which has no adhan, no longer shows a bell.
 
 ### Added
 - Website pages for mosques, Ramadan 1448, and TCL / Xiaomi / Sony / Hisense TVs (Arabic and English).

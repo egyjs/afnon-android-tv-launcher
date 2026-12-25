@@ -4,6 +4,7 @@
 import Arch from '../components/Arch.astro';
 import Icon from '../components/Icon.astro';
 import type { Ctx } from '../lib/ctx';
+import { SUNRISE } from '../lib/prayer';
 import { href } from '../lib/site';
 import { prayerDayModel, pickerModel } from './prayer-day';
 
@@ -15,6 +16,8 @@ const archM = { left: 0, html: m.html as any, attr: m.attr as any };
 const pm = pickerModel(ctx, 0);
 const hints = (...h: string[]) => JSON.stringify(h);
 const rowHints = hints(t.hintOk(t.s('bellToggle')), t.s('hintQibla'), t.s('hintBackHome'));
+// Sunrise has no adhan to switch.
+const sunriseHints = hints(t.s('hintQibla'), t.s('hintBackHome'));
 // Toward the Qibla side (the end side) is Right in English and Left in Arabic.
 const toEnd = t.ar ? 'data-nav-left' : 'data-nav-right';
 const toStart = t.ar ? 'data-nav-right' : 'data-nav-left';
@@ -47,7 +50,7 @@ const dial = (needle: string, north: string, a: Record<string, Record<string, st
 
 {day.times.map((_, i) => (
   <button class="ft row day-row" data-row={i} data-a={'r' + i} data-state={m.attr!['r' + i]['data-state']} data-bell={m.attr!['r' + i]['data-bell']}
-    aria-label={m.attr!['r' + i]['aria-label']} style={`top:${236 + i * 116}px`} data-hints={rowHints}
+    aria-label={m.attr!['r' + i]['aria-label']} style={`top:${236 + i * 116}px`} data-hints={i === SUNRISE ? sunriseHints : rowHints}
     {...{ [toEnd]: '.room-btn', [toStart]: `[data-row="${i}"]` }} {...(i === day.times.length - 1 ? { 'data-nav-down': `[data-row="${i}"]` } : {})} {...(i === 0 ? { 'data-nav-up': '.home-pill' } : {})} {...(i === day.nextIndex ? { 'data-focus-start': '' } : {})}>
     <span class="r-name" data-k={'n' + i} set:html={m.html['n' + i]} />
     <span class="r-status" data-k={'s' + i} set:html={m.html['s' + i]} />
@@ -86,9 +89,14 @@ const dial = (needle: string, north: string, a: Record<string, Record<string, st
   </div>
 </div>
 
+<div class="chooser" data-chooser hidden></div>
+
 <script>
   import { live, bind } from '../scripts/live';
+  import { SUNRISE } from '../lib/prayer';
+  import { prayerNames } from './home';
   import { prayerDayModel, pickerModel, loadBells, saveBells, loadFacing, saveFacing } from './prayer-day';
+  import { chooserHtml } from './settings';
   import type { Ctx } from '../lib/ctx';
 
   const stage = document.querySelector<HTMLElement>('.tv')!;
@@ -109,15 +117,49 @@ const dial = (needle: string, north: string, a: Record<string, Record<string, st
       }
     });
 
-    // OK on a row turns its adhan on or off. Focus on a row is remembered for Left/Right from the room button.
+    // OK on a row opens its adhan's two choices, on the one it has now, so another OK changes nothing (PrayerDayActivity.openBell).
+    const list = $('[data-chooser]');
+    let picking = -1;
+    const closeList = () => {
+      const row = rows[picking];
+      picking = -1;
+      list.hidden = true;
+      list.innerHTML = '';
+      rerender();
+      row.focus({ preventScroll: true });
+    };
+    const choose = (k: number) => {
+      const b = loadBells();
+      b[picking] = k === 0;
+      saveBells(b);
+      closeList();
+    };
+    const items = () => [...list.querySelectorAll<HTMLElement>('[data-item]')];
+    // Focus on a row is remembered for Left/Right from the room button.
     rows.forEach((r, i) => {
       r.addEventListener('click', () => {
-        const b = loadBells();
-        b[i] = !b[i];
-        saveBells(b);
-        rerender();
+        if (!last || i === SUNRISE) return;
+        const on = loadBells()[i], { t } = last;
+        picking = i;
+        list.innerHTML = chooserHtml(t, prayerNames(last)[i], [{ label: t.bell(true), chosen: on }, { label: t.bell(false), chosen: !on }]);
+        list.hidden = false;
+        items()[on ? 0 : 1].focus({ preventScroll: true });
       });
       r.addEventListener('focus', () => { room.dataset[toStart] = `[data-row="${i}"]`; });
+    });
+    list.addEventListener('keydown', (e) => {
+      e.preventDefault();
+      e.stopPropagation(); // the list has the keys, as the picker below
+      const at = items().indexOf(document.activeElement as HTMLElement);
+      if (e.key === 'Escape') closeList();
+      else if (e.key === 'ArrowUp') items()[0].focus({ preventScroll: true });
+      else if (e.key === 'ArrowDown') items()[1].focus({ preventScroll: true });
+      else if ((e.key === 'Enter' || e.key === ' ') && !e.repeat && at >= 0) choose(at);
+    });
+    list.addEventListener('click', (e) => {
+      const item = (e.target as HTMLElement).closest<HTMLElement>('[data-item]');
+      if (item) choose(+item.dataset.item!);
+      else if (e.target === list) closeList();
     });
 
     const picker = $('[data-picker]');
@@ -182,6 +224,7 @@ const dial = (needle: string, north: string, a: Record<string, Record<string, st
   .r-status { font-size: var(--font-size-label); opacity: 0.85; white-space: nowrap; }
   .r-time { min-width: 120px; font-size: 40px; text-align: end; white-space: nowrap; }
   .bell { width: 56px; height: 56px; flex: none; border-radius: 50%; display: grid; place-items: center; }
+  .day-row[data-row='1'] .bell { visibility: hidden; } /* Sunrise: no adhan, so no bell; its place keeps the times in one column */
   .day-row[data-bell='true'] .bell { background: var(--color-lapis-700); color: var(--color-gold-400); }
   .day-row[data-bell='true']:is(:focus, [data-state='now']) .bell,
   :global(.tv:not(:focus-within)) .day-row[data-bell='true'][data-focus-start] .bell { background: var(--color-lapis-900); }
