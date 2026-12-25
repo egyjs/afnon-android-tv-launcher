@@ -7,6 +7,7 @@ import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
 import android.content.pm.ResolveInfo;
+import android.graphics.Outline;
 import android.graphics.Typeface;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
@@ -28,6 +29,7 @@ import android.view.Gravity;
 import android.view.KeyEvent;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.ViewOutlineProvider;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
@@ -114,6 +116,12 @@ public class MainActivity extends Screen {
     @Override
     protected void onNewIntent(Intent intent) {
         super.onNewIntent(intent);
+        // What was opened over Home goes with the Home key. A prayer's reminder came by itself and waits for its answer, and
+        // the Input button brings a panel of its own (runTest).
+        if (!intent.getBooleanExtra(Inputs.EXTRA_PANEL, false)) {
+            closeRadioCard(false);
+            closeInputsPanel(false);
+        }
         boolean changed = loadSettings(intent);
         if (changed) build();
         // Home key from anywhere: back to Home with focus on the arch (FocusMap: Home key). Posted, because the
@@ -154,6 +162,7 @@ public class MainActivity extends Screen {
             List<Inputs.Source> sources = Inputs.list(this);
             if (!sources.isEmpty()) showInputsPanel(sources);
         });
+        else if ("saver".equals(kind)) AfnonDream.testCallAt = System.currentTimeMillis() + 40_000;
         else if (RemoteKeys.watch != null) RemoteKeys.watch.test(kind, 8000);
     }
 
@@ -218,6 +227,7 @@ public class MainActivity extends Screen {
     void build() {
         newRoot();
         card = null;   // a reminder card went with the old root
+        tick.removeCallbacks(cardKeys);
         radioCard = null;
         // The package manager is slow on this TV; a palette switch keeps the apps (and icons) it already has.
         if (!sameApps || favApps == null) {
@@ -443,14 +453,19 @@ public class MainActivity extends Screen {
     /**
      * The favourites row at the design's place (520): every favourite in view, four to six tiles sharing the
      * courtyard's width. Four are the design's 248 px tiles, exactly as before; five and six are narrower, with a
-     * little less padding and smaller names so they still read. Icons only (Settings → Display) keeps the same
-     * tiles with the icon alone, larger, in the middle.
+     * little less padding and smaller names so they still read. Icons only (Settings → Display) puts a large
+     * icon in the middle of each; six leave little room round it, so there an icon
+     * that fills its square is the tile, as tall as the row.
      */
     private void buildFavourites() {
         boolean iconsOnly = Prefs.favIconsOnly(this);
         int count = Math.max(Apps.FAVOURITE_SLOTS, Math.min(favApps.size(), Apps.FAVOURITES_MAX));
         float gap = Tokens.LAYOUT_GAP_FAVOURITES, h = Tokens.LAYOUT_TILE_FAVOURITE_HEIGHT;
         float w = (Tokens.COURT_W - (count - 1) * gap) / count;
+        if (iconsOnly && count == Apps.FAVOURITES_MAX) {
+            w = h;
+            gap = (Tokens.COURT_W - count * w) / (count - 1);
+        }
         favTiles.clear();
         favNames.clear();
         for (int i = 0; i < count; i++) {
@@ -468,15 +483,30 @@ public class MainActivity extends Screen {
     private FocusTile favouriteTile(String pkg, boolean iconsOnly, int count) {
         FocusTile b = new FocusTile(this, Tokens.RADIUS_TILE);
         ImageView icon = new ImageView(this);
-        if (!icons.containsKey(pkg)) icons.put(pkg, Apps.icon(this, pkg));
+        if (!icons.containsKey(pkg)) {
+            Drawable large = iconsOnly ? Apps.largeIcon(this, pkg) : null;
+            icons.put(pkg, large != null ? large : Apps.icon(this, pkg));
+        }
         Apps.showIcon(icon, icons.get(pkg));
         String name = appName(pkg);
         // TalkBack reads this in both modes; as icons only it is the tile's only name.
         b.setContentDescription(name);
         if (iconsOnly) {
-            // The name moves to the hints; the icon takes the tile.
+            // The name moves to the hints; the icon takes the tile, or with six is the tile, with its corners. A round
+            // or see-through icon keeps the tile behind it.
+            boolean whole = count == Apps.FAVOURITES_MAX && Apps.fillsSquare(icons.get(pkg));
+            float radius = Ui.px(whole ? Tokens.RADIUS_TILE : Tokens.RADIUS_CELL);
+            if (whole) b.setRest(0, 0, 0);
             icon.setScaleType(ImageView.ScaleType.FIT_CENTER);
-            b.addView(icon, new FrameLayout.LayoutParams(Ui.ipx(72), Ui.ipx(72), Gravity.CENTER));
+            icon.setOutlineProvider(new ViewOutlineProvider() {
+                @Override
+                public void getOutline(View v, Outline o) {
+                    o.setRoundRect(0, 0, v.getWidth(), v.getHeight(), radius);
+                }
+            });
+            icon.setClipToOutline(true);
+            int size = whole ? -1 : Ui.ipx(112);
+            b.addView(icon, new FrameLayout.LayoutParams(size, size, Gravity.CENTER));
         } else {
             // Four as in the design; five and six a step smaller each, so names keep most of their letters.
             int step = count - Apps.FAVOURITE_SLOTS, pad = 24 - 4 * step;
@@ -1031,7 +1061,18 @@ public class MainActivity extends Screen {
 
     // ---------------------------------------------------------------- reminder card
 
-    /** "Asr in 13 minutes" at the bottom end, over the apps; it takes focus until Got it, Today's prayers or Back. */
+    /** The reminder's pause is over: its buttons can be focused, and Got it is. */
+    private final Runnable cardKeys = () -> {
+        ready = true;
+        cardOk.setFocusable(true);
+        cardDay.setFocusable(true);
+        cardOk.requestFocus();
+    };
+
+    /**
+     * "Asr in 13 minutes" at the bottom end, over the apps; after a short pause ({@link #stray}) it takes focus until Got
+     * it, Today's prayers or Back.
+     */
     private void showReminder() {
         if (card != null) dismissReminder();
         closeRadioCard(false);
@@ -1088,9 +1129,13 @@ public class MainActivity extends Screen {
         FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(Ui.ipx(680), -2, Gravity.BOTTOM | Gravity.END);
         lp.setMarginEnd(Ui.ipx(96));
         lp.bottomMargin = Ui.ipx(56);
+        // Its buttons are off before the tiles are, or the focus would go to the first of them.
+        ready = false;
+        cardOk.setFocusable(false);
+        cardDay.setFocusable(false);
+        tick.postDelayed(cardKeys, Tokens.MOTION_KEY_PAUSE_MS);
         root.addView(card, lp);
         setNodesFocusable(false);
-        cardOk.requestFocus();
         List<String> h = new ArrayList<>();
         h.add(t.hintOk(t.apOk()));
         h.add(t.hintBackHome().replace(t.home(), t.dismiss()));
@@ -1112,6 +1157,7 @@ public class MainActivity extends Screen {
 
     private void dismissReminder() {
         if (card == null) return;
+        tick.removeCallbacks(cardKeys);
         root.removeView(card);
         card = null;
         setNodesFocusable(true);
@@ -1170,6 +1216,7 @@ public class MainActivity extends Screen {
             return super.dispatchKeyEvent(e);
         }
         if (card != null) {
+            if (stray(e)) return true;
             if (k == KeyEvent.KEYCODE_BACK) {
                 if (e.getAction() == KeyEvent.ACTION_UP) dismissReminder();
                 return true;

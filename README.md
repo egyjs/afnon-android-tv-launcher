@@ -154,6 +154,9 @@ installer. Source in `installer/` (plain Java, an ADB client library and Conscry
 
 Download [`afnon.apk`](https://github.com/egyjs/afnon-android-tv-launcher/releases/latest/download/afnon.apk) from the latest release, then:
 
+No Android phone? On the TV, open the **Downloader** app and enter code **9878833**
+([aftv.news/9878833](https://aftv.news/9878833)) — it fetches the same latest `afnon.apk`.
+
 ```bash
 export TV=192.168.1.50:5555
 adb connect $TV
@@ -222,6 +225,7 @@ adb shell am start -n tv.afnon.home/.MainActivity --es test call      # the call
 adb shell am start -n tv.afnon.home/.MainActivity --es test banner    # the banner and its voice, 8 s later (open another app)
 adb shell am start -n tv.afnon.home/.MainActivity --es test announce  # «حان الآن موعد صلاة …», 8 s later
 adb shell am start -n tv.afnon.home/.MainActivity --es test radio     # radio on / off
+bash tools/test-saver-call.sh   # the call while the screensaver shows (1 minute; turns the TV off if it fails)
 adb shell am start -n tv.afnon.home/.MainActivity --es station nablus # pick a station (ids in Radio.STATIONS)
 bash tools/shot.sh home                                               # screenshot to state/shots/
 ```

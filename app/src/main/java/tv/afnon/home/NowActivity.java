@@ -16,10 +16,10 @@ import java.util.Date;
 
 /**
  * The call to prayer (design/Home.dc.html, mode "now"): over whatever was on, the arch, حي على الصلاة, the prayer
- * and its time, and the adhan, which starts by itself (Settings → Adhan). The focused button stops or plays it
- * again; Back or Dismiss closes, and so does leaving the screen. It closes by itself 1, 5 or 10 minutes after it
- * opens, or when the adhan ends (Settings → Reminders → Close the call screen; 10 minutes by default). It runs in
- * its own task, so closing returns to the app that was playing.
+ * and its time, and the adhan, which starts by itself (Settings → Adhan). After a short pause ({@link #stray}) the
+ * focused button stops or plays it again; Back or Dismiss closes, and so does leaving the screen. It closes by itself
+ * 1, 5 or 10 minutes after it opens, or when the adhan ends (Settings → Reminders → Close the call screen; 10 minutes
+ * by default). It runs in its own task, so closing returns to the app that was playing.
  */
 public class NowActivity extends Screen {
 
@@ -38,6 +38,10 @@ public class NowActivity extends Screen {
     private boolean started;
 
     private final Runnable autoClose = this::finish;
+    private final Runnable takeKeys = () -> {
+        ready = true;
+        giveKeys();
+    };
 
     @Override
     void build() {
@@ -77,7 +81,7 @@ public class NowActivity extends Screen {
         lineHeight(name, 1.1f);
         lineHeight(when, 1.2f);
 
-        playButton = pill(Tokens.GOLD_400, 0);
+        playButton = pill(Tokens.GOLD_400, 2);
         playLabel = (TextView) playButton.getChildAt(0);
         playButton.setOnClickListener(v -> {
             if (player != null) stopAdhan();
@@ -106,13 +110,27 @@ public class NowActivity extends Screen {
         place(col, 640, 230, 640, ViewGroup.LayoutParams.WRAP_CONTENT);
         setContentView(root);
         updatePlayLabel();
-        playButton.requestFocus();
+        giveKeys();
 
         if (!started) {
             started = true;
             if (Prefs.adhan(this)) startAdhan();
             scheduleClose();
         }
+    }
+
+    /** The buttons can be focused, and Stop is, once the pause is over. */
+    private void giveKeys() {
+        for (FocusTile b : new FocusTile[] {playButton, dismissButton}) b.setFocusable(ready);
+        if (ready) playButton.requestFocus();
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (ready) return;
+        tick.removeCallbacks(takeKeys);
+        tick.postDelayed(takeKeys, Tokens.MOTION_KEY_PAUSE_MS);
     }
 
     /**
@@ -126,7 +144,7 @@ public class NowActivity extends Screen {
         else if (player == null) tick.postDelayed(autoClose, Tokens.MOTION_CALL_SILENT_DISMISS_MS);
     }
 
-    /** A 420×76 pill: gold when focused; at rest the given fill, or a soft outline. */
+    /** A 420×76 pill: gold when focused; at rest a soft outline, which shows that Stop is a button before it is lit. */
     private FocusTile pill(int restFill, float border) {
         FocusTile b = new FocusTile(this, 38);
         b.setRest(restFill == 0 ? 0 : Tokens.LAPIS_800, Tokens.LINE_SOFT, border);
@@ -208,6 +226,7 @@ public class NowActivity extends Screen {
 
     @Override
     public boolean dispatchKeyEvent(KeyEvent e) {
+        if (stray(e)) return true;
         int k = e.getKeyCode();
         if (k == KeyEvent.KEYCODE_BACK) {
             if (e.getAction() == KeyEvent.ACTION_UP) finish();
@@ -231,6 +250,7 @@ public class NowActivity extends Screen {
     @Override
     protected void onDestroy() {
         tick.removeCallbacks(autoClose);
+        tick.removeCallbacks(takeKeys);
         stopAdhan();
         super.onDestroy();
     }

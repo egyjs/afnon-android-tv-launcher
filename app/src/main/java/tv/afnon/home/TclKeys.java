@@ -5,6 +5,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.os.Handler;
 import android.os.Looper;
+import android.os.SystemClock;
 import android.provider.Settings;
 import android.util.Log;
 
@@ -47,6 +48,13 @@ final class TclKeys {
     private static final String SAVED_PREFIX = "AfnonSavedKey_";
     /** Time for TCL's observer to reread the list before the keys change. */
     private static final long LIST_SETTLE_MS = 1000;
+    /**
+     * One write waits at a time. A newer install holds every entry again, so the write still waiting is dropped: two
+     * waiting writes ran in turn, and when a button was let go and taken again within LIST_SETTLE_MS, the first put
+     * the saved entry back and deleted its copy, then the second wrote Afnon's over it, and the saved entry was lost.
+     */
+    private static final Handler MAIN = new Handler(Looper.getMainLooper());
+    private static final Object PENDING = new Object();
 
     private TclKeys() {
     }
@@ -86,7 +94,8 @@ final class TclKeys {
             JSONArray list = new JSONArray();
             for (String code : all) list.put(code);
             if (!all.equals(codes)) Settings.Global.putString(r, LIST, list.toString());
-            new Handler(Looper.getMainLooper()).postDelayed(() -> writeKeys(r, values, restored), LIST_SETTLE_MS);
+            MAIN.removeCallbacksAndMessages(PENDING);
+            MAIN.postAtTime(() -> writeKeys(r, values, restored), PENDING, SystemClock.uptimeMillis() + LIST_SETTLE_MS);
             return true;
         } catch (SecurityException | JSONException e) {
             Log.w(TAG, "TCL key remapping unavailable", e);
