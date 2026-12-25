@@ -7,13 +7,28 @@ All notable changes to Afnon. Versions match `versionName` in `app/build.gradle`
 ### Fixed
 - The adhan voices: the list opens in silence, and a voice plays when you move to it. It used to play the current adhan
   aloud as it opened, at any hour.
+- The adhan while Afnon's screensaver shows: closing it could put the TV to sleep instead of opening the call, on TVs
+  that sleep once their idle time is over. Afnon now wakes the TV first.
+- The call to prayer and Home's reminder: as either comes up, OK and Back do nothing for two and a half seconds and no
+  button is lit. They were meant for what was on: an OK pressed just then stopped the adhan as it began, a Back closed
+  its screen, and on Home the reminder closed unread.
+- Today & Qibla: OK on a prayer opens its adhan's two choices, on the one it has now, so an extra OK changes nothing. One
+  OK used to turn it off, and the screen opens on the next prayer: a double press on Home's button silenced that adhan
+  until someone turned it on again. Sunrise, which has no adhan, no longer shows a bell.
+- The Home key closes what is open over Home: the radio's card, its station list and the inputs. It did nothing while one
+  of them was open.
+- Settings: a list, or a choice being changed, closes when you leave with the Home key. It was still there when you came
+  back, even hours later, and the next OK saved it: another calculation method, for one.
+- TCL remote buttons: when a button was let go and taken again within a second, two delayed writes ran in turn: the
+  first put the saved TCL entry back and deleted its copy, the second wrote Afnon's over it, and the saved entry was
+  lost. A newer write now replaces the one still waiting. Found in the review of #41.
 
 ### Added
 - Website pages for mosques, Ramadan 1448, and TCL / Xiaomi / Sony / Hisense TVs (Arabic and English).
-
 - The phone installer now speaks Indonesian, like the launcher (it was Arabic and English only).
 
 ### Changed
+- Favourites as icons only: larger icons with rounded corners. With six, an icon that fills its square needs no tile.
 - Website and listings now lead with installing from your phone (the phone installer), with the APK as the
   developers' link, and say the current numbers: 245 cities in 45 countries, 16 adhan voices, 19 Quran radio
   stations and reciters, Arabic, English and Indonesian.

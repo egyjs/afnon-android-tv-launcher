@@ -266,6 +266,8 @@ final class Tokens {
     static final long MOTION_SAVED_LIFETIME_MS = 2000;
     /** motion.call-auto-dismiss: The call screen closes by itself: the default of Settings → Reminders → Close the call screen */
     static final long MOTION_CALL_AUTO_DISMISS_MS = 600000;
+    /** motion.key-pause: The call screen and Home's reminder come up by themselves: for this long OK and Back do nothing there */
+    static final long MOTION_KEY_PAUSE_MS = 2500;
     /** motion.call-silent-dismiss: The call screen set to close when the adhan ends, with no adhan playing */
     static final long MOTION_CALL_SILENT_DISMISS_MS = 60000;
     /** verse.arabic-sizes: px, largest first; the longest ayah (2:282) needs the last */
