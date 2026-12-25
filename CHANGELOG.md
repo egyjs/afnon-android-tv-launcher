@@ -5,6 +5,8 @@ All notable changes to Afnon. Versions match `versionName` in `app/build.gradle`
 ## [Unreleased]
 
 ### Fixed
+- The adhan voices: the list opens in silence, and a voice plays when you move to it. It used to play the current adhan
+  aloud as it opened, at any hour.
 - The adhan while Afnon's screensaver shows: closing it could put the TV to sleep instead of opening the call, on TVs
   that sleep once their idle time is over. Afnon now wakes the TV first.
 - The call to prayer and Home's reminder: as either comes up, OK and Back do nothing for two and a half seconds and no

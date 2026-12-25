@@ -582,7 +582,10 @@ abstract class Screen extends Activity {
         openChooser(title, items, selected, pick, null);
     }
 
-    /** onFocus, if given, hears each item as focus reaches it (the adhan list plays that voice). */
+    /**
+     * onFocus, if given, hears each item the focus moves to (the adhan list plays that voice), but not the one the list
+     * opens on: a list plays nothing by being opened.
+     */
     void openChooser(String title, String[] items, int selected, IntConsumer pick, IntConsumer onFocus) {
         openChooser(title, items, null, selected, pick, onFocus);
     }
@@ -592,6 +595,7 @@ abstract class Screen extends Activity {
      * colour, ringed in gold, with a smaller disc in its second in the middle.
      */
     void openChooser(String title, String[] items, int[][] swatches, int selected, IntConsumer pick, IntConsumer onFocus) {
+        boolean[] opened = {false};
         chooser = new FrameLayout(this);
         chooser.setBackgroundColor(Tokens.SCRIM_MENU);
         chooser.setClickable(true);
@@ -649,7 +653,7 @@ abstract class Screen extends Activity {
             }
             item.setLook(f -> {
                 v.setTextColor(f ? Tokens.FOCUS_TEXT : (chosen ? Tokens.GOLD_400 : Tokens.PLASTER_100));
-                if (f && onFocus != null) onFocus.accept(index);
+                if (f && onFocus != null && opened[0]) onFocus.accept(index);
             });
             item.setOnClickListener(x -> {
                 pick.accept(index);
@@ -673,7 +677,10 @@ abstract class Screen extends Activity {
         onChooser(true);
         root.addView(chooser, new FrameLayout.LayoutParams(-1, -1));
         FocusTile start = first;
-        if (start != null) root.post(start::requestFocus);
+        if (start != null) root.post(() -> {
+            start.requestFocus();
+            opened[0] = true;
+        });
         LinearLayout hints = hintLine();
         if (hints == null) return;
         List<String> h = new java.util.ArrayList<>();

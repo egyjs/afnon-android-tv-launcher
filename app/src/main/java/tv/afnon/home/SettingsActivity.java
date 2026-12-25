@@ -540,7 +540,7 @@ public class SettingsActivity extends Screen {
         };
     }
 
-    /** The adhan recording for every prayer but Fajr, or for Fajr: a list that plays each voice as focus reaches it. */
+    /** The adhan recording for every prayer but Fajr, or for Fajr: a list that plays each voice as focus moves to it. */
     private Row voiceRow(boolean fajr) {
         return new Row(VALUE) {
             String label() { return fajr ? t.fajrVoiceRow() : t.voiceRow(); }
