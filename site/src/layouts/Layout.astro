@@ -91,7 +91,7 @@ const jsonLd = {
     <nav class="screens" aria-label={L.screens}>
       <h2>{L.screens}</h2>
       <ul>
-        {PAGES.map((p) => (
+        {PAGES.filter((p) => p.inNav !== false).map((p) => (
           <li><a href={href(p.slug, lang)} aria-current={p.slug === page.slug ? 'page' : undefined}>{p.nav[lang]}</a></li>
         ))}
       </ul>

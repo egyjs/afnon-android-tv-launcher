@@ -5,6 +5,9 @@ All notable changes to Afnon. Versions match `versionName` in `app/build.gradle`
 ## [Unreleased]
 
 ### Added
+- Website pages for mosques, Ramadan 1448, and TCL / Xiaomi / Sony / Hisense TVs (Arabic and English).
+
+### Added
 - The phone installer now speaks Indonesian, like the launcher (it was Arabic and English only).
 
 ### Changed

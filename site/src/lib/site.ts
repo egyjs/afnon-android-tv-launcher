@@ -11,6 +11,7 @@ export type Page = {
   screen: 'home' | 'prayer-day' | 'apps' | 'settings' | 'call' | 'screensaver';
   mode?: 'friday' | 'ramadan' | 'reminder' | 'call';
   nav: L;
+  inNav?: boolean; // false for landing/SEO pages: reachable and in the sitemap, not in the Screens nav
   title: L;
   description: L;
   body: Record<Lang, string[]>;
@@ -148,6 +149,145 @@ export const PAGES: Page[] = [
       en: ['It moves every minute to protect the panel and stays dim for a dark room.'],
     },
   },
+  {
+    slug: 'mosques', screen: 'home', inNav: false,
+    nav: { ar: 'للمساجد', en: 'For mosques' },
+    title: { ar: 'أفنون للمساجد · شاشة صلاة مجانية على تلفاز أندرويد', en: 'Afnon for mosques · A free prayer display on an Android TV' },
+    description: {
+      ar: 'شاشة صلاة مجانية للمساجد على تلفاز أندرويد عادي: الصلاة القادمة وعدّها التنازلي، مواقيت اليوم، رمضان والجمعة، من غير اشتراك ولا حسابات ولا إعلانات.',
+      en: 'A free prayer display for mosques on an ordinary Android TV: next prayer and countdown, the day’s times, Ramadan and Friday modes. No subscription, no accounts, no ads.',
+    },
+    body: {
+      ar: [
+        'شاشة صلاة مجانية على تلفاز أندرويد عادي. من غير اشتراك. من غير حسابات. من غير إعلانات.',
+        'الشاشة تعرض الصلاة الجاية والعدّ التنازلي ليها بحروف كبيرة واضحة، ومواقيت اليوم الستة فوق الشاشة. في رمضان: العدّ التنازلي للإفطار والسحور. ويوم الجمعة: صلاة الجمعة وتذكير بسورة الكهف. وإذاعة القرآن الكريم لو حابين تشغّلوها بين الصلوات.',
+        'المواقيت بتتحسب على التلفاز نفسه، من غير إنترنت. اختاروا المدينة وطريقة الحساب والمذهب في العصر مرة واحدة، وخلاص. وفيه تعديل للتاريخ الهجري لو رؤية الهلال عندكم مختلفة.',
+        'محتاجين تلفاز أندرويد (Android TV أو Google TV)، وموبايل أندرويد للتثبيت مرة واحدة، من غير كمبيوتر: نزّلوا المثبّت من الرابط فوق، والموبايل والتلفاز على نفس الـ Wi-Fi، وامشوا مع الشاشات: جهّز، وصّل، ثبّت. وبعد ما تخلصوا اقفلوا الـ debugging من إعدادات التلفاز، وأفنون هيكمل شغال عادي.',
+        'التنضيف من الإعلانات والتطبيقات اللي جاية مع التلفاز اختياري وبيترجع فيه. وأفنون مفتوح المصدر ومجاني (MIT)، فأي حد يقدر يراجع الكود. أسئلة؟ افتحوا issue على GitHub من رابط الكود المصدري تحت.',
+      ],
+      en: [
+        'A free prayer display on an ordinary Android TV. No subscription, no accounts, no ads.',
+        'It shows the next prayer with a large countdown, the day’s six times, iftar and suhoor countdowns in Ramadan, Friday mode, and optional Quran radio between prayers.',
+        'Prayer times are calculated on the TV itself, offline. Set the city, calculation method and Asr school once, with a Hijri date offset if your moon sighting differs.',
+        'You need an Android TV (Android TV or Google TV) and an Android phone to install once, no computer: get the installer from the link above, keep phone and TV on the same Wi-Fi, and follow the screens. Afterwards switch debugging off on the TV; Afnon keeps working.',
+        'Cleaning off ads and preloaded apps is optional and reversible. Afnon is free and open source (MIT). Questions: open an issue on GitHub from the source link below.',
+      ],
+    },
+  },
+  {
+    slug: 'ramadan-1448', screen: 'home', mode: 'ramadan', inNav: false,
+    nav: { ar: 'رمضان ١٤٤٨', en: 'Ramadan 1448' },
+    title: { ar: 'جهّز تلفازك لرمضان · أفنون', en: 'Get your TV ready for Ramadan · Afnon' },
+    description: {
+      ar: 'رمضان متوقع 8 فبراير 2027 على حسب رؤية الهلال. خلّي شاشة التلفاز تقول للعيلة كلها فاضل قد إيه على الإفطار: عدّ تنازلي للإفطار والسحور، أذان، وإذاعة قرآن، من غير إعلانات.',
+      en: 'Ramadan is expected on 8 February 2027, subject to moon sighting. Let the TV tell the whole family how long is left to iftar: iftar and suhoor countdowns, adhan and Quran radio, with no ads.',
+    },
+    body: {
+      ar: [
+        'رمضان متوقع 8 فبراير 2027، على حسب رؤية الهلال. خلّي شاشة التلفاز تقول للعيلة كلها: فاضل قد إيه على الإفطار.',
+        'في رمضان يعدّ المحراب تنازليًا للإفطار والسحور في نص الشاشة، واضح من آخر الأوضة، ومواقيت اليوم الستة فوق، والصلاة الجاية دايمًا قدامك. الأذان بييجي على التلفاز لوحده في وقته، بـ 16 صوت تختار منهم وأذان خاص للفجر، وفيه تنبيه قبل كل صلاة، وإذاعة القرآن الكريم بـ 19 محطة وقارئ.',
+        'المواقيت شغالة من غير إنترنت: 245 مدينة في 45 دولة. اختار مدينتك وطريقة الحساب مرة واحدة. من غير إعلانات، من غير حسابات، من غير تتبّع. بدل ما كل واحد يبص في موبايله، الشاشة اللي في الصالة بتجاوب الكل.',
+        'التثبيت من موبايلك، من غير كمبيوتر: نزّل المثبّت على موبايل أندرويد من الرابط فوق، والموبايل والتلفاز على نفس الـ Wi-Fi، وامشِ مع الشاشات: جهّز التلفاز، وصّل، ثبّت، واختار مدينتك وتطبيقاتك المفضلة. التنضيف من الإعلانات اختياري وبيترجع فيه، واقفل الـ debugging بعد ما تخلص.',
+        'التلفاز لازم يكون أندرويد؟ أيوه، Android TV أو Google TV. عندك آيفون بس؟ المثبّت محتاج موبايل أندرويد — استلف موبايل أندرويد مرة واحدة للتثبيت، وبعدها التلفاز شغال لوحده. المواقيت دقيقة لمدينتك؟ اختار طريقة الحساب اللي مساجد مدينتك ماشية عليها، وفيه تعديل هجري لو الهلال اختلف.',
+      ],
+      en: [
+        'Ramadan is expected on 8 February 2027, subject to moon sighting. Let the TV tell the whole family how long is left to iftar.',
+        'In Ramadan the arch counts down to iftar and suhoor in the middle of the screen, readable from across the room, with the day’s six times on top and the next prayer always in view. The adhan comes to the TV by itself, with 16 voices and a separate Fajr adhan, a reminder before each prayer, and Quran radio with 19 stations and reciters.',
+        'Times work offline: 245 cities in 45 countries. Pick your city and calculation method once. No ads, no accounts, no tracking. Instead of everyone checking a phone, the living-room screen answers everyone.',
+        'Install from your phone, no computer: get the installer from the link above on an Android phone, keep phone and TV on the same Wi-Fi, and follow the screens — prepare, connect, install, then pick your city and favourites. Cleaning off ads is optional and reversible; switch debugging off when you are done.',
+        'Does the TV have to be Android? Yes, Android TV or Google TV. Only an iPhone? The installer needs an Android phone — borrow one once for the install, then the TV runs on its own. Are the times right for your city? Choose the calculation method your city’s mosques follow, with a Hijri offset if the moon sighting differs.',
+      ],
+    },
+  },
+
+  {
+    slug: 'tcl', screen: 'home', inNav: false,
+    nav: { ar: 'على تلفاز TCL', en: 'On TCL TVs' },
+    title: { ar: 'أفنون على تلفاز TCL · مواقيت الصلاة والأذان على الشاشة الرئيسية', en: 'Afnon on TCL TVs · Prayer times and adhan on the home screen' },
+    description: {
+      ar: 'أفنون شاشة رئيسية لتلفاز TCL حول يوم الصلاة: مواقيت من غير إنترنت لـ 245 مدينة، قبلة، أذان بـ 16 صوت، وضع رمضان والجمعة، وإذاعة قرآن، بدل إعلانات الشاشة الأصلية. التثبيت من موبايلك من غير كمبيوتر.',
+      en: 'Afnon is a home screen for TCL TVs built around the prayer day: offline prayer times for 245 cities, Qibla, adhan in 16 voices, Ramadan and Friday modes and Quran radio, instead of stock home-screen ads. Install from your phone, no computer.',
+    },
+    body: {
+      ar: [
+        'أفنون اتجرّب على TCL 55P7K (Google TV). الشاشة الرئيسية حوالين الصلاة: مواقيت من غير إنترنت، قبلة، أذان، وضع رمضان والجمعة، وإذاعة قرآن، بدل إعلانات الشاشة الأصلية، من غير حسابات ولا تتبّع.',
+        'التثبيت من موبايل أندرويد على نفس الـ Wi-Fi، من غير كمبيوتر: جهّز، وصّل، ثبّت، اختار مدينتك. المثبّت بيظبط أفنون شاشة رئيسية وبيقدر ينضّف الإعلانات والتطبيقات اللي جاية مع التلفاز تنضيف بيترجع فيه.',
+        'ملحوظة TCL: أزرار الريموت بتتظبط من إعدادات TCL نفسها، وخاصية Audio Only بتطفي الشاشة وإنت بتسمع الإذاعة. اقفل الـ debugging بعد التثبيت.',
+      ],
+      en: [
+        'Afnon has been tested on TCL 55P7K (Google TV). A home screen built around prayer: offline times, Qibla, adhan, Ramadan and Friday modes and Quran radio, instead of the stock screen’s ads, with no accounts and no tracking.',
+        'Install from an Android phone on the same Wi-Fi, no computer: prepare, connect, install, pick your city. The installer sets Afnon as home and can reversibly turn off ads and preloaded apps.',
+        'Switch debugging off after installing.',
+      ],
+    },
+  },
+
+  {
+    slug: 'xiaomi', screen: 'home', inNav: false,
+    nav: { ar: 'على تلفاز Xiaomi', en: 'On Xiaomi TVs' },
+    title: { ar: 'أفنون على تلفاز Xiaomi · مواقيت الصلاة والأذان على الشاشة الرئيسية', en: 'Afnon on Xiaomi TVs · Prayer times and adhan on the home screen' },
+    description: {
+      ar: 'أفنون شاشة رئيسية لتلفاز Xiaomi حول يوم الصلاة: مواقيت من غير إنترنت لـ 245 مدينة، قبلة، أذان بـ 16 صوت، وضع رمضان والجمعة، وإذاعة قرآن، بدل إعلانات الشاشة الأصلية. التثبيت من موبايلك من غير كمبيوتر.',
+      en: 'Afnon is a home screen for Xiaomi TVs built around the prayer day: offline prayer times for 245 cities, Qibla, adhan in 16 voices, Ramadan and Friday modes and Quran radio, instead of stock home-screen ads. Install from your phone, no computer.',
+    },
+    body: {
+      ar: [
+        'أفنون اتجرّب على Xiaomi Mi TV (MiTV-MOOQ0, Android TV 10). الشاشة الرئيسية حوالين الصلاة: مواقيت من غير إنترنت، قبلة، أذان، وضع رمضان والجمعة، وإذاعة قرآن، بدل إعلانات الشاشة الأصلية، من غير حسابات ولا تتبّع.',
+        'التثبيت من موبايل أندرويد على نفس الـ Wi-Fi، من غير كمبيوتر: جهّز، وصّل، ثبّت، اختار مدينتك. المثبّت بيظبط أفنون شاشة رئيسية وبيقدر ينضّف الإعلانات والتطبيقات اللي جاية مع التلفاز تنضيف بيترجع فيه.',
+        'ملحوظة Xiaomi: تطبيق TV Manager لو وقّف أفنون، افتح الشاشة الرئيسية مرة وهي هترجّع خدمة أزرار الريموت. اقفل الـ debugging بعد التثبيت.',
+      ],
+      en: [
+        'Afnon has been tested on Xiaomi Mi TV (MiTV-MOOQ0, Android TV 10). A home screen built around prayer: offline times, Qibla, adhan, Ramadan and Friday modes and Quran radio, instead of the stock screen’s ads, with no accounts and no tracking.',
+        'Install from an Android phone on the same Wi-Fi, no computer: prepare, connect, install, pick your city. The installer sets Afnon as home and can reversibly turn off ads and preloaded apps.',
+        'Switch debugging off after installing.',
+      ],
+    },
+  },
+
+  {
+    slug: 'sony', screen: 'home', inNav: false,
+    nav: { ar: 'على تلفاز Sony', en: 'On Sony TVs' },
+    title: { ar: 'أفنون على تلفاز Sony · مواقيت الصلاة والأذان على الشاشة الرئيسية', en: 'Afnon on Sony TVs · Prayer times and adhan on the home screen' },
+    description: {
+      ar: 'أفنون شاشة رئيسية لتلفاز Sony شغال بـ Android TV أو Google TV، حول يوم الصلاة: مواقيت من غير إنترنت لـ 245 مدينة، قبلة، أذان، وضع رمضان، وإذاعة قرآن، من غير إعلانات. التثبيت من موبايلك من غير كمبيوتر.',
+      en: 'Afnon is a home screen for Sony TVs running Android TV or Google TV, built around the prayer day: offline prayer times for 245 cities, Qibla, adhan, Ramadan mode and Quran radio, with no ads. Install from your phone, no computer.',
+    },
+    body: {
+      ar: [
+        'أفنون شاشة رئيسية حوالين الصلاة: مواقيت من غير إنترنت لـ 245 مدينة، قبلة، أذان، وضع رمضان والجمعة، وإذاعة قرآن، بدل الإعلانات.',
+        'بصراحة: لسه مجرّبناش أفنون على تلفاز Sony بنفسنا. هو معمول لأي Android TV / Google TV، والتثبيت من موبايل أندرويد على نفس الـ Wi-Fi من غير كمبيوتر، والتنضيف اختياري وبيترجع فيه لو حبيت ترجع زي ما كنت. اقفل الـ debugging بعد التثبيت.',
+        'لو جرّبته على Sony، قولنا الموديل وإيه اللي اشتغل في issues على GitHub — هتساعد عائلات تانية.',
+      ],
+      en: [
+        'Afnon is a home screen built around prayer: offline times for 245 cities, Qibla, adhan, Ramadan and Friday modes and Quran radio, instead of ads.',
+        'Honestly: we have not yet tested Afnon on a Sony TV ourselves. It is built for any Android TV / Google TV, installs from an Android phone on the same Wi-Fi with no computer, and the cleanup is optional and reversible. Switch debugging off after installing.',
+        'If you try it on a Sony, tell us the model and what worked in GitHub issues — it helps other families.',
+      ],
+    },
+  },
+
+  {
+    slug: 'hisense', screen: 'home', inNav: false,
+    nav: { ar: 'على تلفاز Hisense', en: 'On Hisense TVs' },
+    title: { ar: 'أفنون على تلفاز Hisense · مواقيت الصلاة والأذان على الشاشة الرئيسية', en: 'Afnon on Hisense TVs · Prayer times and adhan on the home screen' },
+    description: {
+      ar: 'أفنون شاشة رئيسية لتلفاز Hisense شغال بـ Android TV أو Google TV، حول يوم الصلاة: مواقيت من غير إنترنت لـ 245 مدينة، قبلة، أذان، وضع رمضان، وإذاعة قرآن، من غير إعلانات. التثبيت من موبايلك من غير كمبيوتر.',
+      en: 'Afnon is a home screen for Hisense TVs running Android TV or Google TV, built around the prayer day: offline prayer times for 245 cities, Qibla, adhan, Ramadan mode and Quran radio, with no ads. Install from your phone, no computer.',
+    },
+    body: {
+      ar: [
+        'أول حاجة اتأكد إن تلفازك شغال بـ Android TV أو Google TV، لأن بعض تلفازيات Hisense شغالة بنظام VIDAA وأفنون مش بيشتغل عليه. أفنون شاشة رئيسية حوالين الصلاة: مواقيت من غير إنترنت لـ 245 مدينة، قبلة، أذان، وضع رمضان والجمعة، وإذاعة قرآن، بدل الإعلانات.',
+        'بصراحة: لسه مجرّبناش أفنون على تلفاز Hisense بنفسنا. هو معمول لأي Android TV / Google TV، والتثبيت من موبايل أندرويد على نفس الـ Wi-Fi من غير كمبيوتر، والتنضيف اختياري وبيترجع فيه لو حبيت ترجع زي ما كنت. اقفل الـ debugging بعد التثبيت.',
+        'لو جرّبته على Hisense، قولنا الموديل وإيه اللي اشتغل في issues على GitHub — هتساعد عائلات تانية.',
+      ],
+      en: [
+        'First check your TV runs Android TV or Google TV: some Hisense TVs run VIDAA, and Afnon does not work on those. Afnon is a home screen built around prayer: offline times for 245 cities, Qibla, adhan, Ramadan and Friday modes and Quran radio, instead of ads.',
+        'Honestly: we have not yet tested Afnon on a Hisense TV ourselves. It is built for any Android TV / Google TV, installs from an Android phone on the same Wi-Fi with no computer, and the cleanup is optional and reversible. Switch debugging off after installing.',
+        'If you try it on a Hisense, tell us the model and what worked in GitHub issues — it helps other families.',
+      ],
+    },
+  },
+
 ];
 
 export const BASE = import.meta.env.BASE_URL.replace(/\/?$/, '/');
