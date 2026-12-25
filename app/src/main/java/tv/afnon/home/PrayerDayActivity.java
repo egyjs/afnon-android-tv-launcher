@@ -229,6 +229,7 @@ public class PrayerDayActivity extends Screen {
         lineHeight(direction, 1.3f);
         qiblaHint.setIncludeFontPadding(false);
         lineHeightPx(qiblaHint, Ui.ipx(20 * 1.4f));
+        tails(qiblaHint);
         panel.setClipChildren(false);
         place(panel, 1424, 236, 400, 698);
 
