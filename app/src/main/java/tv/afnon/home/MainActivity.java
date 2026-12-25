@@ -154,6 +154,7 @@ public class MainActivity extends Screen {
             List<Inputs.Source> sources = Inputs.list(this);
             if (!sources.isEmpty()) showInputsPanel(sources);
         });
+        else if ("saver".equals(kind)) AfnonDream.testCallAt = System.currentTimeMillis() + 40_000;
         else if (RemoteKeys.watch != null) RemoteKeys.watch.test(kind, 8000);
     }
 
