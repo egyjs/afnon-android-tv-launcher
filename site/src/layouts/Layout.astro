@@ -1,7 +1,7 @@
 ---
 // One page of the preview: SEO head, header, the TV (slot), the page's text and the footer.
 import '../styles/base.css';
-import { APK, PAGES, REPO, href, type Page } from '../lib/site';
+import { APK, INSTALLER, PAGES, REPO, href, type Page } from '../lib/site';
 import type { Lang } from '../lib/text';
 
 interface Props { lang: Lang; page: Page; image?: string }
@@ -16,10 +16,10 @@ const name = ar ? 'أفنون' : 'Afnon';
 // The page's heading: its title without the brand part.
 const heading = page.title[lang].split(' · ').find((p) => p !== name) ?? page.title[lang];
 const L = ar
-  ? { download: 'تنزيل التطبيق (APK)', source: 'الكود المصدري على GitHub', screens: 'الشاشات', lang: 'English', skip: 'انتقل إلى الشاشة',
+  ? { download: 'التثبيت من تلفونك (من غير كمبيوتر)', dev: 'تنزيل APK للمطوّرين', source: 'الكود المصدري على GitHub', screens: 'الشاشات', lang: 'English', skip: 'انتقل إلى الشاشة',
       tvLabel: 'معاينة شاشة التلفاز', keys: 'الأسهم للتنقل · Enter موافق · Esc رجوع',
       foot: 'مجاني ومفتوح المصدر (MIT). المعاينة لا ترسل أي بيانات؛ إعداداتك تُحفظ في هذا المتصفح فقط.' }
-  : { download: 'Download the APK', source: 'Source on GitHub', screens: 'Screens', lang: 'العربية', skip: 'Skip to the screen',
+  : { download: 'Install from your phone (no computer)', dev: 'Download the APK (developers)', source: 'Source on GitHub', screens: 'Screens', lang: 'العربية', skip: 'Skip to the screen',
       tvLabel: 'TV screen preview', keys: 'Arrows move · Enter is OK · Esc is Back',
       foot: 'Free and open source (MIT). This preview sends no data; your settings stay in this browser.' };
 const jsonLd = {
@@ -33,7 +33,7 @@ const jsonLd = {
   inLanguage: ['ar', 'en'],
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
   license: 'https://opensource.org/licenses/MIT',
-  downloadUrl: APK,
+  downloadUrl: INSTALLER,
   codeRepository: REPO,
   screenshot: ogImage,
   url: abs(href('', lang)),
@@ -77,7 +77,7 @@ const jsonLd = {
     <nav class="top-links">
       <a href={href(page.slug, other)} hreflang={other} lang={other}>{L.lang}</a>
       <a href={REPO}>GitHub</a>
-      <a class="cta" href={APK}>{L.download}</a>
+      <a class="cta" href={INSTALLER}>{L.download}</a>
     </nav>
   </header>
 
@@ -91,7 +91,7 @@ const jsonLd = {
     <nav class="screens" aria-label={L.screens}>
       <h2>{L.screens}</h2>
       <ul>
-        {PAGES.map((p) => (
+        {PAGES.filter((p) => p.inNav !== false).map((p) => (
           <li><a href={href(p.slug, lang)} aria-current={p.slug === page.slug ? 'page' : undefined}>{p.nav[lang]}</a></li>
         ))}
       </ul>
@@ -106,7 +106,7 @@ const jsonLd = {
   <footer class="foot">
     <p class="sacred" lang="ar" dir="rtl">إِنَّ الصَّلَاةَ كَانَتْ عَلَى الْمُؤْمِنِينَ كِتَابًا مَّوْقُوتًا</p>
     <p>{L.foot}</p>
-    <p><a href={APK}>{L.download}</a> · <a href={REPO}>{L.source}</a></p>
+    <p><a href={INSTALLER}>{L.download}</a> · <a href={APK}>{L.dev}</a> · <a href={REPO}>{L.source}</a></p>
   </footer>
 </body>
 </html>

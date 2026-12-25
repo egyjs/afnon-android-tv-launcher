@@ -7,6 +7,15 @@ All notable changes to Afnon. Versions match `versionName` in `app/build.gradle`
 ### Changed
 - Favourites as icons only: larger icons with rounded corners. Six fill the row by themselves, with no tiles.
 
+### Added
+- Website pages for mosques, Ramadan 1448, and TCL / Xiaomi / Sony / Hisense TVs (Arabic and English).
+
+- The phone installer now speaks Indonesian, like the launcher (it was Arabic and English only).
+
+- Website and listings now lead with installing from your phone (the phone installer), with the APK as the
+  developers' link, and say the current numbers: 245 cities in 45 countries, 16 adhan voices, 19 Quran radio
+  stations and reciters, Arabic, English and Indonesian.
+
 ## [0.11.2] - 2026-12-24
 
 ### Fixed
