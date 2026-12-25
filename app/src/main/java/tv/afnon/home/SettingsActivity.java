@@ -582,6 +582,13 @@ public class SettingsActivity extends Screen {
         super.onPause();
     }
 
+    /** As an open list closes (Screen), a choice left half made is let go, as Back does. */
+    @Override
+    protected void onStop() {
+        if (editing != null) stopEditing(false);
+        super.onStop();
+    }
+
     private String[] digits(String[] s) {
         String[] out = new String[s.length];
         for (int i = 0; i < s.length; i++) out[i] = t.d(s[i]);

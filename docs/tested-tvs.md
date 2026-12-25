@@ -10,6 +10,7 @@ means the source doesn't say. Ran it on another TV? Tell us in an issue (see
 | TCL | C06_2K_GB | Android TV 11 | MediaTek mt5867, TCL firmware (`com.tcl.settings`), 32", 1280×720, 0.9 GB RAM | Runs a fork built on 0.10; the remote's app buttons and holding Volume not checked | [Below](#tcl), [alequab's fork](https://github.com/alequab/afnon-android-tv-launcher) |
 | Super General | - | Android 9 | CVTE board | Tested on one set | [README](../README.md#other-brands-cvte) |
 | Xiaomi | Mi TV MiTV-MOOQ0 | Android TV 10 | MediaTek, 1.8 GB RAM | Tested, some parts not yet checked | [README](../README.md#other-brands-xiaomi), [#37](https://github.com/egyjs/afnon-android-tv-launcher/pull/37), [#39](https://github.com/egyjs/afnon-android-tv-launcher/pull/39) |
+| NVIDIA | SHIELD Android TV (`darcy`) | Android TV 11 | Tegra, 3 GB RAM | Tested, some parts not yet checked | [#46](https://github.com/egyjs/afnon-android-tv-launcher/pull/46), [#48](https://github.com/egyjs/afnon-android-tv-launcher/pull/48), [#52](https://github.com/egyjs/afnon-android-tv-launcher/pull/52) |
 | Unbranded ("Smart TV") | Toptech board | Android 12 | HiSilicon `bigfish` (Hi352S), TitanOS 2 launcher, 1280×720, 1 GB RAM | Reported running as Home; nothing else reported yet | [#35](https://github.com/egyjs/afnon-android-tv-launcher/issues/35) |
 | Google (emulator) | Stock Android TV | Android 9 | `tvlauncher` | Installer and home step tested | [#24](https://github.com/egyjs/afnon-android-tv-launcher/pull/24) |
 | TCL | BeyondTV | - | - | Reported by a fork, not tested by Afnon | [Discussion #36](https://github.com/egyjs/afnon-android-tv-launcher/discussions/36) |
@@ -74,6 +75,21 @@ One Mi TV MiTV-MOOQ0 (Android TV 10, MediaTek, 1.8 GB RAM, low-RAM mode), debloa
 - A few built-in apps have only a phone-style entry (Clock, MediaTek's Netflix watcher, a disclaimer screen);
   Afnon leaves them out of its app list.
 - Not checked yet: holding Volume (the service filters keys here), Audio Only, the other remote buttons.
+
+## NVIDIA
+
+One SHIELD Android TV (`darcy`, Android TV 11, 3 GB RAM). It draws apps at 1920×1080 and scales them up to 4K.
+
+- Works on 0.11.2: Home with the stock `tvlauncher` disabled, icons-only favourites, and the remote buttons service
+  is running.
+- Works on the builds that led to 0.11: four to six favourites, All apps, Settings and Today & Qibla in English and
+  Arabic, moved through with the D-pad; the screensaver with the Quran's verses; American English for US cities.
+  The call to prayer opened at its time (Isha).
+- Checked on 0.6 and not since: Afnon comes back after a reboot, the remote's Home, Back, ≡ and Netflix buttons work,
+  and a held button repeats.
+- The box has no inputs of its own, so Home shows no Inputs button.
+- Not checked yet: holding Volume on a current version (the service filters keys here), Audio Only, and updating from
+  Settings.
 
 ## Toptech / HiSilicon
 

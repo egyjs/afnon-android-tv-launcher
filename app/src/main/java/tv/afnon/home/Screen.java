@@ -120,6 +120,16 @@ abstract class Screen extends Activity {
         super.onPause();
     }
 
+    /**
+     * Gone behind something else (Home, another app): an open list closes, so coming back hours later doesn't show an old
+     * one, where the next OK would pick, say, another calculation method.
+     */
+    @Override
+    protected void onStop() {
+        if (chooser != null) closeChooser();
+        super.onStop();
+    }
+
     // ---------------------------------------------------------------- settings
 
     /**
@@ -538,6 +548,28 @@ abstract class Screen extends Activity {
 
     static int size(float designPx) {
         return designPx < 0 ? (int) designPx : Ui.ipx(designPx);
+    }
+
+    // ---------------------------------------------------------------- what comes up by itself
+
+    /**
+     * The call to prayer and Home's reminder come up by themselves. For {@link Tokens#MOTION_KEY_PAUSE_MS} OK and Back do
+     * nothing there and no button is lit: they were meant for what was on. This is true once that pause is over.
+     */
+    boolean ready;
+    /** The OK or Back being held was pressed after the pause. */
+    private boolean pressed;
+
+    /** An OK or Back that began before the pause was over; it doesn't count when it is let go after it either. */
+    boolean stray(KeyEvent e) {
+        int k = e.getKeyCode();
+        if (k != KeyEvent.KEYCODE_BACK && k != KeyEvent.KEYCODE_DPAD_CENTER && k != KeyEvent.KEYCODE_ENTER
+            && k != KeyEvent.KEYCODE_NUMPAD_ENTER) return false;
+        boolean up = e.getAction() == KeyEvent.ACTION_UP;
+        if (!up && e.getRepeatCount() == 0) pressed = ready;
+        boolean counts = pressed;
+        if (up) pressed = false;
+        return !counts;
     }
 
     // ---------------------------------------------------------------- list chooser
