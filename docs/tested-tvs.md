@@ -7,7 +7,7 @@ means the source doesn't say. Ran it on another TV? Tell us in an issue (see
 | Brand | Model | Android | Chip / firmware | Status | Source |
 |---|---|---|---|---|---|
 | TCL | 55P7K | Google TV, Android 12 | TCL Google TV firmware | Main target: everything is built and checked here | [README](../README.md#tcl-notes) |
-| TCL | C06_2K_GB | Android TV 11 | TCL firmware (`com.tcl.settings`) | Audio Only screen-off checked; nothing else recorded | [CHANGELOG 0.2](../CHANGELOG.md#02---2026-10-21) |
+| TCL | C06_2K_GB | Android TV 11 | MediaTek mt5867, TCL firmware (`com.tcl.settings`), 32", 1280×720, 0.9 GB RAM | Runs a fork built on 0.10; the remote's app buttons and holding Volume not checked | [Below](#tcl), [alequab's fork](https://github.com/alequab/afnon-android-tv-launcher) |
 | Super General | - | Android 9 | CVTE board | Tested on one set | [README](../README.md#other-brands-cvte) |
 | Xiaomi | Mi TV MiTV-MOOQ0 | Android TV 10 | MediaTek, 1.8 GB RAM | Tested, some parts not yet checked | [README](../README.md#other-brands-xiaomi), [#37](https://github.com/egyjs/afnon-android-tv-launcher/pull/37), [#39](https://github.com/egyjs/afnon-android-tv-launcher/pull/39) |
 | Unbranded ("Smart TV") | Toptech board | Android 12 | HiSilicon `bigfish` (Hi352S), TitanOS 2 launcher, 1280×720, 1 GB RAM | Reported running as Home; nothing else reported yet | [#35](https://github.com/egyjs/afnon-android-tv-launcher/issues/35) |
@@ -34,8 +34,18 @@ the radio and the remote are checked here, over ADB and with the real remote.
 - `screen_brightness` does nothing; TCL drives the backlight.
 - A force-stop could leave the remote buttons service listed as on but not running; Home now turns it back on (0.8).
 
-**C06_2K_GB** (Android TV 11). Audio Only works there; TCL Settings hosts it in `com.tcl.settings` instead of
-`com.android.tv.settings`. Nothing else about this set is recorded.
+**C06_2K_GB** (Android TV 11, MediaTek mt5867, 32", 1280×720, 0.9 GB RAM). Audio Only works there; TCL Settings hosts
+it in `com.tcl.settings` instead of `com.android.tv.settings`. The rest was checked with
+[alequab's fork](https://github.com/alequab/afnon-android-tv-launcher), built on 0.10:
+
+- Works: Home, Settings, All apps, Today & Qibla, the call to prayer, the screensaver, the radio with its level bars, and
+  an update that Afnon installs itself. Android 11 asks once first.
+- It lacks TCL's remapping feature (`com.tcl.software.tinput_shortcut_config`), so the service filters keys there, unlike
+  on the 55P7K.
+- It keeps no time through a power cut: its clock starts at 1 January until the internet sets it, and prayer times are
+  wrong until then.
+- Standby suspends the whole TV, so an alarm set for the adhan rings only once the TV is turned on by hand.
+- Not checked yet: the remote's app buttons (YouTube, Settings, Input) and holding Volume.
 
 ## Super General (CVTE)
 
