@@ -152,6 +152,7 @@ public class SettingsActivity extends Screen {
         preview.addView(previewValue);
         lineHeight(previewValue, 1.2f);
         ((LinearLayout.LayoutParams) previewValue.getLayoutParams()).topMargin += Ui.ipx(6);
+        preview.setClipToPadding(false);   // the tail of a time's م
         place(preview, 96, 1080 - 56 - 124, 424, 124);
 
         sectionLabel = caps(text(ui400, 22, Tokens.MIST_400));

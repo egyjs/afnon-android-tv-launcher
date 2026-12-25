@@ -4,6 +4,13 @@ All notable changes to Afnon. Versions match `versionName` in `app/build.gradle`
 
 ## [Unreleased]
 
+### Fixed
+- Arabic: the titles of lists keep the marks above their letters (the hamza of «أذان الفجر», the shadda of «القرّاء»), and
+  «الحقيقي» under the Qibla the dots of its ي. On a 720p TV three labels in Settings lost those dots too.
+- Settings → Radio, in English and Indonesian: the help under Screen off while listening fits its line. It stopped in the
+  middle of a word, before saying that any key brings the screen back. In Indonesian the row's long choices also wrapped
+  its name and pushed the help out of the row; two of them are shorter.
+
 ## [0.11.2] - 2026-12-24
 
 ### Fixed
