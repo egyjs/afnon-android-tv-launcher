@@ -4,6 +4,8 @@ All notable changes to Afnon. Versions match `versionName` in `app/build.gradle`
 
 ## [Unreleased]
 
+## [0.12] - 2026-12-25
+
 ### Fixed
 - The adhan voices: the list opens in silence, and a voice plays when you move to it. It used to play the current adhan
   aloud as it opened, at any hour.
@@ -498,7 +500,8 @@ First public release.
 - Screensaver, on-TV settings and remote button mapping.
 - Arabic (RTL) first, with English.
 
-[Unreleased]: https://github.com/egyjs/afnon-android-tv-launcher/compare/v0.11.2...HEAD
+[Unreleased]: https://github.com/egyjs/afnon-android-tv-launcher/compare/v0.12...HEAD
+[0.12]: https://github.com/egyjs/afnon-android-tv-launcher/compare/v0.11.2...v0.12
 [0.11.2]: https://github.com/egyjs/afnon-android-tv-launcher/compare/v0.11.1...v0.11.2
 [0.11.1]: https://github.com/egyjs/afnon-android-tv-launcher/compare/v0.11...v0.11.1
 [0.11]: https://github.com/egyjs/afnon-android-tv-launcher/compare/v0.10...v0.11

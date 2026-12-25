@@ -320,6 +320,14 @@ class Text {
      */
     String[][] news() {
         if (ar) return new String[][] {
+            {"0.12",
+                "من أول رجب، تعدّ الرئيسية الأيام إلى رمضان",
+                "شاشة التوقف: لم يعد الأذان يفوت إذا دخل وقت الصلاة وهي تعمل",
+                "شاشة الأذان والتنبيه: لا يعمل زرّا OK والرجوع في أول ثانيتين ونصف، فلا يتوقف الأذان بالخطأ",
+                "مواقيت اليوم: زر OK يفتح خياري الأذان، فلا تُوقفه ضغطة زائدة",
+                "زر الرئيسية يغلق النوافذ والقوائم المفتوحة",
+                "قائمة أصوات الأذان تُفتح دون صوت",
+                "المفضلة أيقونات فقط: أيقونات أكبر"},
             {"0.11.2",
                 "تلفاز TCL: لم يعد أفنون يمسح أزرار الريموت التي ضبطها التلفاز أو تطبيقات أخرى"},
             {"0.11.1",
@@ -381,6 +389,14 @@ class Text {
                 "مرجع الآية «النساء 103» بالأرقام المختارة"},
         };
         return new String[][] {
+            {"0.12",
+                "From 1 Rajab, Home counts the days to Ramadan",
+                "Screensaver: the adhan is no longer missed when a prayer begins while it shows",
+                "The call and the reminder: OK and Back do nothing for the first 2.5 seconds, so the adhan isn't stopped by mistake",
+                "Today & Qibla: OK opens the adhan's two choices, so an extra press doesn't turn it off",
+                "The Home key closes open panels and lists",
+                "The list of adhan voices opens in silence",
+                "Favourites as icons only: larger icons"},
             {"0.11.2",
                 "TCL: Afnon no longer clears the remote buttons that the TV or other apps set up"},
             {"0.11.1",
