@@ -3,6 +3,7 @@ import type { Lang } from './text';
 
 export const REPO = 'https://github.com/egyjs/afnon-android-tv-launcher';
 export const APK = `${REPO}/releases/latest/download/afnon.apk`;
+export const INSTALLER = `${REPO}/releases/latest/download/afnon-installer.apk`;
 
 type L = Record<Lang, string>;
 export type Page = {
@@ -21,18 +22,18 @@ export const PAGES: Page[] = [
     nav: { ar: 'الرئيسية', en: 'Home' },
     title: { ar: 'أفنون · شاشة رئيسية لتلفاز أندرويد حول يوم الصلاة', en: 'Afnon · An Android TV home screen built around the prayer day' },
     description: {
-      ar: 'أفنون شاشة رئيسية مجانية ومفتوحة المصدر لتلفاز أندرويد: مواقيت الصلاة دون إنترنت، عدّ تنازلي للصلاة القادمة داخل محراب، القبلة، الأذان في وقته، وإذاعة القرآن الكريم.',
-      en: 'Afnon is a free, open-source Android TV launcher: offline prayer times, a countdown to the next prayer inside a mihrab arch, Qibla, the adhan on time and Quran radio.',
+      ar: 'أفنون شاشة رئيسية مجانية ومفتوحة المصدر لتلفاز أندرويد، تدور حول يوم الصلاة: مواقيت دون إنترنت لـ 245 مدينة في 45 دولة، القبلة، الأذان بـ 16 صوتًا، وضعا رمضان والجمعة، و19 محطة إذاعة قرآن. بالعربية والإنجليزية والإندونيسية، والتثبيت من تلفونك من غير كمبيوتر.',
+      en: 'Afnon is a free, open-source Android TV launcher built around the prayer day: offline prayer times for 245 cities in 45 countries, Qibla, adhan (16 voices), Ramadan and Friday modes, 19 Quran radio stations. Arabic, English and Indonesian. Install from your phone — no computer needed.',
     },
     body: {
       ar: [
         'أفنون يستبدل الشاشة الرئيسية لتلفاز أندرويد بشاشة واحدة هادئة. الصلاة القادمة وعدّها التنازلي داخل محراب، ومواقيت اليوم الستة في الأعلى، وتطبيقاتك المفضلة تحتها، والأذان يأتي إلى التلفاز وحده في وقته.',
-        'المواقيت تُحسب على التلفاز نفسه دون إنترنت، لـ 192 مدينة في 43 دولة، مع اختيار طريقة الحساب ومذهب العصر وتعديل التاريخ الهجري.',
+        'المواقيت تُحسب على التلفاز نفسه دون إنترنت، لـ 245 مدينة في 45 دولة، مع اختيار طريقة الحساب ومذهب العصر وتعديل التاريخ الهجري.',
         'هذه معاينة تفاعلية للشاشة: استخدم الأسهم ومفتاح Enter كأنها أزرار جهاز التحكم، أو اضغط بالفأرة. المواقيت محسوبة لمدينتك المختارة الآن.',
       ],
       en: [
         'Afnon replaces the stock launcher on an Android TV with one quiet screen. The next prayer and a live countdown sit inside a mihrab arch, the day’s six times run across the top, your favourite apps sit below, and the call to prayer comes to the TV by itself.',
-        'Times are calculated on the TV, fully offline, for 192 cities in 43 countries, with your choice of calculation method, Asr school and Hijri date offset.',
+        'Times are calculated on the TV, fully offline, for 245 cities in 45 countries, with your choice of calculation method, Asr school and Hijri date offset.',
         'This is a live preview of the screen: use the arrow keys and Enter like the remote, or click. The times are calculated for your chosen city right now.',
       ],
     },
@@ -74,8 +75,8 @@ export const PAGES: Page[] = [
     nav: { ar: 'الأذان', en: 'The call' },
     title: { ar: 'الأذان على التلفاز في وقته · أفنون', en: 'The adhan on your TV, on time · Afnon' },
     description: {
-      ar: 'في وقت الصلاة تظهر شاشة الأذان فوق أي شيء يُعرض ويُرفع الأذان وحده، بـ 14 صوتًا وأذان خاص للفجر.',
-      en: 'At prayer time the call comes up over whatever is playing and the adhan plays by itself, with 14 voices and a separate Fajr adhan.',
+      ar: 'في وقت الصلاة تظهر شاشة الأذان فوق أي شيء يُعرض ويُرفع الأذان وحده، بـ 16 صوتًا وأذان خاص للفجر.',
+      en: 'At prayer time the call comes up over whatever is playing and the adhan plays by itself, with 16 voices and a separate Fajr adhan.',
     },
     body: {
       ar: ['إذا كان التلفاز صامتًا أو صوته صفرًا يرتفع الصوت للأذان ثم يعود كما كان. وتُغلق الشاشة بزر الرجوع أو وحدها بعد عشر دقائق. (المعاينة على الويب لا تشغّل صوت الأذان.)'],
