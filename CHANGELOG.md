@@ -7,6 +7,11 @@ All notable changes to Afnon. Versions match `versionName` in `app/build.gradle`
 ### Fixed
 - The adhan voices: the list opens in silence, and a voice plays when you move to it. It used to play the current adhan
   aloud as it opened, at any hour.
+- Arabic: the titles of lists keep the marks above their letters (the hamza of «أذان الفجر», the shadda of «القرّاء»), and
+  «الحقيقي» under the Qibla the dots of its ي. On a 720p TV three labels in Settings lost those dots too.
+- Settings → Radio, in English and Indonesian: the help under Screen off while listening fits its line. It stopped in the
+  middle of a word, before saying that any key brings the screen back. In Indonesian the row's long choices also wrapped
+  its name and pushed the help out of the row; two of them are shorter.
 - The adhan while Afnon's screensaver shows: closing it could put the TV to sleep instead of opening the call, on TVs
   that sleep once their idle time is over. Afnon now wakes the TV first.
 - The call to prayer and Home's reminder: as either comes up, OK and Back do nothing for two and a half seconds and no

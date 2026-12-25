@@ -503,7 +503,17 @@ abstract class Screen extends Activity {
     /** Only in a column: centred in a row, the negative margin would move the text. */
     private static int tailRoom(TextView v) {
         boolean column = v.getParent() instanceof LinearLayout && ((LinearLayout) v.getParent()).getOrientation() == LinearLayout.VERTICAL;
-        return column && v.getBackground() == null ? Math.round(v.getTextSize() * 0.3f) : 0;
+        // 0.3 of the size held them on a 1080p panel; on a 720p one, whose pixels are coarser, two were missing.
+        return column && v.getBackground() == null ? Math.round(v.getTextSize() * 0.4f) : 0;
+    }
+
+    /** The same room under the last line of a text that may wrap ({@link #lineHeightPx}), already in its column. */
+    static void tails(TextView v) {
+        ViewGroup.MarginLayoutParams lp = (ViewGroup.MarginLayoutParams) v.getLayoutParams();
+        int tail = tailRoom(v);
+        v.setPadding(v.getPaddingLeft(), v.getPaddingTop(), v.getPaddingRight(), v.getPaddingBottom() + tail);
+        lp.bottomMargin -= tail;
+        v.setLayoutParams(lp);
     }
 
     /** English caps labels get 0.2em tracking; Arabic is never letter-spaced. */
@@ -609,6 +619,8 @@ abstract class Screen extends Activity {
         bg.setStroke(Ui.ipx(2), Tokens.GOLD_400_60);
         card.setBackground(bg);
         card.setClipChildren(true);
+        // The marks over an Arabic title (the hamza of «أذان», the shadda of «القرّاء») reach into the card's padding.
+        card.setClipToPadding(false);
 
         TextView head = text(displayBold, Tokens.FONT_SIZE_DISPLAY_S, Tokens.GOLD_400);
         head.setText(title);

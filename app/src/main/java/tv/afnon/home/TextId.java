@@ -162,9 +162,9 @@ final class TextId extends Text {
     @Override String[] afterAdhanChoices() { return new String[] {"Lanjut", "Tetap mati"}; }
     @Override String radioDarkRow() { return "Matikan layar saat mendengarkan"; }
     @Override String radioDarkHelp() {
-        return d("Hemat listrik: layar gelap, radio tetap diputar · tombol apa saja menyalakannya lagi");
+        return d("Radio tetap diputar · tombol apa saja menyalakan layar");
     }
-    @Override String[] radioDarkChoices() { return new String[] {"Bersama screensaver", "15 mnt kemudian", "Tidak pernah"}; }
+    @Override String[] radioDarkChoices() { return new String[] {"Screensaver", "+15 mnt", "Tidak pernah"}; }
 
     @Override String nowHint(int minutes) {
         if (minutes == 0) return d("Kembali untuk menutup · tertutup sendiri setelah azan");
