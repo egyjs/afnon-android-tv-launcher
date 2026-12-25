@@ -17,6 +17,9 @@ All notable changes to Afnon. Versions match `versionName` in `app/build.gradle`
   of them was open.
 - Settings: a list, or a choice being changed, closes when you leave with the Home key. It was still there when you came
   back, even hours later, and the next OK saved it: another calculation method, for one.
+- TCL remote buttons: when a button was let go and taken again within a second, two delayed writes ran in turn: the
+  first put the saved TCL entry back and deleted its copy, the second wrote Afnon's over it, and the saved entry was
+  lost. A newer write now replaces the one still waiting. Found in the review of #41.
 
 ### Added
 - Website pages for mosques, Ramadan 1448, and TCL / Xiaomi / Sony / Hisense TVs (Arabic and English).
