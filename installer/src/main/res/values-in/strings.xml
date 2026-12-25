@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Indonesian, for phones set to Indonesian (values-in: Android maps the modern "id" locale to the legacy "in" qualifier). English, the fallback, is in values/strings.xml; keep the three in step. -->
+<resources>
+    <string name="lang" translatable="false">id</string>
+    <string name="app_name">Pemasang Afnon</string>
+
+    <string name="stage_prepare">Persiapan</string>
+    <string name="stage_connect">Sambungkan</string>
+    <string name="stage_install">Pasang</string>
+
+    <string name="guide_title">Afnon di TV Anda</string>
+    <string name="guide_lead">Pasang Afnon dari ponsel ini dalam beberapa menit, tanpa komputer. Pertama, empat langkah di TV dengan remote-nya.</string>
+    <string name="g1_title">Buka Tentang</string>
+    <string name="g2_title">Jadi pengembang</string>
+    <string name="g2_body">Tekan OK di situ 7 kali, sampai TV mengatakan Anda kini pengembang.</string>
+    <string name="g3_title">Nyalakan debugging</string>
+    <string name="g3_body">Nyalakan ini. Sebagian TV menyebutnya ADB atau Network debugging:</string>
+    <string name="g4_title">Wi-Fi yang sama</string>
+    <string name="g4_body">Pastikan TV dan ponsel ini berada di jaringan Wi-Fi yang sama.</string>
+    <string name="guide_ready">Cari TV saya</string>
+
+    <string name="find_title">Mencari TV Anda</string>
+    <string name="find_lead">Memindai Wi-Fi Anda. Ketuk TV Anda saat muncul.</string>
+    <string name="tv_found">Android TV</string>
+    <string name="badge_wireless">Wireless debugging</string>
+    <string name="badge_network">Network debugging</string>
+    <string name="badge_pair">Siap dipasangkan</string>
+    <string name="help_title">TV Anda tidak terlihat?</string>
+    <string name="help_body">• Periksa debugging sudah menyala (langkah 3).\n• Pastikan keduanya di Wi-Fi yang sama.\n• Sebagian router menyembunyikan perangkat satu sama lain: ketik alamat TV-nya.</string>
+    <string name="manual_title">Atau ketik alamatnya</string>
+    <string name="manual_body">Di TV: Setelan › Jaringan › Wi-Fi Anda. Untuk Wireless debugging, tambahkan port yang ditampilkan, misalnya 192.168.1.50:41234.</string>
+    <string name="manual_hint">192.168.1.50</string>
+    <string name="connect">Sambungkan</string>
+    <string name="not_wifi_title">Gabung ke Wi-Fi TV</string>
+    <string name="not_wifi">Ponsel ini tidak terhubung ke Wi-Fi. Sambungkan ke jaringan yang sama dengan TV, lalu coba lagi.</string>
+
+    <string name="connecting_title">Menyambungkan</string>
+    <string name="connecting">Menghubungi %1$s…</string>
+    <string name="scanning_title">Memeriksa TV</string>
+    <string name="scanning">Mencari port debugging yang terbuka di %1$s. Ini butuh sekitar 15 detik.</string>
+    <string name="allow_title">Izinkan di TV</string>
+    <string name="allow_lead">Sebuah pesan muncul di TV:</string>
+    <string name="allow_1">Centang</string>
+    <string name="allow_2">Lalu pilih, dengan remote</string>
+    <string name="waiting">Menunggu TV…</string>
+
+    <string name="pair_title">Pasangkan dengan TV</string>
+    <string name="pair_lead">Wireless debugging butuh kode sekali pakai dari TV.</string>
+    <string name="pair_1">Di TV, buka</string>
+    <string name="pair_2">Pilih</string>
+    <string name="pair_3">Ketik kode enam digit yang ditampilkan</string>
+    <string name="pair_port_found">Port pemasangan %1$s</string>
+    <string name="pair_port_waiting">Menunggu dialog pemasangan di TV…</string>
+    <string name="pair_port_hint">Port pemasangan (setelah titik dua di TV)</string>
+    <string name="pair_button">Pasangkan</string>
+    <string name="pairing">Memasangkan…</string>
+
+    <string name="install_title">Memasang Afnon</string>
+    <string name="install_lead_version">Afnon %1$s · biarkan layar ini terbuka. Butuh satu atau dua menit.</string>
+    <string name="install_lead">Biarkan layar ini terbuka. Butuh satu atau dua menit.</string>
+    <string name="t_download">Unduh dari GitHub</string>
+    <string name="t_send">Kirim ke TV</string>
+    <string name="mb_of">%1$s dari %2$s MB</string>
+    <string name="old_signature_title">Ada salinan Afnon lain di TV</string>
+    <string name="old_signature_body">Salinan itu ditandatangani dengan kunci berbeda, jadi tidak bisa diperbarui di tempat. Menghapusnya juga menghapus setelannya (kota, favorit, pilihan azan). Hapus dan pasang yang terbaru?</string>
+    <string name="remove_and_install">Hapus dan pasang</string>
+    <string name="cancel">Batal</string>
+
+
+    <string name="done_title">Afnon sudah di TV Anda</string>
+    <string name="done_lead">Afnon %1$s terpasang dan tersetel. Ambil remote-nya.</string>
+    <string name="done_lead_plain">Afnon terpasang dan tersetel. Ambil remote-nya.</string>
+    <string name="done_partly_title">Terpasang, dengan masalah</string>
+    <string name="done_partly_lead">Afnon sudah di TV, tetapi langkah yang ditandai merah tidak selesai. Jalankan pemasang lagi untuk mencobanya.</string>
+    <string name="tip_title">Satu hal lagi</string>
+    <string name="tip_body">Anda bisa mematikan USB debugging dan Wireless debugging di TV sekarang. Untuk memperbarui Afnon nanti, nyalakan debugging lagi dan buka aplikasi ini lagi.</string>
+    <string name="finish">Selesai</string>
+    <string name="another">Pasang di TV lain</string>
+
+    <string name="problem_title">Itu tidak berhasil</string>
+    <string name="error_connect">Tidak bisa menghubungi TV (%1$s).</string>
+    <string name="not_accepted">TV tidak mengizinkan ponsel ini. Coba lagi dan pilih Izinkan di TV.</string>
+    <string name="scan_none">Tidak ada port debugging yang terbuka di %1$s.</string>
+    <string name="pair_failed">Pemasangan gagal (%1$s). Buka dialog pemasangan di TV lagi; kodenya baru setiap kali.</string>
+    <string name="install_failed">TV menolak pemasangan: %1$s</string>
+    <string name="error_install">Terjadi kesalahan: %1$s</string>
+    <string name="tv_too_old">Afnon membutuhkan Android 8 atau lebih baru di TV.</string>
+    <string name="check_title">Hal yang perlu diperiksa</string>
+    <string name="check_body">• TV menyala dan terjaga.\n• Debugging menyala di Opsi pengembang.\n• TV dan ponsel ini di Wi-Fi yang sama.</string>
+    <string name="try_again">Coba lagi</string>
+    <string name="steps_failed_lead">Afnon sudah di TV, tetapi langkah yang ditandai merah tidak selesai. Coba lagi, atau lanjutkan dan kembali nanti.</string>
+    <string name="back">Kembali</string>
+
+    <!-- Make it yours -->
+    <string name="stage_personal">Setel</string>
+    <string name="found_heading">Di Wi-Fi Anda</string>
+    <string name="already_on_tv">Afnon %1$s sudah ada di TV</string>
+    <string name="continue_">Lanjut</string>
+    <string name="skip">Lewati</string>
+    <string name="personal_title">Sesuaikan untuk Anda</string>
+    <string name="personal_loading">Membaca aplikasi dan setelan TV…</string>
+    <string name="personal_old">Untuk memilih kota dan favorit dari ponsel, TV membutuhkan rilis Afnon berikutnya. Sampai saat itu, atur di Setelan Afnon di TV.</string>
+    <string name="prayer_title">Jadwal salat</string>
+    <string name="prayer_lead">Afnon menampilkan jadwal untuk kota Anda dan mengumandangkan azan sendiri.</string>
+    <string name="city_label">Kota Anda</string>
+    <string name="lang_label">Bahasa di TV</string>
+    <string name="lang_ar">العربية</string>
+    <string name="lang_en">English</string>
+    <string name="lang_id">Indonesia</string>
+    <string name="lang_tv">Seperti TV</string>
+    <string name="adhan_label">Azan saat waktu salat</string>
+    <string name="remind_label">Pengingat suara sebelum setiap salat</string>
+    <string name="city_title">Kota Anda</string>
+    <string name="city_lead">Setiap kota memakai metode yang diikuti masjid-masjidnya.</string>
+    <string name="city_search">Cari kota atau negara</string>
+    <string name="city_none">Tidak ada kota dengan nama itu. Coba negaranya, atau kota terdekat.</string>
+    <string name="fav_title">Favorit Anda</string>
+    <string name="fav_lead">Favorit tampil pertama di layar utama. Ketuk sesuai urutan yang Anda inginkan.</string>
+    <string name="fav_count">%1$d dari %2$d</string>
+    <string name="clean_title">Bersihkan TV Anda</string>
+    <string name="clean_lead">Matikan iklan, pelacakan, dan aplikasi yang tidak Anda pakai. Tidak ada yang dihapus, dan semuanya bisa dinyalakan lagi.</string>
+    <string name="clean_loading">Memeriksa isi TV…</string>
+    <string name="saving">Menyimpan di TV…</string>
+    <string name="clean_none">Tidak ada yang perlu dibersihkan: TV ini sudah rapi.</string>
+    <string name="clean_offline">Daftar pembersihan tidak bisa diunduh. Periksa internet ponsel dan coba lagi nanti.</string>
+    <string name="clean_button">Matikan %1$s</string>
+    <string name="clean_more">Tampilkan %1$s lagi</string>
+    <string name="clean_kept">sebagian pemilik mempertahankannya</string>
+    <string name="clean_earlier">%1$s masih mati dari pembersihan sebelumnya</string>
+    <string name="clean_undo">Nyalakan lagi</string>
+    <string name="clean_credit">Daftar dari cleanyourtv, ditulis oleh pemilik 260 model TV.</string>
+    <string name="kind_tracking">Pelacakan dan analitik</string>
+    <string name="kind_ads">Iklan dan promo</string>
+    <string name="kind_demo">Demo toko</string>
+    <string name="kind_launcher">Layar utama lama</string>
+    <string name="kind_apps">Aplikasi bawaan</string>
+    <string name="kind_background">Ekstra latar belakang</string>
+    <string name="cleaning_title">Membersihkan</string>
+    <string name="cleaning">%1$s dari %2$s</string>
+    <string name="restoring_title">Menyalakan aplikasi lagi</string>
+    <string name="sum_city">Jadwal salat untuk %1$s</string>
+    <string name="sum_favourites">Favorit: %1$s</string>
+    <string name="sum_cleaned">%1$s aplikasi dimatikan</string>
+
+    <!-- Three states: not set, set, checked on the TV -->
+    <string name="state_init">Belum diatur</string>
+    <string name="state_done">Diatur</string>
+    <string name="state_checked">Diperiksa di TV</string>
+    <string name="state_was_set">Sudah ada di TV</string>
+    <string name="state_not_here">Tidak ada di TV ini</string>
+    <string name="state_failed">Diatur, tetapi TV tidak menampilkannya</string>
+    <string name="clean_still_off">Baru diperiksa: masih mati di TV.</string>
+    <string name="clean_back_on">Menyala lagi sejak pembersihan terakhir</string>
+    <string name="cleaned_checked">%1$s dari %2$s terkonfirmasi mati di TV</string>
+
+    <string name="guide_both">Menu TV ditampilkan dalam bahasa Arab dan Inggris</string>
+    <string name="g3_wireless">Jika Anda juga melihat ini, nyalakan juga:</string>
+</resources>

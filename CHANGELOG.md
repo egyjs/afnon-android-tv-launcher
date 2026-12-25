@@ -4,6 +4,9 @@ All notable changes to Afnon. Versions match `versionName` in `app/build.gradle`
 
 ## [Unreleased]
 
+### Added
+- The phone installer now speaks Indonesian, like the launcher (it was Arabic and English only).
+
 ### Changed
 - Website and listings now lead with installing from your phone (the phone installer), with the APK as the
   developers' link, and say the current numbers: 245 cities in 45 countries, 16 adhan voices, 19 Quran radio
