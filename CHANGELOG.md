@@ -7,12 +7,13 @@ All notable changes to Afnon. Versions match `versionName` in `app/build.gradle`
 ### Fixed
 - The adhan while Afnon's screensaver shows: closing it could put the TV to sleep instead of opening the call, on TVs
   that sleep once their idle time is over. Afnon now wakes the TV first.
+
 ### Added
 - Website pages for mosques, Ramadan 1448, and TCL / Xiaomi / Sony / Hisense TVs (Arabic and English).
-
 - The phone installer now speaks Indonesian, like the launcher (it was Arabic and English only).
 
 ### Changed
+- Favourites as icons only: larger icons with rounded corners. With six, an icon that fills its square needs no tile.
 - Website and listings now lead with installing from your phone (the phone installer), with the APK as the
   developers' link, and say the current numbers: 245 cities in 45 countries, 16 adhan voices, 19 Quran radio
   stations and reciters, Arabic, English and Indonesian.
