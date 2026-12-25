@@ -74,7 +74,7 @@ Afnon started from [cleanyourtv](https://github.com/Gathin23/cleanyourtv):
 - **Reminders.** A card on Home, or a banner over other apps, 5 to 30 minutes before each prayer. It can
   also say «اقترب موعد صلاة …», and when a prayer's adhan is off, «حان الآن موعد صلاة …» as its time begins
   (both lower whatever is playing for a moment instead of pausing it; see `tools/fetch-announce.sh` below).
-- **Friday and Ramadan.** Both modes switch themselves on from the date.
+- **Friday and Ramadan.** Both modes switch themselves on from the date. From 1 Rajab, Home counts the days to Ramadan.
 - **Quran Radio.** إذاعة القرآن الكريم from Cairo (98.2 FM) by default, streamed live. Home's radio card or
   Settings → Radio picks another: Quran radios from Nablus, Qatar, Oman, Jordan and Saudi Arabia, or ten reciters'
   24/7 channels from mp3quran.net. It pauses for the adhan, and TCL's Audio Only mode can turn the screen off while
@@ -312,7 +312,7 @@ docs/screenshots/     the images above, all from the real TV
   «القبلة خلفك».
 - **الأذان**: ١٦ صوتًا وأذان خاص للفجر. إن كان الصوت مكتومًا يرتفع للأذان ثم يعود كما كان.
 - **التنبيهات**: بطاقة على الرئيسية، أو شريط فوق التطبيقات الأخرى، قبل كل صلاة.
-- **الجمعة ورمضان**: تتغير الشاشة وحدها؛ الجمعة مكان الظهر مع تذكير بسورة الكهف، والإفطار والسحور في رمضان.
+- **الجمعة ورمضان**: تتغير الشاشة وحدها؛ الجمعة مكان الظهر مع تذكير بسورة الكهف، والإفطار والسحور في رمضان. ومن أول رجب تعدّ الرئيسية الأيام إلى رمضان.
 - **إذاعة القرآن الكريم**: من القاهرة (٩٨٫٢ إف إم) افتراضيًا، بث مباشر، وأعمدة تتحرك مع صوت التلاوة نفسه. تتوقف
   للأذان ثم تُستأنف، ويمكن إطفاء الشاشة أثناء الاستماع لتوفير الكهرباء. ومن الإعدادات ← الإذاعة ← المحطة:
   إذاعات القرآن الكريم من نابلس وشباب إف إم وقطر وعُمان والأردن والسعودية، أو قناة أحد القرّاء العشرة على مدار الساعة.

@@ -4,6 +4,11 @@ All notable changes to Afnon. Versions match `versionName` in `app/build.gradle`
 
 ## [Unreleased]
 
+### Added
+- Home: from 1 Rajab the second line of the arch counts the days to Ramadan («رمضان بعد 45 يومًا»), by the Hijri date above
+  it with its adjustment. On a Friday it stands beside «سورة الكهف اليوم», and so does the suhoor on a Ramadan Friday, which
+  Al-Kahf used to hide by day.
+
 ## [0.11.2] - 2026-12-24
 
 ### Fixed
