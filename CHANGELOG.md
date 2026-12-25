@@ -4,6 +4,11 @@ All notable changes to Afnon. Versions match `versionName` in `app/build.gradle`
 
 ## [Unreleased]
 
+### Fixed
+- The call to prayer and Home's reminder: as either comes up, OK and Back do nothing for two and a half seconds and no
+  button is lit. They were meant for what was on: an OK pressed just then stopped the adhan as it began, a Back closed
+  its screen, and on Home the reminder closed unread.
+
 ## [0.11.2] - 2026-12-24
 
 ### Fixed
