@@ -13,6 +13,10 @@ All notable changes to Afnon. Versions match `versionName` in `app/build.gradle`
 - Today & Qibla: OK on a prayer opens its adhan's two choices, on the one it has now, so an extra OK changes nothing. One
   OK used to turn it off, and the screen opens on the next prayer: a double press on Home's button silenced that adhan
   until someone turned it on again. Sunrise, which has no adhan, no longer shows a bell.
+- The Home key closes what is open over Home: the radio's card, its station list and the inputs. It did nothing while one
+  of them was open.
+- Settings: a list, or a choice being changed, closes when you leave with the Home key. It was still there when you came
+  back, even hours later, and the next OK saved it: another calculation method, for one.
 
 ### Added
 - Website pages for mosques, Ramadan 1448, and TCL / Xiaomi / Sony / Hisense TVs (Arabic and English).
