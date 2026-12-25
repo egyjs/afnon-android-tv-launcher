@@ -47,7 +47,13 @@ const m = screensaverModel(ctx);
 
   const stage = document.querySelector<HTMLElement>('.tv')!;
   if (stage.dataset.screen === 'screensaver') {
-    live(screensaverModel);
+    // The widest times (10:00 م, 10:00 PM) get a little smaller instead of breaking into two lines (AfnonDream.render).
+    const clock = stage.querySelector<HTMLElement>('.clock')!;
+    live(screensaverModel, () => {
+      clock.style.fontSize = '';
+      const room = clock.parentElement!.clientWidth, w = clock.offsetWidth;
+      if (w > room) clock.style.fontSize = `${Math.floor((128 * room) / w)}px`;
+    });
     const wake = stage.querySelector<HTMLAnchorElement>('.wake')!;
     const group = stage.querySelector<HTMLElement>('[data-group]')!;
     // Any key wakes it, as on the TV (arrows included, once the screen has focus).
@@ -135,7 +141,7 @@ const m = screensaverModel(ctx);
   .outline { position: absolute; inset: 0; overflow: visible; }
   .outline path { fill: none; stroke: var(--color-screensaver-arch-line); stroke-width: 2; }
   .col { position: absolute; left: 20px; right: 20px; top: 190px; display: flex; flex-direction: column; align-items: center; text-align: center; }
-  .clock { font-size: 128px; line-height: 1; color: var(--color-screensaver-text); word-spacing: -0.15em; }
+  .clock { font-size: 128px; line-height: 1; white-space: nowrap; color: var(--color-screensaver-text); word-spacing: -0.15em; }
   .date { margin-top: 10px; font-size: 24px; color: var(--color-screensaver-text-dim); }
   .rule { width: 80px; height: 1px; margin: 28px 0 18px; background: var(--color-screensaver-arch-line); }
   .next { margin-top: 10px; font-size: 28px; color: var(--color-screensaver-next); }

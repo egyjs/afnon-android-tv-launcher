@@ -4,6 +4,10 @@ All notable changes to Afnon. Versions match `versionName` in `app/build.gradle`
 
 ## [Unreleased]
 
+### Fixed
+- Screensaver: the widest times stay on one line, a little smaller. 10:00 م or 10:00 PM broke into two (13 minutes a day in
+  Arabic with Western digits, 32 in English and Indonesian) and pushed the last line out of the arch.
+
 ## [0.11.2] - 2026-12-24
 
 ### Fixed

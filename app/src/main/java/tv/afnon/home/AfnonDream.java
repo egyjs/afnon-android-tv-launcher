@@ -415,6 +415,10 @@ public class AfnonDream extends DreamService {
                     t.inMinutes(mins, Screen.duration(mins * 60, false))));
             } else {
                 clock.setText(Screen.clock(t, now, h24, 0.35f, marker));
+                // The widest times (10:00 م, 10:00 PM) are wider than the arch at full size: on two lines, they pushed the
+                // last line out of it.
+                Screen.fit(clock, 128, 96, Ui.px(W - 2 * 20));
+                Screen.lineHeight(clock, 1f);
                 date.setText(t.d(Screen.weekday(t, day) + t.sep() + day.hijriDay + " " + t.hijriMonths()[day.hijriMonth]));
                 next.setText(prayer.toString());
             }

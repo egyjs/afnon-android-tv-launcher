@@ -496,6 +496,19 @@ abstract class Screen extends Activity {
         return column && v.getBackground() == null ? Math.round(v.getTextSize() * 0.3f) : 0;
     }
 
+    /**
+     * One line at size (design px), or as much smaller as room (screen px) asks, down to floor. Measured with the view's own
+     * typeface, spans and letter-spacing: set those first.
+     */
+    static void fit(TextView v, float size, float floor, float room) {
+        v.setSingleLine(true);
+        v.setTextSize(TypedValue.COMPLEX_UNIT_PX, Ui.px(size));
+        while (size > floor && android.text.Layout.getDesiredWidth(v.getText(), v.getPaint()) > room) {
+            size -= 1;
+            v.setTextSize(TypedValue.COMPLEX_UNIT_PX, Ui.px(size));
+        }
+    }
+
     /** English caps labels get 0.2em tracking; Arabic is never letter-spaced. */
     TextView caps(TextView v) {
         if (!t.ar) v.setLetterSpacing(0.2f);
