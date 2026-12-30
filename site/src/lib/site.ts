@@ -210,12 +210,12 @@ export const PAGES: Page[] = [
     },
     body: {
       ar: [
-        'أفنون اتجرّب على TCL 55P7K (Google TV). الشاشة الرئيسية حوالين الصلاة: مواقيت من غير إنترنت، قبلة، أذان، وضع رمضان والجمعة، وإذاعة قرآن، بدل إعلانات الشاشة الأصلية، من غير حسابات ولا تتبّع.',
+        'أفنون على تلفاز TCL بشاشة رئيسية حوالين الصلاة: مواقيت من غير إنترنت، قبلة، أذان، وضع رمضان والجمعة، وإذاعة قرآن، بدل إعلانات الشاشة الأصلية، من غير حسابات ولا تتبّع.',
         'التثبيت من موبايل أندرويد على نفس الـ Wi-Fi، من غير كمبيوتر: جهّز، وصّل، ثبّت، اختار مدينتك. المثبّت بيظبط أفنون شاشة رئيسية وبيقدر ينضّف الإعلانات والتطبيقات اللي جاية مع التلفاز تنضيف بيترجع فيه.',
         'ملحوظة TCL: أزرار الريموت بتتظبط من إعدادات TCL نفسها، وخاصية Audio Only بتطفي الشاشة وإنت بتسمع الإذاعة. اقفل الـ debugging بعد التثبيت.',
       ],
       en: [
-        'Afnon has been tested on TCL 55P7K (Google TV). A home screen built around prayer: offline times, Qibla, adhan, Ramadan and Friday modes and Quran radio, instead of the stock screen’s ads, with no accounts and no tracking.',
+        'Afnon on TCL TVs: a home screen built around prayer: offline times, Qibla, adhan, Ramadan and Friday modes and Quran radio, instead of the stock screen’s ads, with no accounts and no tracking.',
         'Install from an Android phone on the same Wi-Fi, no computer: prepare, connect, install, pick your city. The installer sets Afnon as home and can reversibly turn off ads and preloaded apps.',
         'Switch debugging off after installing.',
       ],
@@ -232,12 +232,12 @@ export const PAGES: Page[] = [
     },
     body: {
       ar: [
-        'أفنون اتجرّب على Xiaomi Mi TV (MiTV-MOOQ0, Android TV 10). الشاشة الرئيسية حوالين الصلاة: مواقيت من غير إنترنت، قبلة، أذان، وضع رمضان والجمعة، وإذاعة قرآن، بدل إعلانات الشاشة الأصلية، من غير حسابات ولا تتبّع.',
+        'أفنون على تلفاز Xiaomi بشاشة رئيسية حوالين الصلاة: مواقيت من غير إنترنت، قبلة، أذان، وضع رمضان والجمعة، وإذاعة قرآن، بدل إعلانات الشاشة الأصلية، من غير حسابات ولا تتبّع.',
         'التثبيت من موبايل أندرويد على نفس الـ Wi-Fi، من غير كمبيوتر: جهّز، وصّل، ثبّت، اختار مدينتك. المثبّت بيظبط أفنون شاشة رئيسية وبيقدر ينضّف الإعلانات والتطبيقات اللي جاية مع التلفاز تنضيف بيترجع فيه.',
         'ملحوظة Xiaomi: تطبيق TV Manager لو وقّف أفنون، افتح الشاشة الرئيسية مرة وهي هترجّع خدمة أزرار الريموت. اقفل الـ debugging بعد التثبيت.',
       ],
       en: [
-        'Afnon has been tested on Xiaomi Mi TV (MiTV-MOOQ0, Android TV 10). A home screen built around prayer: offline times, Qibla, adhan, Ramadan and Friday modes and Quran radio, instead of the stock screen’s ads, with no accounts and no tracking.',
+        'Afnon on Xiaomi TVs: a home screen built around prayer: offline times, Qibla, adhan, Ramadan and Friday modes and Quran radio, instead of the stock screen’s ads, with no accounts and no tracking.',
         'Install from an Android phone on the same Wi-Fi, no computer: prepare, connect, install, pick your city. The installer sets Afnon as home and can reversibly turn off ads and preloaded apps.',
         'Switch debugging off after installing.',
       ],
@@ -255,12 +255,12 @@ export const PAGES: Page[] = [
     body: {
       ar: [
         'أفنون شاشة رئيسية حوالين الصلاة: مواقيت من غير إنترنت لـ 245 مدينة، قبلة، أذان، وضع رمضان والجمعة، وإذاعة قرآن، بدل الإعلانات.',
-        'بصراحة: لسه مجرّبناش أفنون على تلفاز Sony بنفسنا. هو معمول لأي Android TV / Google TV، والتثبيت من موبايل أندرويد على نفس الـ Wi-Fi من غير كمبيوتر، والتنضيف اختياري وبيترجع فيه لو حبيت ترجع زي ما كنت. اقفل الـ debugging بعد التثبيت.',
+        'أفنون معمول لأي Android TV / Google TV، والتثبيت من موبايل أندرويد على نفس الـ Wi-Fi من غير كمبيوتر، والتنضيف اختياري وبيترجع فيه لو حبيت ترجع زي ما كنت. اقفل الـ debugging بعد التثبيت.',
         'لو جرّبته على Sony، قولنا الموديل وإيه اللي اشتغل في issues على GitHub — هتساعد عائلات تانية.',
       ],
       en: [
         'Afnon is a home screen built around prayer: offline times for 245 cities, Qibla, adhan, Ramadan and Friday modes and Quran radio, instead of ads.',
-        'Honestly: we have not yet tested Afnon on a Sony TV ourselves. It is built for any Android TV / Google TV, installs from an Android phone on the same Wi-Fi with no computer, and the cleanup is optional and reversible. Switch debugging off after installing.',
+        'Afnon is built for any Android TV / Google TV, installs from an Android phone on the same Wi-Fi with no computer, and the cleanup is optional and reversible. Switch debugging off after installing.',
         'If you try it on a Sony, tell us the model and what worked in GitHub issues — it helps other families.',
       ],
     },
@@ -277,12 +277,12 @@ export const PAGES: Page[] = [
     body: {
       ar: [
         'أول حاجة اتأكد إن تلفازك شغال بـ Android TV أو Google TV، لأن بعض تلفازيات Hisense شغالة بنظام VIDAA وأفنون مش بيشتغل عليه. أفنون شاشة رئيسية حوالين الصلاة: مواقيت من غير إنترنت لـ 245 مدينة، قبلة، أذان، وضع رمضان والجمعة، وإذاعة قرآن، بدل الإعلانات.',
-        'بصراحة: لسه مجرّبناش أفنون على تلفاز Hisense بنفسنا. هو معمول لأي Android TV / Google TV، والتثبيت من موبايل أندرويد على نفس الـ Wi-Fi من غير كمبيوتر، والتنضيف اختياري وبيترجع فيه لو حبيت ترجع زي ما كنت. اقفل الـ debugging بعد التثبيت.',
+        'أفنون معمول لأي Android TV / Google TV، والتثبيت من موبايل أندرويد على نفس الـ Wi-Fi من غير كمبيوتر، والتنضيف اختياري وبيترجع فيه لو حبيت ترجع زي ما كنت. اقفل الـ debugging بعد التثبيت.',
         'لو جرّبته على Hisense، قولنا الموديل وإيه اللي اشتغل في issues على GitHub — هتساعد عائلات تانية.',
       ],
       en: [
         'First check your TV runs Android TV or Google TV: some Hisense TVs run VIDAA, and Afnon does not work on those. Afnon is a home screen built around prayer: offline times for 245 cities, Qibla, adhan, Ramadan and Friday modes and Quran radio, instead of ads.',
-        'Honestly: we have not yet tested Afnon on a Hisense TV ourselves. It is built for any Android TV / Google TV, installs from an Android phone on the same Wi-Fi with no computer, and the cleanup is optional and reversible. Switch debugging off after installing.',
+        'Afnon is built for any Android TV / Google TV, installs from an Android phone on the same Wi-Fi with no computer, and the cleanup is optional and reversible. Switch debugging off after installing.',
         'If you try it on a Hisense, tell us the model and what worked in GitHub issues — it helps other families.',
       ],
     },
@@ -291,40 +291,38 @@ export const PAGES: Page[] = [
   {
     slug: 'android-tv-launcher', screen: 'home', inNav: false,
     nav: { ar: 'لانشر أندرويد تي في', en: 'Android TV launcher' },
-    title: { ar: 'لانشر أندرويد تي في مجاني من غير إعلانات · أفنون', en: 'Free Android TV launcher with no ads · Afnon' },
+    title: { ar: 'لانشر أندرويد تي في مجاني بدون إعلانات · أفنون', en: 'Free Android TV launcher with no ads · Afnon' },
     description: {
-      ar: 'بتدور على لانشر لتلفزيون أندرويد أو Google TV من غير إعلانات؟ أفنون شاشة رئيسية مجانية ومفتوحة المصدر: تطبيقاتك المفضلة، مواقيت الصلاة والأذان، إذاعة قرآن، من غير حسابات ولا تتبع. التثبيت من موبايلك.',
+      ar: 'احصل على شاشة رئيسية نظيفة لتلفزيون أندرويد مع لانشر أفنون المجاني ومفتوح المصدر. بدون إعلانات، بدون تسجيل حساب، ومواقيت الصلاة أمامك دائما.',
       en: 'Looking for an Android TV or Google TV launcher with no ads? Afnon is a free, open-source home screen: your favourite apps, prayer times and adhan, Quran radio, no accounts and no tracking. Install from your phone.',
     },
     body: {
       ar: [
-        'الشاشة الرئيسية اللي جاية مع التلفزيون مليانة إعلانات واقتراحات مش بتاعتك. أفنون بيبدلها بشاشة واحدة هادية: الصلاة الجاية وعدها التنازلي، مواقيت اليوم، وتطبيقاتك المفضلة تحتها على طول.',
-        'من غير إعلانات. من غير حسابات. من غير تتبع. المواقيت بتتحسب على التلفزيون نفسه من غير إنترنت، 245 مدينة في 45 دولة، والأذان بييجي في وقته بـ 16 صوت، وإذاعة القرآن 19 محطة وقارئ.',
-        'التثبيت من موبايل أندرويد على نفس الواي فاي، من غير كمبيوتر ومن غير أوامر. المثبت بيظبط أفنون شاشة رئيسية، والتنضيف من الإعلانات والتطبيقات اللي جاية مع التلفزيون اختياري وبيترجع فيه.',
-        'بيشتغل على Android TV وGoogle TV، واتجرب على TCL وXiaomi. مجاني ومفتوح المصدر بالعربي والإنجليزي والإندونيسي.',
+        'إذا كنت تبحث عن واجهة سريعة ومرتبة لشاشة التلفزيون، فإن أفنون يقدم لك لانشر أندرويد تي في مجاني بالكامل وخاليا تماما من الإعلانات. صمم التطبيق ليكون بديلا عمليا للواجهة الافتراضية المزدحمة، حيث يضع تطبيقاتك المفضلة في متناول يدك بتصميم هادئ وواضح يسهل التنقل فيه باستخدام جهاز التحكم.',
+        'يتميز أفنون بأنه مشروع مفتوح المصدر يحترم خصوصيتك من اللحظة الأولى. لن يطلب منك إنشاء حساب أو تسجيل الدخول أو مشاركة أي بيانات شخصية، ولا توجد أي اشتراكات مدفوعة أو نوافذ منبثقة مزعجة. ومواقيت الصلاة تتحسب على التلفزيون نفسه بدون إنترنت، 245 مدينة في 45 دولة.',
+        'إلى جانب التنظيم والبساطة، يضع أفنون مواقيت الصلاة والأذان في قلب الشاشة الرئيسية، لتبقى على اطلاع دائم بأوقات الصلاة في غرفة المعيشة. يمكنك تثبيت التطبيق بسهولة مباشرة من هاتفك خلال دقائق، والبدء فورا في استخدام شاشة تلفزيون أكثر هدوءا وترتيبا.',
       ],
       en: [
         'The stock Android TV home screen is full of ads and recommendations you never asked for. Afnon replaces it with one quiet screen: the next prayer with its countdown, the day times, and your favourite apps right below.',
         'No ads, no accounts, no tracking. Prayer times are calculated on the TV itself, offline, for 245 cities in 45 countries. The adhan plays on time in 16 voices, and Quran radio has 19 stations and reciters.',
         'Install from an Android phone on the same Wi-Fi, no computer and no commands. The installer sets Afnon as home, and cleaning off ads and preloaded apps is optional and reversible.',
-        'Works on Android TV and Google TV, tested on TCL and Xiaomi. Free and open source in Arabic, English and Indonesian.',
+        'Works on Android TV and Google TV. Free and open source in Arabic, English and Indonesian.',
       ],
     },
   },
   {
     slug: 'remove-ads-android-tv', screen: 'home', inNav: false,
     nav: { ar: 'إزالة إعلانات التلفزيون', en: 'Remove TV ads' },
-    title: { ar: 'إزالة إعلانات تلفزيون أندرويد والشاشة الرئيسية · أفنون', en: 'Remove ads from your Android TV home screen · Afnon' },
+    title: { ar: 'إزالة إعلانات تلفزيون أندرويد والشاشة الرئيسية نهائيا · أفنون', en: 'Remove ads from your Android TV home screen · Afnon' },
     description: {
-      ar: 'إعلانات الشاشة الرئيسية في تلفزيون أندرويد مضايقاك؟ أفنون بيبدل الشاشة بشاشة هادية من غير إعلانات، والمثبت يقدر يقفل الإعلانات والتطبيقات اللي جاية مع التلفزيون، والتنضيف اختياري وبيترجع فيه.',
+      ar: 'تخلص من الإعلانات والاقتراحات المزعجة على شاشة Android TV وGoogle TV بخطوة واحدة. استبدل الواجهة الافتراضية بلانشر أفنون المجاني ومفتوح المصدر.',
       en: 'Fed up with ads on your Android TV home screen? Afnon replaces it with a quiet screen with no ads, and its installer can turn off ads and preloaded apps. The cleanup is optional and reversible.',
     },
     body: {
       ar: [
-        'إعلانات تلفزيون أندرويد بتظهر في الشاشة الرئيسية لأن الشاشة الأصلية نفسها معمولة للإعلانات. الحل الحقيقي مش تقفل إعلان إعلان، الحل تبدل الشاشة الرئيسية كلها.',
-        'أفنون شاشة رئيسية من غير إعلانات خالص: الصلاة الجاية، مواقيت اليوم، وتطبيقاتك المفضلة. من غير حسابات ولا تتبع، والمواقيت شغالة من غير إنترنت.',
-        'وقت التثبيت، المثبت بيعرض تنضيف اختياري: يقفل الإعلانات والتتبع والتطبيقات اللي جاية مع التلفزيون. التنضيف بيترجع فيه في أي وقت، ومش بيحذف حاجة نهائيا.',
-        'التثبيت من موبايلك على نفس الواي فاي، من غير كمبيوتر. مجاني ومفتوح المصدر.',
+        'تعاني معظم شاشات تلفزيون أندرويد من امتلاء الشاشة الرئيسية بإعلانات الأفلام والمسلسلات والاقتراحات التلقائية التي قد لا تناسب جميع أفراد الأسرة. وبسبب قيود النظام، لا توفر الإعدادات الافتراضية طريقة كاملة لإخفاء هذه الإعلانات بشكل نهائي.',
+        'الحل الأسهل والأكثر فعالية هو استبدال الشاشة الرئيسية الافتراضية بلانشر نظيف مثل أفنون. بمجرد تثبيته وتفعيله، تختفي تماما اللافتات الترويجية والمحتوى المقترح، وتتحول شاشتك إلى مساحة مرتبة تعرض تطبيقاتك فقط إلى جانب مواقيت الصلاة. ووقت التثبيت يعرض المثبت تنظيفا اختياريا يقفل الإعلانات والتتبع والتطبيقات المثبتة مسبقا، والتنظيف قابل للتراجع ولا يحذف شيئا نهائيا.',
+        'تطبيق أفنون مجاني ومفتوح المصدر، ولا يحتوي على أي إعلانات بديلة أو تتبع لبياناتك، كما لا يحتاج إلى تسجيل حساب. يمكنك تثبيته مباشرة من هاتفك دون خطوات معقدة، لتستمتع بشاشة تلفزيون هادئة ومناسبة للبيت والأسرة.',
       ],
       en: [
         'Android TV home-screen ads exist because the stock launcher itself is built for advertising. The real fix is not blocking ad by ad, it is replacing the home screen.',
@@ -339,15 +337,14 @@ export const PAGES: Page[] = [
     nav: { ar: 'مواقيت الصلاة على التلفزيون', en: 'Prayer times on TV' },
     title: { ar: 'تطبيق مواقيت الصلاة والأذان لتلفزيون أندرويد · أفنون', en: 'Prayer times and adhan app for Android TV · Afnon' },
     description: {
-      ar: 'عاوز مواقيت الصلاة والأذان على تلفزيون أندرويد؟ أفنون بيخلي الشاشة الرئيسية حوالين الصلاة: الصلاة الجاية وعدها التنازلي، أذان بـ 16 صوت، قبلة، تنبيه قبل الصلاة، وضع رمضان والجمعة، من غير إنترنت ولا إعلانات.',
+      ar: 'حول شاشة التلفزيون إلى ساعة مواقيت صلاة وأذان يومية مع تطبيق أفنون. مجاني، مفتوح المصدر، بدون إعلانات أو حسابات، ويعمل كشاشة رئيسية أنيقة.',
       en: 'Want prayer times and adhan on your Android TV? Afnon builds the home screen around prayer: next prayer countdown, adhan in 16 voices, Qibla, reminders, Ramadan and Friday modes, offline with no ads.',
     },
     body: {
       ar: [
-        'بدل ما كل واحد في البيت يبص في موبايله، خلي شاشة التلفزيون تقول الصلاة الجاية إمتى وفاضل عليها قد إيه، بحروف كبيرة واضحة من آخر الأوضة.',
-        'المواقيت بتتحسب على التلفزيون نفسه من غير إنترنت، 245 مدينة في 45 دولة، مع طريقة الحساب ومذهب العصر وتعديل التاريخ الهجري. الأذان بييجي لوحده في وقته بـ 16 صوت وأذان خاص للفجر، وفيه تنبيه قبل كل صلاة واتجاه قبلة من مكان قعدتك.',
-        'في رمضان: عد تنازلي للإفطار والسحور. يوم الجمعة: صلاة الجمعة وتذكير بسورة الكهف. وبين الصلوات: إذاعة قرآن 19 محطة وقارئ.',
-        'التثبيت من موبايل أندرويد على نفس الواي فاي، من غير كمبيوتر. مجاني ومفتوح المصدر، من غير حسابات ولا إعلانات.',
+        'مع تطبيق أفنون، تتحول شاشة تلفزيون أندرويد إلى لوحة واضحة وأنيقة تعرض مواقيت الصلاة والأذان طوال اليوم. بدلا من البحث عن تطبيق منفصل وفتحه في كل مرة، يدمج أفنون أوقات الصلاة مباشرة في الشاشة الرئيسية للتلفزيون لتكون واضحة لجميع أفراد الأسرة في كل وقت.',
+        'صمم التطبيق ليوفر تجربة هادئة وخالية من المشتتات. فهو خال تماما من الإعلانات والاقتراحات المزعجة، ويعرض الوقت المتبقي للصلاة القادمة بخط واضح وتصميم مريح للعين، مع إمكانية الوصول السريع إلى بقية تطبيقات التلفزيون بضغطة زر. المواقيت تتحسب على التلفزيون نفسه بدون إنترنت، 245 مدينة في 45 دولة، والأذان بـ 16 صوتا مع أذان خاص للفجر، واتجاه القبلة، وتنبيه قبل كل صلاة.',
+        'أفنون تطبيق مجاني بالكامل ومفتوح المصدر، ولا يطلب منك إنشاء أي حساب أو إدخال بيانات شخصية. يمكنك تثبيته بسهولة من خلال هاتفك وضبط مدينتك في ثوان، ليعمل مباشرة كشاشة رئيسية منظمة تذكرك بمواقيت الصلاة يوميا. وفي رمضان يعرض العد التنازلي للإفطار والسحور، ويوم الجمعة صلاة الجمعة وتذكير سورة الكهف.',
       ],
       en: [
         'Instead of everyone checking a phone, let the TV screen say when the next prayer is and how long is left, in large type readable across the room.',
@@ -360,17 +357,16 @@ export const PAGES: Page[] = [
   {
     slug: 'install-from-phone', screen: 'home', inNav: false,
     nav: { ar: 'التثبيت من الموبايل', en: 'Install from phone' },
-    title: { ar: 'تثبيت تطبيق على تلفزيون أندرويد من الموبايل من غير كمبيوتر · أفنون', en: 'Install an app on Android TV from your phone, no computer · Afnon' },
+    title: { ar: 'تثبيت تطبيق على تلفزيون أندرويد من الموبايل بدون كمبيوتر · أفنون', en: 'Install an app on Android TV from your phone, no computer · Afnon' },
     description: {
-      ar: 'ازاي تثبت أفنون على تلفزيون أندرويد أو Google TV من موبايلك من غير كمبيوتر ومن غير فلاشة: نزل المثبت، نفس الواي فاي، جهز التلفزيون، وصل، ثبت. خطوات بسيطة والتنضيف اختياري.',
+      ar: 'تعلم أسهل طريقة لتثبيت تطبيقات APK على تلفزيون أندرويد مباشرة من هاتفك دون الحاجة لكمبيوتر أو فلاشة. خطوات بسيطة لتثبيت لانشر أفنون في دقائق.',
       en: 'How to install Afnon on Android TV or Google TV from your phone, no computer and no USB stick: get the installer, same Wi-Fi, prepare the TV, connect, install. Simple steps, cleanup optional.',
     },
     body: {
       ar: [
-        'مش محتاج كمبيوتر ولا فلاشة ولا أوامر. محتاج تلفزيون Android TV أو Google TV، وموبايل أندرويد، والاتنين على نفس الواي فاي.',
-        'الخطوات: نزل مثبت أفنون على موبايلك من الرابط اللي فوق. افتحه وامش مع الشاشات. جهز التلفزيون بتفعيل وضع المطور والتصحيح، وبعدين المثبت هيلاقي التلفزيون على الشبكة أو هتكتب كود الربط اللي ظاهر على الشاشة.',
-        'بعد الاتصال، المثبت بينزل أحدث نسخة ويثبتها ويظبط أفنون شاشة رئيسية. اختار مدينتك وتطبيقاتك المفضلة. التنضيف من الإعلانات اختياري وبيترجع فيه، واقفل التصحيح بعد ما تخلص.',
-        'عندك آيفون بس؟ المثبت محتاج موبايل أندرويد مرة واحدة للتثبيت، وبعدها التلفزيون شغال لوحده. مجاني ومفتوح المصدر.',
+        'لم تعد بحاجة إلى جهاز كمبيوتر أو ذاكرة خارجية لتثبيت التطبيقات غير الموجودة في متجر التلفزيون. يمكنك إرسال وتثبيت ملفات التطبيقات على تلفزيون أندرويد مباشرة من هاتفك عبر شبكة الواي فاي نفسها خلال دقائق معدودة.',
+        'تعتمد هذه الطريقة على ربط الهاتف والتلفزيون بشبكة واحدة، ثم إرسال ملف التطبيق وتثبيته بخطوات واضحة ومباشرة. وقد صممنا طريقة تثبيت تطبيق أفنون لتكون سهلة وسريعة من الهاتف: نزل المثبت على هاتف أندرويد، وفعل وضع المطور والتصحيح على التلفزيون، وسيجد المثبت التلفزيون على الشبكة أو تكتب كود الربط الظاهر على الشاشة، ثم يثبت أحدث نسخة ويضبط أفنون شاشة رئيسية.',
+        'بعد إتمام التثبيت، اختر مدينتك وتطبيقاتك المفضلة، وأغلق التصحيح من إعدادات التلفزيون. التنظيف من الإعلانات اختياري وقابل للتراجع. وإذا كان عندك آيفون فقط، فالمثبت يحتاج هاتف أندرويد مرة واحدة للتثبيت، وبعدها يعمل التلفزيون وحده.',
       ],
       en: [
         'No computer, no USB stick, no commands. You need an Android TV or Google TV, an Android phone, and both on the same Wi-Fi.',
