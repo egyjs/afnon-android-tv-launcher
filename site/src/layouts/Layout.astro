@@ -112,6 +112,11 @@ const jsonLd = {
     <p class="sacred" lang="ar" dir="rtl">إِنَّ الصَّلَاةَ كَانَتْ عَلَى الْمُؤْمِنِينَ كِتَابًا مَّوْقُوتًا</p>
     <p>{L.foot}</p>
     <p><a href={INSTALLER}>{L.download}</a> · <a href={APK}>{L.dev}</a> · <a href={REPO}>{L.source}</a></p>
+    <nav class="foot-links" aria-label={L.screens}>
+      {PAGES.filter((p) => p.inNav === false).map((p) => (
+        <a href={href(p.slug, lang)} aria-current={p.slug === page.slug ? 'page' : undefined}>{p.nav[lang]}</a>
+      ))}
+    </nav>
   </footer>
 </body>
 </html>
@@ -147,4 +152,6 @@ const jsonLd = {
   .install-qr figcaption { color: var(--color-mist-400); font-size: 16px; margin-top: var(--space-2); }
   .foot { border-top: 1px solid var(--color-line-soft); padding: var(--space-5) var(--gutter); text-align: center; color: var(--color-mist-400); font-size: 15px; }
   .foot .sacred { font-size: 24px; }
+  .foot-links { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); justify-content: center; margin-top: var(--space-4); }
+  .foot-links a { color: var(--color-mist-400); }
 </style>
