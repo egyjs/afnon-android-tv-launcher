@@ -381,6 +381,30 @@ export const PAGES: Page[] = [
     },
   },
 
+  {
+    slug: 'privacy', screen: 'home', inNav: false,
+    nav: { ar: 'الخصوصية', en: 'Privacy' },
+    title: { ar: 'سياسة الخصوصية · أفنون', en: 'Privacy policy · Afnon' },
+    description: {
+      ar: 'أفنون لا يجمع بيانات ولا يتتبعك: لا حسابات، لا إعلانات، لا تحليلات. مواقيت الصلاة تتحسب على التلفزيون نفسه، وإعداداتك تفضل على جهازك.',
+      en: 'Afnon collects no data and does not track you: no accounts, no ads, no analytics. Prayer times are calculated on the TV itself and your settings stay on your device.',
+    },
+    body: {
+      ar: [
+        'أفنون لا يجمع أي بيانات شخصية. لا حسابات، لا إعلانات، لا تحليلات، لا تتبع.',
+        'مواقيت الصلاة والقبلة تتحسب على التلفزيون نفسه من غير إنترنت. إعداداتك، زي المدينة والتطبيقات المفضلة، تفضل على جهازك.',
+        'الإنترنت بيستخدم في حاجتين بس وانت اللي بتشغلهم: إذاعة القرآن لو شغلتها، وفحص التحديثات لو طلبته بنفسك. المثبت بينزل أحدث نسخة من GitHub وقت التثبيت.',
+        'الموقع ده معاينة ثابتة، وإعدادات المعاينة تتحفظ في متصفحك بس. أفنون مجاني ومفتوح المصدر، وأي حد يقدر يراجع الكود على GitHub.',
+      ],
+      en: [
+        'Afnon collects no personal data. No accounts, no ads, no analytics, no tracking.',
+        'Prayer times and Qibla are calculated on the TV itself, offline. Your settings, such as city and favourite apps, stay on your device.',
+        'The internet is used only for things you start: Quran radio if you play it, and an update check if you ask for one. The installer downloads the latest release from GitHub during setup.',
+        'This site is a static preview, and preview settings stay in your browser only. Afnon is free and open source, and anyone can review the code on GitHub.',
+      ],
+    },
+  },
+
 ];
 
 export const BASE = import.meta.env.BASE_URL.replace(/\/?$/, '/');
